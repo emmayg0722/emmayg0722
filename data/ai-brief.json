@@ -1,0 +1,25 @@
+{
+  "updated": "2026-12-10T15:17:42Z",
+  "model": "Qwen 2.5 7B",
+  "summary": "today's headlines focus on ai governance, oversight, and environmental impact.",
+  "items": [
+    {
+      "title": "A bill to provide for federal oversight of frontier AI [pdf]",
+      "url": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf",
+      "source": "sarajacobs.house.gov",
+      "why": "discusses federal oversight of advanced ai, crucial for governance"
+    },
+    {
+      "title": "Why are we taking AI executives seriously?",
+      "url": "https://news.ycombinator.com/item?id=50822944",
+      "source": "news.ycombinator.com",
+      "why": "questions the seriousness of ai executives, impacting industry trust"
+    },
+    {
+      "title": "How much water and electricity does AI use?",
+      "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
+      "source": "openai.com",
+      "why": "examines ai's resource consumption, important for sustainability"
+    }
+  ]
+}
