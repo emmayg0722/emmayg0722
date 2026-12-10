@@ -124,23 +124,39 @@ def make_brief():
         ' "items": [{"id": "story id from the list", "why": "one plain sentence on why it '
         'matters, max 25 words"}]}'
     )
-    data = {}
-    for attempt in range(2):
-        try:
-            data = json.loads(ask_model(BRIEF_SYSTEM, prompt, as_json=True))
-            if data.get("items"):
-                break
-        except (json.JSONDecodeError, KeyError) as e:
-            print("Model answer was not usable, retrying:", e)
     by_id = {s["id"]: s for s in stories}
-    items = []
-    for it in data.get("items", []):
-        s = by_id.get(str(it.get("id", "")).strip("[] "))
-        why = tidy(str(it.get("why", "")))
-        if s and why and s not in [i["story"] for i in items]:
-            items.append({"story": s, "why": why})
+    by_title = {s["title"].lower(): s for s in stories}
+
+    def match(it):
+        raw = str(it.get("id", "") or it.get("title", ""))
+        digits = re.findall(r"\d+", raw)
+        if digits and digits[0] in by_id:
+            return by_id[digits[0]]
+        return by_title.get(raw.strip().lower())
+
+    data, items = {}, []
+    for attempt in range(3):
+        answer = ask_model(BRIEF_SYSTEM, prompt, as_json=True)
+        try:
+            data = json.loads(answer)
+        except json.JSONDecodeError:
+            print("Answer was not JSON, retrying:", answer[:300])
+            continue
+        raw_items = data.get("items") or data.get("stories") or []
+        items = []
+        for it in raw_items if isinstance(raw_items, list) else []:
+            if not isinstance(it, dict):
+                continue
+            s = match(it)
+            why = tidy(str(it.get("why", "")))
+            if s and len(why) > 1 and s not in [i["story"] for i in items]:
+                items.append({"story": s, "why": why})
+        if items:
+            break
+        print("No usable items, retrying. Model said:", answer[:300])
     if not items:
-        sys.exit("The model gave no usable items; not updating the brief.")
+        print("The model gave no usable items today; keeping the previous brief.")
+        return
     out = {
         "updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "model": MODEL_LABEL,
