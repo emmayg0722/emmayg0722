@@ -1178,6 +1178,18 @@ html.world-on .hero .silk{opacity:0}
 .pf-empty p{font-size:14px;color:var(--muted);max-width:420px}
 .pf-empty .pf-pill{align-self:center;margin-top:4px}
 @media(max-width:780px){.pf-next-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pf-tile{min-height:150px}.pf-empty{padding:44px 18px}}
+
+/* Ask Emma suggestions: two at a time on the chat's own background, with a refresh button */
+.hi-ask{background:var(--sunken)}
+.hi-ask-list,.hi-ask-list:empty{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:stretch;max-height:none;overflow:visible}
+.hi-ask-list .hi-q{font:inherit;font-size:13px;line-height:1.35;font-weight:600;color:var(--primary-ink);background:var(--surface);border:0;border-radius:12px;padding:9px 12px;text-align:left;box-shadow:var(--shadow-sm);cursor:pointer;transition:background .15s ease-out,transform .15s ease-out}
+.hi-ask-list .hi-q:hover{background:var(--primary-soft);transform:translateY(-1px)}
+.hi-ask-list .hi-q:only-child{grid-column:1 / -1}.hi-ask-list .hi-q.wide{grid-column:span 2}
+.hi-ask-list .hi-more{width:38px;border:0;border-radius:12px;background:var(--surface);color:var(--primary);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow-sm);padding:0}
+.hi-ask-list .hi-more:hover{background:var(--primary-soft)}
+.hi-ask-list .hi-more svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s ease}
+.hi-ask-list .hi-more:hover svg{transform:rotate(90deg)}
+.hi-type input{background:var(--surface)}
 </style>
 </head>
 <body>
@@ -2771,11 +2783,11 @@ const industryMap=[
         {name:'Playwright agents', type:'Automation pattern', detail:'Browser automation combined with LLM planning.', note:'A practical way to turn plans into browser actions.'},
         {name:'OpenHands', type:'Agent system', detail:'Open-source agent for executing coding and task flows.', note:'Represents open agent execution patterns.'}
       ]},
-      {name:'Evaluation for agents', blurb:'Testing, replay, and failure analysis for action-taking systems.', items:[
-        {name:'Langfuse', type:'Observability', detail:'Tracing and analytics for LLM and agent workflows.', note:'Helps inspect chain and agent behavior.'},
-        {name:'Arize Phoenix', type:'Monitoring', detail:'Observability for LLM and retrieval systems.', note:'Useful for debugging agent outcomes.'},
-        {name:'Promptfoo', type:'Testing', detail:'Automated evaluation and red teaming for prompts and agents.', note:'Good for repeatable scenario tests.'},
-        {name:'Ragas', type:'Evaluation', detail:'Evaluation toolkit for RAG and agent quality.', note:'Helpful when retrieval quality shapes automation reliability.'}
+      {name:'Agent platforms', blurb:'Managed places to build, run and govern agents inside a company.', items:[
+        {name:'Copilot Studio', type:'Agent builder', detail:'Low-code agents for Microsoft 365, Teams and business systems.', note:'Common starting point in Microsoft-first companies.'},
+        {name:'Foundry Agent Service', type:'Agent runtime', detail:'Hosted agents with tools and enterprise controls in Microsoft Foundry.', note:'For pro-code agents on Azure.'},
+        {name:'Amazon Bedrock AgentCore', type:'Agent runtime', detail:'Runtime, memory, identity and gateway services for agents on AWS.', note:'For teams building agents on AWS.'},
+        {name:'Vertex AI Agent Builder', type:'Agent builder', detail:'Google Cloud tooling to build and deploy agents.', note:'For Google Cloud-first companies.'}
       ]}
     ]
   },
@@ -2789,11 +2801,11 @@ const industryMap=[
     why:'Most users and developers do not access raw model weights directly. Access layers shape user experience, governance, lock-in, switching cost, and experimentation speed.',
     signals:['API routers reduce dependency on one model provider.','Local runtimes matter for privacy, experimentation, and cost control.','Assistants increasingly act as operating systems for knowledge work.'],
     categories:[
-      {name:'AI assistants', blurb:'Mainstream chat products for broad productivity and reasoning tasks.', items:[
-        {name:'ChatGPT', type:'Assistant', detail:'Broad AI assistant for consumers, teams, and enterprises.', note:'Defines much of the mainstream assistant market.'},
-        {name:'Claude', type:'Assistant', detail:'Long-context assistant with strong artifact and analysis workflows.', note:'Competes on quality, safety, and document work.'},
-        {name:'Gemini', type:'Assistant', detail:'Google assistant with web and workspace integration.', note:'Benefits from deep ecosystem embedding.'},
-        {name:'Microsoft Copilot', type:'Assistant', detail:'Microsoft AI layer across work and enterprise productivity.', note:'A major enterprise distribution channel.'}
+      {name:'Cloud model catalogs', blurb:'Managed catalogs where companies pick, deploy and pay for many models in one place.', items:[
+        {name:'Microsoft Foundry', type:'Model catalog', detail:'Azure catalog with OpenAI, open-weight and partner models.', note:'Keeps model access inside Azure security and billing.'},
+        {name:'Amazon Bedrock', type:'Model catalog', detail:'AWS service offering models from several providers through one API.', note:'Default route for AWS-first companies.'},
+        {name:'Google Vertex AI', type:'Model catalog', detail:'Gemini and partner models on Google Cloud.', note:'Strong where data already sits in Google Cloud.'},
+        {name:'Hugging Face Hub', type:'Model hub', detail:'The largest public hub for open models and datasets.', note:'Where most open-weight models are published.'}
       ]},
       {name:'APIs & routers', blurb:'Developer-facing access to many hosted models and inference providers.', items:[
         {name:'OpenRouter', type:'Router', detail:'Unified access layer for many models and providers.', note:'Useful for multi-model testing and routing.'},
@@ -2824,7 +2836,7 @@ const industryMap=[
         {name:'Scale AI', type:'Data platform', detail:'Training data, evaluation, and model-data operations.', note:'Important for data-heavy AI programs.'},
         {name:'Snorkel', type:'Data-centric AI', detail:'Programmatic labeling and data development.', note:'Helps teams build better training sets with less manual effort.'},
         {name:'Labelbox', type:'Annotation', detail:'Data labeling and feedback workflows.', note:'Widely used for dataset operations.'},
-        {name:'Humanloop', type:'Prompt / eval tooling', detail:'Human feedback and LLM workflow tooling.', note:'Bridges model experimentation and production use.'}
+        {name:'Surge AI', type:'Human data', detail:'Expert human feedback and labeling for model training.', note:'Used for RLHF-style data work.'}
       ]},
       {name:'Observability & monitoring', blurb:'Tracing, analytics, monitoring, and debugging for LLM systems.', items:[
         {name:'Langfuse', type:'Observability', detail:'Tracing and analytics for prompts, chains, and agents.', note:'Strong for development and production visibility.'},
@@ -2959,11 +2971,11 @@ const industryMap=[
         {name:'Monitaur', type:'Governance platform', detail:'Model governance and compliance support.', note:'Bridges AI oversight and business control needs.'},
         {name:'Fairly AI', type:'Governance platform', detail:'Responsible AI documentation and governance workflows.', note:'Part of the governance tooling ecosystem.'}
       ]},
-      {name:'Security & assurance', blurb:'Vendors and methods aimed at securing AI apps and assuring reliability.', items:[
-        {name:'Lakera', type:'Security vendor', detail:'Security tooling for LLM applications.', note:'Focused on prompt risk and misuse patterns.'},
-        {name:'Protect AI', type:'Security vendor', detail:'Security across AI pipelines and model infrastructure.', note:'Broader AI supply-chain perspective.'},
-        {name:'Giskard', type:'Assurance tool', detail:'Testing and QA for model and application risk.', note:'Useful in reliability and safety programs.'},
-        {name:'Promptfoo', type:'Assurance tool', detail:'Red teaming and evaluation workflows for LLM apps.', note:'Often used as a practical pre-launch testing tool.'}
+      {name:'Privacy & data governance', blurb:'Tools that classify, protect and track the data AI is allowed to use.', items:[
+        {name:'Microsoft Purview', type:'Data governance', detail:'Classification, labels and data loss prevention across Microsoft 365 and Azure.', note:'Often the control point for Copilot and agent data access.'},
+        {name:'OneTrust', type:'Privacy management', detail:'Privacy, consent and AI governance programs.', note:'Common in GDPR-heavy organisations.'},
+        {name:'Collibra', type:'Data catalog', detail:'Data catalog, lineage and policy management.', note:'Shows where training and grounding data comes from.'},
+        {name:'BigID', type:'Data discovery', detail:'Finds and classifies sensitive data across systems.', note:'Useful before connecting data to AI.'}
       ]}
     ]
   }
@@ -4289,6 +4301,7 @@ applyInitialHash();
 <script>
 (function(){
   var box=document.getElementById('hiChat'); if(!box) return;
+  var bot=document.getElementById('hiBot'); if(bot&&bot.parentNode!==document.body) document.body.appendChild(bot);
   var msgs=box.querySelector('.hi-msgs'), list=box.querySelector('.hi-ask-list');
   var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   function go(id){var e=document.getElementById(id); if(e) e.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});}
@@ -4349,11 +4362,19 @@ applyInitialHash();
   var busy=false, greeting=msgs.children.length;
   function el(tag,cls,text){var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e;}
   function down(){msgs.scrollTop=msgs.scrollHeight;}
+  var chipPage=0;
   function chips(){
     list.textContent='';
     var left=QA.filter(function(x){return !x.done});
-    if(!left.length){var r=el('button','', 'Start over'); r.type='button'; r.onclick=reset; list.appendChild(r); return;}
-    left.forEach(function(x){var b=el('button','',x.q); b.type='button'; b.onclick=function(){ask(x)}; list.appendChild(b);});
+    if(!left.length){var r=el('button','hi-q', 'Start over'); r.type='button'; r.onclick=reset; list.appendChild(r); return;}
+    var pages=Math.ceil(left.length/2); chipPage=chipPage%pages;
+    var shown=left.slice(chipPage*2, chipPage*2+2); shown.forEach(function(x){var b=el('button','hi-q'+(shown.length<2?' wide':''),x.q); b.type='button'; b.onclick=function(){ask(x)}; list.appendChild(b);});
+    if(pages>1){
+      var m=el('button','hi-more'); m.type='button'; m.setAttribute('aria-label','Show other questions'); m.title='Other questions';
+      m.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg>';
+      m.onclick=function(){chipPage++; chips(); var f=list.querySelector('.hi-q'); if(f) f.focus();};
+      list.appendChild(m);
+    }
   }
   function ask(x){
     if(busy) return; busy=true; x.done=true; chips();
