@@ -32,6 +32,25 @@ def http_get(url, timeout=20):
         return r.read().decode("utf-8", "replace")
 
 
+BRIEF_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "summary": {"type": "string"},
+        "items": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 5,
+            "items": {
+                "type": "object",
+                "properties": {"id": {"type": "string"}, "why": {"type": "string"}},
+                "required": ["id", "why"],
+            },
+        },
+    },
+    "required": ["summary", "items"],
+}
+
+
 def ask_model(system, user, as_json=False):
     body = {
         "model": MODEL,
@@ -43,7 +62,7 @@ def ask_model(system, user, as_json=False):
         ],
     }
     if as_json:
-        body["format"] = "json"
+        body["format"] = as_json if isinstance(as_json, dict) else "json"
     req = urllib.request.Request(
         OLLAMA + "/api/chat",
         data=json.dumps(body).encode(),
@@ -136,7 +155,7 @@ def make_brief():
 
     data, items = {}, []
     for attempt in range(3):
-        answer = ask_model(BRIEF_SYSTEM, prompt, as_json=True)
+        answer = ask_model(BRIEF_SYSTEM, prompt, as_json=BRIEF_SCHEMA)
         try:
             data = json.loads(answer)
         except json.JSONDecodeError:
