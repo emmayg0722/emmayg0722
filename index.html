@@ -1069,6 +1069,15 @@ textarea::placeholder,input::placeholder{color:var(--muted)}
 .landscape-big-icon .pb-ico{width:30px;height:30px}
 
 .skill-desc{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Tab fly-through: a small 3D world in the silk colours sits in each hero; switching tabs flies the camera to that tab's stop */
+.hero .world{position:absolute;top:-160px;right:calc(50% - 50vw);width:50vw;height:calc(100% + 160px);z-index:0;pointer-events:none;opacity:0;transition:opacity .9s ease;-webkit-mask-image:radial-gradient(ellipse 70% 58% at 56% 42%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 70% 58% at 56% 42%,#000 45%,transparent 100%)}
+.hero .world.on{opacity:1}
+.hero .silk{transition:opacity .9s ease}
+html.world-on .hero .silk{opacity:0}
+@media (max-width:720px){
+  .hero .world{top:-110px;width:100vw;height:300px;-webkit-mask-image:radial-gradient(ellipse 72% 62% at 64% 42%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 72% 62% at 64% 42%,#000 45%,transparent 100%)}
+}
 </style>
 </head>
 <body>
@@ -4081,6 +4090,226 @@ applyInitialHash();
     var pill=document.getElementById('skillPill'); if(pill){pill.innerHTML='<span class="live-dot"></span>Live';}
     if(typeof renderRepos==='function') renderRepos();
   }).catch(function(){});
+})();
+</script>
+
+<script>
+/* Tab fly-through. A small 3D world in the silk colours, one stop per tab. Switching tabs flies the camera
+   to that stop on a curved path, zooming and turning on the way. three.js loads lazily from jsDelivr; without
+   WebGL, with reduced motion or with data saving on, the silk ribbon simply stays. */
+(function(){
+  var reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var saveData = !!(navigator.connection && navigator.connection.saveData);
+  if (reduce || saveData) return;
+  try { var probe = document.createElement('canvas'); if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) return; } catch (e) { return; }
+  var THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.min.js';
+  function start(){ import(THREE_URL).then(init).catch(function(){}); }
+  if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1500 }); else setTimeout(start, 500);
+
+  function init(THREE){
+    var canvas = document.createElement('canvas');
+    canvas.className = 'world'; canvas.setAttribute('aria-hidden', 'true');
+    var renderer;
+    try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'low-power' }); } catch (e) { return; }
+    var narrow = matchMedia('(max-width:720px)');
+    renderer.setClearColor(0x000000, 0);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, narrow.matches ? 1.5 : 1.75));
+
+    var BG = new THREE.Color('#F7F9FC');
+    try { var bg = getComputedStyle(document.body).backgroundColor; if (/^rgb\(/.test(bg)) BG.setStyle(bg); } catch (e) {}
+    var scene = new THREE.Scene();
+    scene.fog = new THREE.Fog(BG, 34, 120);
+    var camera = new THREE.PerspectiveCamera(34, 1, 0.1, 600);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xd3dcf0, 1.9));
+    var key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(40, 80, 60); scene.add(key);
+    var rim = new THREE.DirectionalLight(0x9fc8ff, 1.2); rim.position.set(-60, 20, -80); scene.add(rim);
+
+    var C = { navy: 0x1B2A4E, blue: 0x3B5BDB, cyan: 0x5AC8FA, lilac: 0xA794FF, mist: 0xE6F4FF, white: 0xffffff, sky: 0x6E8FF0 };
+    function mat(color, o){ o = o || {}; return new THREE.MeshStandardMaterial({ color: color, roughness: o.r != null ? o.r : 0.38, metalness: o.m != null ? o.m : 0.08, transparent: o.op != null, opacity: o.op != null ? o.op : 1 }); }
+    function rounded(w, h, r){
+      var s = new THREE.Shape(), x = -w / 2, y = -h / 2;
+      s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
+      s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
+      s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s;
+    }
+    function slab(w, h, d, r){
+      var b = Math.min(r, d) * 0.45;
+      var g = new THREE.ExtrudeGeometry(rounded(w, h, r), { depth: d, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 3, curveSegments: 6 });
+      g.center(); return g;
+    }
+    var floaters = [], spinners = [];
+    function bob(o, amp, speed, phase){ floaters.push({ o: o, y: o.position.y, a: amp, s: speed, p: phase }); }
+    var ST = {};
+    function stop(id, x, y, z){ var g = new THREE.Group(); g.position.set(x, y, z); scene.add(g); ST[id] = g; return g; }
+    var i, m, g;
+
+    // AI Hub: a wall of dashboard cards
+    g = stop('hub', 0, 0, 0);
+    var cardGeo = slab(4.4, 2.8, 0.34, 0.5), cardCols = [C.navy, C.blue, C.white, C.cyan, C.white, C.lilac, C.white, C.sky, C.mist];
+    for (i = 0; i < 9; i++){
+      var r = Math.floor(i / 3), c = i % 3;
+      m = new THREE.Mesh(cardGeo, mat(cardCols[i], { r: 0.32 }));
+      m.position.set((c - 1) * 5.1, (1 - r) * 3.5, -Math.abs(c - 1) * 1.6);
+      m.rotation.y = -(c - 1) * 0.32;
+      g.add(m); bob(m, 0.22, 0.55 + i * 0.06, i * 0.7);
+    }
+    m = new THREE.Mesh(new THREE.SphereGeometry(1.05, 40, 24), mat(C.cyan, { r: 0.18 }));
+    m.position.set(2.6, -0.4, 3.2); g.add(m); bob(m, 0.55, 0.9, 0);
+
+    // AI Compass: rings and a swinging needle
+    g = stop('compass', 72, 10, -42); g.rotation.x = -0.32;
+    g.add(new THREE.Mesh(new THREE.TorusGeometry(5.2, 0.42, 24, 120), mat(C.navy, { r: 0.3, m: 0.15 })));
+    g.add(new THREE.Mesh(new THREE.TorusGeometry(3.9, 0.12, 12, 120), mat(C.lilac)));
+    var needle = new THREE.Group();
+    m = new THREE.Mesh(new THREE.ConeGeometry(0.55, 4.2, 4), mat(C.blue)); m.position.y = 2.1; needle.add(m);
+    m = new THREE.Mesh(new THREE.ConeGeometry(0.55, 4.2, 4), mat(C.cyan)); m.position.y = -2.1; m.rotation.z = Math.PI; needle.add(m);
+    g.add(needle); g.add(new THREE.Mesh(new THREE.SphereGeometry(0.6, 24, 16), mat(C.white)));
+
+    // AI Playbook: a staircase of six steps, one per playbook
+    g = stop('knowledge', 128, -4, 26);
+    var stepCols = [C.navy, C.blue, C.sky, C.cyan, C.lilac, C.mist], stepGeo = slab(5.2, 3.2, 0.5, 0.5);
+    for (i = 0; i < 6; i++){
+      m = new THREE.Mesh(stepGeo, mat(stepCols[i]));
+      m.rotation.x = -Math.PI / 2;
+      m.position.set((i - 2.5) * 1.55, (i - 2.5) * 1.1, -(i - 2.5) * 0.9);
+      g.add(m); bob(m, 0.16, 0.7, i * 0.6);
+    }
+
+    // AI Portfolio: discs on a shelf
+    g = stop('portfolio', 72, 4, 92);
+    var disc = new THREE.Shape(); disc.absarc(0, 0, 3, 0, Math.PI * 2, false);
+    var hole = new THREE.Path(); hole.absarc(0, 0, 0.55, 0, Math.PI * 2, true); disc.holes.push(hole);
+    var discGeo = new THREE.ExtrudeGeometry(disc, { depth: 0.16, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.04, bevelSegments: 2, curveSegments: 64 }); discGeo.center();
+    var discCols = [C.blue, C.cyan, C.lilac, C.navy, C.mist];
+    for (i = 0; i < 5; i++){
+      m = new THREE.Mesh(discGeo, mat(discCols[i], { r: 0.2, m: 0.25 }));
+      m.position.set((i - 2) * 2.3, 0, (i - 2) * -0.5);
+      m.rotation.y = 0.85 + (i - 2) * 0.12;
+      g.add(m); bob(m, 0.3, 0.8, i); spinners.push({ o: m, base: m.rotation.y, a: 0.16, s: 0.5 + i * 0.07, p: i });
+    }
+
+    // Human Intelligence: the spark, with a halo and three small moons
+    g = stop('human', -36, 8, 56);
+    var sp = new THREE.Shape(), R = 4, k = 0.32;
+    sp.moveTo(0, R); sp.quadraticCurveTo(k, k, R, 0); sp.quadraticCurveTo(k, -k, 0, -R); sp.quadraticCurveTo(-k, -k, -R, 0); sp.quadraticCurveTo(-k, k, 0, R);
+    var sparkGeo = new THREE.ExtrudeGeometry(sp, { depth: 0.9, bevelEnabled: true, bevelThickness: 0.3, bevelSize: 0.22, bevelSegments: 4, curveSegments: 24 }); sparkGeo.center();
+    var spark = new THREE.Mesh(sparkGeo, mat(C.blue, { r: 0.22, m: 0.18 })); g.add(spark);
+    g.add(new THREE.Mesh(new THREE.TorusGeometry(6.2, 0.09, 8, 160), mat(C.cyan, { op: 0.8 })));
+    var moons = [];
+    [C.lilac, C.navy, C.cyan].forEach(function(col, j){ var mo = new THREE.Mesh(new THREE.SphereGeometry(0.45, 20, 14), mat(col)); g.add(mo); moons.push({ o: mo, p: j * 2.1 }); });
+
+    // Silk ribbons along the route, so the flights feel like travel
+    var route = ['hub', 'compass', 'knowledge', 'portfolio', 'human'].map(function(id){ return ST[id].position.clone(); });
+    [[C.lilac, 0.16, 0.42, 0], [C.cyan, 0.11, 0.38, 1.4], [C.blue, 0.07, 0.45, -1.2]].forEach(function(t){
+      var pts = route.map(function(v, j){ return v.clone().add(new THREE.Vector3(0, -7 + t[3], 0)).add(new THREE.Vector3(Math.sin(j * 1.7) * 4, Math.cos(j * 1.3) * 2, 0)); });
+      var curve = new THREE.CatmullRomCurve3(pts, true, 'centripetal');
+      scene.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 420, t[1], 8, true), mat(t[0], { op: t[2], r: 0.3 })));
+    });
+
+    // Drifting dust
+    var dust = new Float32Array(420 * 3);
+    for (i = 0; i < 420; i++){ dust[i * 3] = -80 + Math.random() * 250; dust[i * 3 + 1] = -20 + Math.random() * 55; dust[i * 3 + 2] = -90 + Math.random() * 230; }
+    var dustGeo = new THREE.BufferGeometry(); dustGeo.setAttribute('position', new THREE.BufferAttribute(dust, 3));
+    var dot = document.createElement('canvas'); dot.width = dot.height = 32;
+    var dc = dot.getContext('2d'), grad = dc.createRadialGradient(16, 16, 0, 16, 16, 16);
+    grad.addColorStop(0, 'rgba(255,255,255,1)'); grad.addColorStop(0.5, 'rgba(255,255,255,.6)'); grad.addColorStop(1, 'rgba(255,255,255,0)');
+    dc.fillStyle = grad; dc.fillRect(0, 0, 32, 32);
+    scene.add(new THREE.Points(dustGeo, new THREE.PointsMaterial({ color: C.sky, size: 4, sizeAttenuation: false, map: new THREE.CanvasTexture(dot), transparent: true, opacity: 0.55, depthWrite: false })));
+
+    // Where the camera stands at each stop. ux and uy place the stop on the canvas.
+    var POSE = {
+      hub:       { az: -24, el: 12, dist: 38, fov: 36, ux: 0.5,  uy: 0.6 },
+      compass:   { az: 24,  el: 14, dist: 34, fov: 34, ux: 0.5,  uy: 0.58 },
+      knowledge: { az: -36, el: 22, dist: 38, fov: 34, ux: 0.5,  uy: 0.6 },
+      portfolio: { az: 30,  el: 9,  dist: 40, fov: 34, ux: 0.5,  uy: 0.58 },
+      human:     { az: 12,  el: 10, dist: 46, fov: 34, ux: 0.36, uy: 0.4 }
+    };
+    function rad(d){ return d * Math.PI / 180; }
+    function poseOf(id, drift){
+      var p = POSE[id], n = narrow.matches, c = ST[id].position;
+      var az = p.az + (drift ? drift.az : 0), el = p.el + (drift ? drift.el : 0), dist = p.dist * (n ? 1.2 : 1);
+      var dir = new THREE.Vector3(Math.sin(rad(az)) * Math.cos(rad(el)), Math.sin(rad(el)), Math.cos(rad(az)) * Math.cos(rad(el)));
+      return { pos: c.clone().addScaledVector(dir, dist), tgt: c.clone(), fov: p.fov, ux: n ? 0.66 : p.ux, uy: n ? 0.5 : p.uy };
+    }
+    function ease(t){ return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+
+    var tgt = new THREE.Vector3(), view = { ux: 0.5, uy: 0.5 }, flight = null, cur = null, roll = 0;
+    var px = 0, py = 0, dz = { az: 0, el: 0 };
+    function flyTo(id, dur){
+      var to = poseOf(id), from = { pos: camera.position.clone(), tgt: tgt.clone(), fov: camera.fov, ux: view.ux, uy: view.uy };
+      var d = from.pos.distanceTo(to.pos);
+      flight = { id: id, from: from, t0: performance.now(), dur: dur || Math.min(3200, 1500 + d * 9), lift: Math.min(d * 0.22, 26), side: Math.random() < 0.5 ? -1 : 1 };
+      cur = id;
+    }
+
+    function heroOf(id){ var pg = document.getElementById('page-' + id); return pg ? pg.querySelector('.hero') : null; }
+    function place(id, intro){
+      if (!POSE[id]) { canvas.classList.remove('on'); return; }
+      var h = heroOf(id); if (!h) return;
+      if (canvas.parentNode !== h) h.insertBefore(canvas, h.firstChild);
+      resize();
+      if (intro){
+        var c = ST[id].position;
+        camera.position.set(c.x + 40, c.y + 60, c.z + 110); tgt.set(c.x + 10, c.y, c.z); camera.fov = 44;
+        view.ux = POSE[id].ux; view.uy = POSE[id].uy;
+        flyTo(id, 2800);
+      } else if (id !== cur || !flight) flyTo(id);
+      requestAnimationFrame(function(){ canvas.classList.add('on'); document.documentElement.classList.add('world-on'); });
+    }
+    function resize(){
+      var w = canvas.clientWidth, h = canvas.clientHeight;
+      if (!w || !h) return;
+      if (canvas.width !== Math.round(w * renderer.getPixelRatio()) || canvas.height !== Math.round(h * renderer.getPixelRatio())) renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+    }
+    if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas); else window.addEventListener('resize', resize);
+    var visible = true;
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ visible = es[0].isIntersecting; }).observe(canvas);
+    if (matchMedia('(pointer:fine)').matches) window.addEventListener('pointermove', function(e){ px = e.clientX / innerWidth * 2 - 1; py = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+
+    var origSwitch = window.switchTab;
+    if (typeof origSwitch === 'function') window.switchTab = function(id){ var out = origSwitch.apply(this, arguments); place(id); return out; };
+    var first = document.querySelector('.page.active');
+    place(first ? first.id.replace('page-', '') : 'hub', true);
+
+    var t0 = performance.now();
+    function frame(now){
+      requestAnimationFrame(frame);
+      if (document.hidden || (!visible && !flight) || !cur) return;
+      var t = (now - t0) / 1000;
+      var tz = { az: Math.sin(t * 0.11) * 3.2 + px * 4.5, el: Math.sin(t * 0.07 + 1) * 1.1 - py * 2.2 };
+      dz.az += (tz.az - dz.az) * 0.04; dz.el += (tz.el - dz.el) * 0.04;
+      if (flight){
+        var f = flight, u = Math.min(1, (now - f.t0) / f.dur), e = ease(u), to = poseOf(f.id, { az: dz.az * e, el: dz.el * e });
+        var mid = f.from.pos.clone().lerp(to.pos, 0.5); mid.y += f.lift;
+        var travel = to.pos.clone().sub(f.from.pos); travel.y = 0;
+        if (travel.lengthSq() > 0.01) mid.add(new THREE.Vector3(-travel.z, 0, travel.x).normalize().multiplyScalar(f.lift * 0.6 * f.side));
+        var a1 = f.from.pos.clone().lerp(mid, e), b1 = mid.clone().lerp(to.pos, e);
+        camera.position.copy(a1.lerp(b1, e));
+        tgt.copy(f.from.tgt).lerp(to.tgt, e);
+        var arc = Math.sin(Math.PI * e);
+        camera.fov = f.from.fov + (to.fov - f.from.fov) * e + arc * 9;
+        view.ux = f.from.ux + (to.ux - f.from.ux) * e; view.uy = f.from.uy + (to.uy - f.from.uy) * e;
+        roll = arc * 0.07 * f.side;
+        if (u >= 1){ flight = null; roll = 0; }
+      } else {
+        var p = poseOf(cur, dz);
+        camera.position.copy(p.pos); tgt.copy(p.tgt); camera.fov = p.fov; view.ux = p.ux; view.uy = p.uy;
+      }
+      floaters.forEach(function(q){ q.o.position.y = q.y + Math.sin(t * q.s + q.p) * q.a; });
+      spinners.forEach(function(q){ q.o.rotation.y = q.base + Math.sin(t * q.s + q.p) * q.a; });
+      needle.rotation.z = Math.sin(t * 0.8) * 0.55;
+      spark.rotation.y = t * 0.45;
+      moons.forEach(function(q){ var a = t * 0.6 + q.p; q.o.position.set(Math.cos(a) * 6.2, Math.sin(a * 1.3) * 1.2, Math.sin(a) * 6.2); });
+      camera.lookAt(tgt);
+      if (roll) camera.rotateZ(roll);
+      var W = canvas.clientWidth, H = canvas.clientHeight;
+      if (W && H){ camera.aspect = W / H; camera.setViewOffset(W, H, (0.5 - view.ux) * W, (0.5 - view.uy) * H, W, H); }
+      renderer.render(scene, camera);
+    }
+    requestAnimationFrame(frame);
+  }
 })();
 </script>
 </body>
