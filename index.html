@@ -1071,13 +1071,63 @@ textarea::placeholder,input::placeholder{color:var(--muted)}
 .skill-desc{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
 /* Tab fly-through: a small 3D world in the silk colours sits in each hero; switching tabs flies the camera to that tab's stop */
-.hero .world{position:absolute;top:-160px;right:calc(50% - 50vw);width:50vw;height:calc(100% + 160px);z-index:0;pointer-events:none;opacity:0;transition:opacity .9s ease;-webkit-mask-image:radial-gradient(ellipse 70% 58% at 56% 42%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 70% 58% at 56% 42%,#000 45%,transparent 100%)}
+.hero .world{position:absolute;top:-160px;right:calc(50% - 50vw + 12px);width:calc(50vw - 12px);height:calc(100% + 160px);z-index:0;pointer-events:none;opacity:0;transition:opacity .9s ease;-webkit-mask-image:radial-gradient(ellipse 70% 58% at 56% 42%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 70% 58% at 56% 42%,#000 45%,transparent 100%)}
 .hero .world.on{opacity:1}
 .hero .silk{transition:opacity .9s ease}
 html.world-on .hero .silk{opacity:0}
 @media (max-width:720px){
   .hero .world{top:-110px;width:100vw;height:300px;-webkit-mask-image:radial-gradient(ellipse 72% 62% at 64% 42%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 72% 62% at 64% 42%,#000 45%,transparent 100%)}
 }
+
+/* Labels on the 3D stops */
+.hero .world-tags{position:absolute;top:-160px;right:calc(50% - 50vw + 12px);width:calc(50vw - 12px);height:calc(100% + 160px);z-index:1;pointer-events:none;opacity:0;transition:opacity .45s ease;overflow:hidden}
+.hero .world-tags.show{opacity:1}
+.wtag{position:absolute;left:0;top:0;white-space:nowrap;pointer-events:auto;border:1px solid var(--line);background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--ink);font:inherit;font-size:12px;font-weight:600;line-height:1.3;padding:4px 10px;border-radius:var(--radius-full);box-shadow:var(--shadow-sm);cursor:pointer;transition:background .15s ease-out,color .15s ease-out,border-color .15s ease-out,opacity .2s ease}
+.wtag:hover{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.wtag.still{cursor:default;pointer-events:none;color:var(--muted);font-weight:500}
+.wtag.off{opacity:0;pointer-events:none}
+.wtag[hidden]{display:none}
+.ai-news-shell,.brief-card,#compassTabs{scroll-margin-top:96px}
+@media (max-width:720px){.hero .world-tags{top:-110px;width:100vw;height:300px}.wtag{font-size:11px;padding:3px 8px}.wtag.nm{display:none}}
+
+/* AI industry map */
+#industry .im-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:8px 0 16px}
+#industry .im-head h2{font-size:24px;line-height:1.25;font-weight:600;letter-spacing:-.01em;color:var(--ink);margin:0 0 4px}
+#industry .im-head p{max-width:640px;margin:0}
+.im-overview{flex-shrink:0;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font:inherit;font-size:13px;font-weight:600;border-radius:var(--radius-full);padding:7px 14px;cursor:pointer;transition:background .15s ease-out,color .15s ease-out}
+.im-overview.active,.im-overview:hover{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.im-wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}
+.im-stage{position:relative;height:600px;border-radius:var(--radius-xl);background:radial-gradient(ellipse at 55% 40%,#FFFFFF 0%,var(--bg) 72%);border:1px solid var(--line);box-shadow:var(--shadow-sm);overflow:hidden}
+.im-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.im-tags{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s ease;z-index:1}
+.im-tags.show{opacity:1}
+.im-tags .wtag{font-size:11px;padding:3px 9px}
+.im-layers{position:absolute;left:12px;top:12px;z-index:2;display:flex;flex-direction:column;gap:6px;list-style:none;margin:0;padding:0}
+.im-layers button{display:flex;align-items:center;gap:8px;white-space:nowrap;border:1px solid var(--line);background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:var(--radius-full);padding:4px 12px 4px 4px;font:inherit;font-size:12px;font-weight:600;color:var(--ink);cursor:pointer;box-shadow:var(--shadow-sm);transition:background .15s ease-out,color .15s ease-out}
+.im-layers button:hover{background:var(--surface)}
+.im-layers button.active{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.im-num{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 4px;border-radius:var(--radius-full);background:var(--layer);color:var(--layer-ink);font-size:10px;font-weight:700}
+.im-stage.no3d{height:auto;padding:16px;background:var(--surface)}
+.im-stage.no3d .im-layers{position:static}
+.im-stage.no3d .im-tags{display:none}
+.im-panel-card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--layer);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);padding:22px 24px}
+.im-kicker{font-size:12px;font-weight:600;color:var(--accent);margin-bottom:4px}
+.im-panel-card h3{font-size:22px;font-weight:600;letter-spacing:-.01em;margin:0 0 6px}
+.im-summary{color:var(--ink);font-size:15px;line-height:1.55;margin:0 0 8px}
+.im-why{margin:0 0 14px}
+.im-cats{display:grid;gap:10px;max-height:430px;overflow:auto;padding-right:4px}
+.im-cat{border:1px solid var(--line);border-radius:var(--radius-lg);padding:12px 14px;background:var(--bg)}
+.im-cat-head{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;border:0;background:none;font:inherit;color:var(--ink);cursor:pointer;padding:0;text-align:left}
+.im-cat-head span{font-size:12px;color:var(--accent);font-weight:600;white-space:nowrap}
+.im-cat p{margin:4px 0 8px}
+.im-chips{display:flex;flex-wrap:wrap;gap:6px}
+.im-chips button{border:1px solid var(--line-strong);background:var(--surface);border-radius:var(--radius-full);padding:3px 10px;font:inherit;font-size:12px;font-weight:600;color:var(--primary-ink);cursor:pointer;transition:background .15s ease-out}
+.im-chips button:hover{background:var(--primary-soft)}
+.im-dot{display:block;width:24px;height:24px;border-radius:var(--radius-full);background:var(--layer)}
+.im-domains{margin-top:40px}
+.im-domain{text-align:left;font:inherit;color:inherit;cursor:pointer}
+@media (max-width:980px){.im-wrap{grid-template-columns:1fr}.im-stage{height:520px}.im-cats{max-height:none}}
+@media (max-width:720px){.im-stage{height:430px}.im-layers{top:auto;bottom:8px;left:8px;right:8px;flex-direction:row;overflow-x:auto;padding-bottom:2px}.im-layers li{flex-shrink:0}.im-layers button{font-size:11px;padding:3px 10px 3px 3px}.im-num{min-width:18px;height:18px;font-size:9px}#industry .im-head{flex-direction:column;align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -1163,7 +1213,7 @@ html.world-on .hero .silk{opacity:0}
   <div id="regs" class="compass-panel"><div class="split"><div><div class="grid two" id="regGrid"></div></div><aside class="robot compliance-officer"><div class="robot-title"><span>Regulation finder</span></div><p class="small">A quick lookup by region and use case. Rule-based, not an AI model.</p><div class="multi-dropdown" id="complianceRegionSelect"><button class="multi-select-btn" type="button" onclick="toggleRegionMenu(event)"><span id="regionSelectLabel">EU</span><span class="multi-select-caret">⌄</span></button><div class="multi-select-menu" id="regionMenu"><label class="multi-option"><input type="checkbox" value="EU" checked onchange="toggleComplianceRegion('EU')"> EU</label><label class="multi-option"><input type="checkbox" value="UK" onchange="toggleComplianceRegion('UK')"> UK</label><label class="multi-option"><input type="checkbox" value="US" onchange="toggleComplianceRegion('US')"> US</label><label class="multi-option"><input type="checkbox" value="China" onchange="toggleComplianceRegion('China')"> China</label><label class="multi-option"><input type="checkbox" value="Singapore" onchange="toggleComplianceRegion('Singapore')"> Singapore</label><label class="multi-option"><input type="checkbox" value="Global" onchange="toggleComplianceRegion('Global')"> Global</label></div></div><input type="hidden" id="complianceRegion" value="EU" /><textarea id="complianceText" placeholder="Example: Swedish fintech uses an AI model to rank loan applicants, detect fraud, and generate customer explanations."></textarea><button class="pill-btn primary" onclick="complianceBot()">Map obligations</button><div class="answer compliance-result" id="complianceAnswer">Add a region and use case to get a clean regulation map: relevant regulation, chapter/article, why it matters, and first actions.</div></aside></div></div>
   <div id="history" class="compass-panel"><div class="timeline" id="historyList"></div></div>
   <div id="landscape" class="compass-panel"><div class="grid three" id="landscapeGrid"></div></div>
-  <div id="industry" class="compass-panel"><div class="industry-map-wrap"><div class="industry-map-intro"><div><h2>AI Industry Visual Map</h2><p class="small">A clickable market map of representative AI companies, products, infrastructure, applications, and governance layers. Click any block to open a detail card and expand next-level items.</p></div><span class="live-pill">Interactive</span></div><div class="industry-map" id="industryMap"></div><div class="industry-drilldown" id="industryDrilldown"><div class="empty-state">Select a block to expand companies, products, signals, and next-level items.</div></div></div></div>
+  <div id="industry" class="compass-panel"><div class="im-head"><div><h2>AI industry map</h2><p class="small">Seven layers, from the chips and clouds at the bottom to the apps people use at the top, with governance around all of them. Pick a layer to fly there, then open any company.</p></div><button type="button" class="im-overview" id="imOverview" hidden onclick="window.imWorld&&window.imWorld.overview()">Whole stack</button></div><div class="im-wrap"><div class="im-stage" id="imStage"><div class="im-tags" id="imTags" aria-hidden="true"></div><ol class="im-layers" id="imLayers" aria-label="Industry layers"></ol></div><div class="im-panel" id="industryMap" aria-live="polite"></div></div><section class="im-domains" id="imDomains"></section></div>
 </section>
 <section class="page" id="page-knowledge">
   <div class="hero"><svg class="silk" viewBox="0 0 460 360" aria-hidden="true" focusable="false"><g filter="url(#silk-blur)"><path d="M60,380 C140,260 200,300 270,190 S390,40 480,10 L480,110 C400,140 340,230 280,280 S160,380 120,400 Z" fill="url(#silk-c)"/><path d="M110,380 C190,250 250,270 310,170 S420,20 500,-20 L500,60 C430,90 370,190 320,240 S220,360 170,400 Z" fill="url(#silk-a)"/><path d="M200,390 C260,300 320,290 370,200 S450,80 500,50 L500,140 C450,170 410,250 370,300 S290,380 250,410 Z" fill="url(#silk-b)" opacity=".9"/></g></svg><div class="eyebrow" data-i18n="knowledgeEyebrow">AI Playbook</div><h1 data-i18n="knowledgeTitle">Reusable AI playbooks.</h1><p class="lead" data-i18n="knowledgeLead">How I take an AI use case from the first workshop to a solution the client can run.</p></div>
@@ -2961,7 +3011,7 @@ function openEnterpriseDomain(id){
  if(!domain)return;
  modalTitle.textContent=id==='overview'?'Enterprise AI':domain.title;
  const related=id==='overview'?enterpriseKnowledgeDomains.filter(x=>x.id!=='overview'):enterpriseKnowledgeDomains.filter(x=>x.id!==id && x.id!=='overview');
- modalBody.innerHTML=`<div class="industry-modal-grid"><div class="industry-detail-card"><div class="landscape-hero"><div class="landscape-big-icon">${id==='overview'?'✳️':'🧭'}</div><div><h2>${escapeHtml(id==='overview'?'Enterprise AI':domain.title)}</h2><p class="small">${escapeHtml(domain.subtitle||domain.lines?.join(' · ')||'')}</p><div class="industry-metric-row">${(domain.tags||[]).slice(0,6).map(tag=>`<span class="industry-metric">${escapeHtml(tag)}</span>`).join('')}</div></div></div><h3>${id==='overview'?'Overview':'What it covers'}</h3><p class="small">${escapeHtml(domain.details)}</p><div class="enterprise-grid-2"><div class="enterprise-mini-card"><h4>What company needs to know</h4>${renderList(domain.know||[])}</div><div class="enterprise-mini-card"><h4>What company needs to prepare</h4>${renderList(domain.prepare||[])}</div><div class="enterprise-mini-card"><h4>What company needs to learn</h4>${renderList(domain.learn||[])}</div><div class="enterprise-mini-card"><h4>What company likely pays for</h4>${renderList(domain.pay||[])}</div></div></div><div class="industry-detail-card"><h3>${id==='overview'?'Six domains':'Core subitems'}</h3>${renderSubitems(domain.subitems||related,id)}${id!=='overview'?`<h3 style="margin-top:16px">Related domains</h3><div class="industry-subitem-list">${related.map(item=>`<button class="industry-subitem" onclick="openEnterpriseDomain('${item.id}')"><strong>${escapeHtml(item.number?item.number+' '+item.title:item.label)}</strong><p>${escapeHtml(item.lines?item.lines.join(' · '):item.details)}</p></button>`).join('')}</div>`:''}</div></div>`;
+ modalBody.innerHTML=`<div class="industry-modal-grid"><div class="industry-detail-card"><div class="landscape-hero"><div class="landscape-big-icon"><span class="im-dot" style="--layer:#3B5BDB"></span></div><div><h2>${escapeHtml(id==='overview'?'Enterprise AI':domain.title)}</h2><p class="small">${escapeHtml(domain.subtitle||domain.lines?.join(' · ')||'')}</p><div class="industry-metric-row">${(domain.tags||[]).slice(0,6).map(tag=>`<span class="industry-metric">${escapeHtml(tag)}</span>`).join('')}</div></div></div><h3>${id==='overview'?'Overview':'What it covers'}</h3><p class="small">${escapeHtml(domain.details)}</p><div class="enterprise-grid-2"><div class="enterprise-mini-card"><h4>What company needs to know</h4>${renderList(domain.know||[])}</div><div class="enterprise-mini-card"><h4>What company needs to prepare</h4>${renderList(domain.prepare||[])}</div><div class="enterprise-mini-card"><h4>What company needs to learn</h4>${renderList(domain.learn||[])}</div><div class="enterprise-mini-card"><h4>What company likely pays for</h4>${renderList(domain.pay||[])}</div></div></div><div class="industry-detail-card"><h3>${id==='overview'?'Six domains':'Core subitems'}</h3>${renderSubitems(domain.subitems||related,id)}${id!=='overview'?`<h3 style="margin-top:16px">Related domains</h3><div class="industry-subitem-list">${related.map(item=>`<button class="industry-subitem" onclick="openEnterpriseDomain('${item.id}')"><strong>${escapeHtml(item.number?item.number+' '+item.title:item.label)}</strong><p>${escapeHtml(item.lines?item.lines.join(' · '):item.details)}</p></button>`).join('')}</div>`:''}</div></div>`;
  modal.classList.add('open');
 }
 function openEnterpriseTag(id,tag){
@@ -3290,12 +3340,15 @@ function toggleLang(){langMenu.classList.toggle('open')}
 /* v35 broader language localization */
 const contentLexicon={
   zh:{
+    "AI industry map":"AI 产业地图","Seven layers, from the chips and clouds at the bottom to the apps people use at the top, with governance around all of them. Pick a layer to fly there, then open any company.":"七个层级，从底部的芯片和云，到顶部人们使用的应用，治理贯穿所有层级。选择一个层级飞过去，再打开任意公司。","Whole stack":"整个技术栈","Layer":"层级","items":"项","What enterprise AI needs":"企业 AI 需要什么","Six domains a company has to cover to move from experiments to repeatable value. Open one for what to know, prepare, learn and pay for.":"企业要从试验走向可重复的价值，需要覆盖六个领域。打开任意一个，查看需要了解、准备、学习和投入的内容。",
     "Live-looking AI resource dashboard":"实时 AI 资源仪表盘","Curated channels and reference links are separated from heavier knowledge areas so the hub stays quick to scan.":"精选频道和参考链接与更重的知识区分开，让首页保持快速、清爽、易扫读。","AI News":"AI 新闻","Live":"实时","Ranked Models & Tools":"模型与工具排行","Benchmark-oriented model and tool shortlist with access and category filters.":"按基准与实用性整理的模型和工具清单，支持访问方式与类别筛选。","Benchmarked":"已基准化","AI Repos":"AI 仓库","GitHub":"GitHub","Skills":"技能","Applied":"应用型","Curated prompt library":"精选提示词库","Longer, reusable prompt templates curated from proven prompt-library patterns and official prompting guidance.":"更长、更可复用的提示词模板，参考成熟提示词库和官方提示指南整理。","AI tool robot":"AI 工具机器人","Tell it your purpose. It suggests model, tool, skill, and prompt stack.":"告诉它你的目标，它会推荐模型、工具、技能和提示词组合。","Recommend stack":"推荐组合","Try: “build a pitch deck”, “summarize papers”, “code a web app”, “make AI video”, or “check compliance”.":"试试：“做路演文稿”“总结论文”“写网页应用”“制作 AI 视频”或“检查合规”。","Search glossary, courses, papers, regulations, history…":"搜索术语、课程、论文、监管、历史…","Regulation finder":"法规查询","A quick lookup by region and use case. Rule-based, not an AI model.":"按地区和用例快速查询。基于规则，不是 AI 模型。","AI Architecture":"AI 架构","Map obligations":"映射义务","Add a region and use case to get a clean regulation map: relevant regulation, chapter/article, why it matters, and first actions.":"添加地区和用例，生成清晰的监管映射：相关法规、章节/条款、相关原因和第一步行动。","AI Product Explorer":"AI 产品探索者","Malmö, Sweden":"瑞典 Malmö","AI Product":"AI 产品","Data + Regulation":"数据 + 监管","Get in touch":"联系我","Have an idea you want to explore? Building something with AI and need a thinking partner? Or just want to talk about what is possible — I am always up for an interesting conversation.":"有想探索的想法？正在用 AI 做东西，需要一个思考伙伴？或者只是想聊聊什么是可能的——我一直欢迎有趣的对话。","Email":"邮箱","LinkedIn":"领英","All":"全部","All access":"全部访问方式","All categories":"全部类别","Open":"开源","Closed":"闭源","Open resource":"开源资源","Closed / hosted":"闭源 / 托管","Repo":"仓库","Skill":"技能","Copy":"复制","Source pattern":"来源模式","Application":"应用","Community":"社区","Visual":"视觉","Application logic":"应用逻辑","Preview workflow":"预览工作流","Open application":"打开应用","Logic":"逻辑","AI Glossary":"AI 术语","AI Courses":"AI 课程","AI Papers":"AI 论文","AI Regulations":"AI 监管","AI History":"AI 历史","AI Landscape":"AI 生态","Landscape":"生态","Maturity signal":"成熟度信号","models/tools shown":"个模型/工具","repositories shown":"个仓库","skills shown":"项技能","Access":"访问方式","Category":"类别","Filter":"筛选","stories":"条新闻","refreshed":"已刷新",
     "Regulatory Monitor":"监管监控器","Long Distance":"远距离","Whos Undercovering?":"谁是卧底？","OOTD":"今日穿搭","FengShui & BaZi":"风水与八字","Nothing":"Nothing","Live EBA and AI regulatory updates — browse rules, track a timeline, and stay ahead of compliance changes.":"实时 EBA 与 AI 监管更新——浏览规则、跟踪时间线，提前掌握合规变化。","Weather and local news for a place on your mind — useful for long-distance relationships, travel planning, or caring about somewhere far away.":"关注某个远方地点的天气与本地新闻——适合异地关系、旅行规划或关心远方的人。","Party word game where everyone talks about the same topic except the undercover agent. Find the impostor before it is too late.":"派对词语游戏：除卧底外，大家围绕同一主题发言。及时找出冒充者。","Daily outfit assistant — get weather-based outfit ideas or style looks from your own closet with a personalised figure.":"每日穿搭助手——基于天气和个人衣橱生成穿搭建议与风格造型。","Daily fortune guide based on ancient Chinese FengShui. Calculate BaZi and ask the oracle questions about destiny.":"基于中国传统风水的每日运势指南。可计算八字并向 AI Oracle 提问。","Private rooms for quiet conversations. Create a room, set a password, and share it with whoever should find it.":"用于安静对话的私人房间。创建房间、设置密码，并分享给该看到的人。","Fetches regulatory feeds, filters by topic, highlights selected items, and shows a timeline for compliance monitoring.":"抓取监管信息流，按主题筛选，高亮选中项目，并显示合规监控时间线。","Search city, fetch weather forecast, show local context, and link to source news.":"搜索城市、获取天气预报、展示本地背景，并链接原始新闻。","Select players and category, deal hidden roles, flip cards, translate words, kick suspected players, reveal result.":"选择玩家和类别，分发隐藏角色，翻卡、翻译词语、踢出嫌疑人并揭示结果。","Combines profile, local weather, closet uploads, and style chips to recommend a wearable outfit.":"结合个人资料、本地天气、衣橱上传和风格标签，推荐可穿的造型。","Uses real pillar logic for year, month, day, and hour pillars; production BaZi uses solar-term calendar precision and timezone handling.":"使用年、月、日、时柱的真实柱逻辑；生产级八字需要节气历精度和时区处理。","Password-protected room flow with simple private conversation space and shareable access pattern.":"带密码保护的房间流程，提供简单私人对话空间和可分享访问方式。",
     "How to choose an AI tool":"如何选择 AI 工具","Prompt operating system":"提示词操作系统","AI compliance workflow":"AI 合规流程","AI product delivery":"AI 产品交付","AI content production":"AI 内容生产","Data + AI analytics":"数据 + AI 分析","Daily Chinese almanac preview with personal BaZi testing.":"每日黄历预览与个人八字测试。","Test your BaZi":"测试你的八字","Birth date":"出生日期","Birth time":"出生时间","Birth place":"出生地点","Calculate BaZi":"计算八字","Your BaZi profile":"你的八字档案","Dominant element":"主导五行","Today’s tendency":"今日倾向","Recent week":"近一周","Recent month":"近一月","Place context":"地点背景","Thursday, May 14, 2026":"2026年5月14日 星期四","✅ Favorable Today · 今日宜":"✅ 今日宜","⛔ Avoid Today · 今日忌":"⛔ 今日忌","Real estate deals":"房地产交易","Construction start":"开工建设","Business negotiations":"商务谈判","Family gatherings":"家庭聚会","Meditation":"冥想","Breaking ground":"动土","Moving homes":"搬家","Starting diets":"开始节食","Water sports":"水上运动","Enter birth time and place to generate a BaZi four-pillar profile and today’s destiny reading. Uses real pillar logic; production BaZi uses solar-term calendar precision and timezone handling.":"输入出生时间和地点，生成八字四柱与今日运势。使用真实柱逻辑；生产级八字需要节气历精度和时区处理。"
   },
-  da:{"AI News":"AI-nyheder","Live":"Live","Ranked Models & Tools":"Rangerede modeller og værktøjer","AI Repos":"AI-repos","Skills":"Kompetencer","Curated prompt library":"Kurateret promptbibliotek","AI tool robot":"AI-værktøjsrobot","Recommend stack":"Anbefal stack","Regulation finder":"Regelfinder","A quick lookup by region and use case. Rule-based, not an AI model.":"Et hurtigt opslag efter region og use case. Regelbaseret, ikke en AI-model.","AI Architecture":"AI-arkitektur","Map obligations":"Kortlæg forpligtelser","AI Product Explorer":"AI Product Explorer","Malmö, Sweden":"Malmø, Sverige","Data + Regulation":"Data + regulering","Get in touch":"Kontakt mig","All":"Alle","All access":"Alle adgangstyper","All categories":"Alle kategorier","Open":"Open","Closed":"Closed","Open resource":"Åben ressource","Closed / hosted":"Lukket / hosted","Repo":"Repo","Skill":"Kompetence","Copy":"Kopiér","Source pattern":"Kildemønster","Application":"Applikation","Community":"Community","Visual":"Visuelt","Application logic":"Applikationslogik","Preview workflow":"Preview-workflow","Open application":"Åbn applikation","Logic":"Logik","AI Glossary":"AI-ordliste","AI Courses":"AI-kurser","AI Papers":"AI-papers","AI Regulations":"AI-regulering","AI History":"AI-historie","AI Landscape":"AI-landskab","Landscape":"Landskab","Maturity signal":"Modenhedssignal","models/tools shown":"modeller/værktøjer vist","repositories shown":"repositories vist","skills shown":"kompetencer vist","Access":"Adgang","Category":"Kategori","Filter":"Filter","stories":"historier","refreshed":"opdateret","Daily Chinese almanac preview with personal BaZi testing.":"Daglig kinesisk almanak-preview med personlig BaZi-test.","Test your BaZi":"Test din BaZi","Birth date":"Fødselsdato","Birth time":"Fødselstidspunkt","Birth place":"Fødested","Calculate BaZi":"Beregn BaZi","Your BaZi profile":"Din BaZi-profil","Dominant element":"Dominerende element","Today’s tendency":"Dagens tendens","Recent week":"Seneste uge","Recent month":"Seneste måned","Place context":"Stedskontekst"},
-  sv:{"AI News":"AI-nyheter","Live":"Live","Ranked Models & Tools":"Rankade modeller och verktyg","AI Repos":"AI-repon","Skills":"Färdigheter","Curated prompt library":"Kurerat promptbibliotek","AI tool robot":"AI-verktygsrobot","Recommend stack":"Rekommendera stack","Regulation finder":"Regelsökare","A quick lookup by region and use case. Rule-based, not an AI model.":"En snabb sökning efter region och användningsfall. Regelbaserad, inte en AI-modell.","AI Architecture":"AI-arkitektur","Map obligations":"Kartlägg skyldigheter","AI Product Explorer":"AI Product Explorer","Malmö, Sweden":"Malmö, Sverige","Data + Regulation":"Data + reglering","Get in touch":"Hör av dig","All":"Alla","All access":"Alla åtkomsttyper","All categories":"Alla kategorier","Open":"Öppen","Closed":"Stängd","Open resource":"Öppen resurs","Closed / hosted":"Stängd / hosted","Repo":"Repo","Skill":"Färdighet","Copy":"Kopiera","Source pattern":"Källmönster","Application":"Applikation","Community":"Community","Visual":"Visuellt","Application logic":"Applikationslogik","Preview workflow":"Förhandsflöde","Open application":"Öppna applikation","Logic":"Logik","AI Glossary":"AI-ordlista","AI Courses":"AI-kurser","AI Papers":"AI-papers","AI Regulations":"AI-reglering","AI History":"AI-historia","AI Landscape":"AI-landskap","Landscape":"Landskap","Maturity signal":"Mognadssignal","models/tools shown":"modeller/verktyg visas","repositories shown":"repositories visas","skills shown":"färdigheter visas","Access":"Åtkomst","Category":"Kategori","Filter":"Filter","stories":"nyheter","refreshed":"uppdaterad","Daily Chinese almanac preview with personal BaZi testing.":"Daglig kinesisk almanacksförhandsvisning med personlig BaZi-test.","Test your BaZi":"Testa din BaZi","Birth date":"Födelsedatum","Birth time":"Födelsetid","Birth place":"Födelseplats","Calculate BaZi":"Beräkna BaZi","Your BaZi profile":"Din BaZi-profil","Dominant element":"Dominerande element","Today’s tendency":"Dagens tendens","Recent week":"Senaste veckan","Recent month":"Senaste månaden","Place context":"Platskontext"}
+  da:{
+    "AI industry map":"AI-branchekort","Seven layers, from the chips and clouds at the bottom to the apps people use at the top, with governance around all of them. Pick a layer to fly there, then open any company.":"Syv lag, fra chips og cloud i bunden til de apps, folk bruger, i toppen, med governance rundt om det hele. Vælg et lag for at flyve derhen, og åbn så et hvilket som helst firma.","Whole stack":"Hele stakken","Layer":"Lag","items":"emner","What enterprise AI needs":"Hvad enterprise AI kræver","Six domains a company has to cover to move from experiments to repeatable value. Open one for what to know, prepare, learn and pay for.":"Seks domæner, en virksomhed skal dække for at gå fra eksperimenter til værdi, der kan gentages. Åbn et for at se, hvad man skal vide, forberede, lære og betale for.","AI News":"AI-nyheder","Live":"Live","Ranked Models & Tools":"Rangerede modeller og værktøjer","AI Repos":"AI-repos","Skills":"Kompetencer","Curated prompt library":"Kurateret promptbibliotek","AI tool robot":"AI-værktøjsrobot","Recommend stack":"Anbefal stack","Regulation finder":"Regelfinder","A quick lookup by region and use case. Rule-based, not an AI model.":"Et hurtigt opslag efter region og use case. Regelbaseret, ikke en AI-model.","AI Architecture":"AI-arkitektur","Map obligations":"Kortlæg forpligtelser","AI Product Explorer":"AI Product Explorer","Malmö, Sweden":"Malmø, Sverige","Data + Regulation":"Data + regulering","Get in touch":"Kontakt mig","All":"Alle","All access":"Alle adgangstyper","All categories":"Alle kategorier","Open":"Open","Closed":"Closed","Open resource":"Åben ressource","Closed / hosted":"Lukket / hosted","Repo":"Repo","Skill":"Kompetence","Copy":"Kopiér","Source pattern":"Kildemønster","Application":"Applikation","Community":"Community","Visual":"Visuelt","Application logic":"Applikationslogik","Preview workflow":"Preview-workflow","Open application":"Åbn applikation","Logic":"Logik","AI Glossary":"AI-ordliste","AI Courses":"AI-kurser","AI Papers":"AI-papers","AI Regulations":"AI-regulering","AI History":"AI-historie","AI Landscape":"AI-landskab","Landscape":"Landskab","Maturity signal":"Modenhedssignal","models/tools shown":"modeller/værktøjer vist","repositories shown":"repositories vist","skills shown":"kompetencer vist","Access":"Adgang","Category":"Kategori","Filter":"Filter","stories":"historier","refreshed":"opdateret","Daily Chinese almanac preview with personal BaZi testing.":"Daglig kinesisk almanak-preview med personlig BaZi-test.","Test your BaZi":"Test din BaZi","Birth date":"Fødselsdato","Birth time":"Fødselstidspunkt","Birth place":"Fødested","Calculate BaZi":"Beregn BaZi","Your BaZi profile":"Din BaZi-profil","Dominant element":"Dominerende element","Today’s tendency":"Dagens tendens","Recent week":"Seneste uge","Recent month":"Seneste måned","Place context":"Stedskontekst"},
+  sv:{
+    "AI industry map":"AI-branschkarta","Seven layers, from the chips and clouds at the bottom to the apps people use at the top, with governance around all of them. Pick a layer to fly there, then open any company.":"Sju lager, från chip och moln längst ner till apparna som folk använder högst upp, med styrning runt alltihop. Välj ett lager för att flyga dit och öppna sedan vilket företag som helst.","Whole stack":"Hela stacken","Layer":"Lager","items":"poster","What enterprise AI needs":"Vad enterprise AI kräver","Six domains a company has to cover to move from experiments to repeatable value. Open one for what to know, prepare, learn and pay for.":"Sex områden som ett företag behöver täcka för att gå från experiment till värde som går att upprepa. Öppna ett för att se vad man ska veta, förbereda, lära sig och betala för.","AI News":"AI-nyheter","Live":"Live","Ranked Models & Tools":"Rankade modeller och verktyg","AI Repos":"AI-repon","Skills":"Färdigheter","Curated prompt library":"Kurerat promptbibliotek","AI tool robot":"AI-verktygsrobot","Recommend stack":"Rekommendera stack","Regulation finder":"Regelsökare","A quick lookup by region and use case. Rule-based, not an AI model.":"En snabb sökning efter region och användningsfall. Regelbaserad, inte en AI-modell.","AI Architecture":"AI-arkitektur","Map obligations":"Kartlägg skyldigheter","AI Product Explorer":"AI Product Explorer","Malmö, Sweden":"Malmö, Sverige","Data + Regulation":"Data + reglering","Get in touch":"Hör av dig","All":"Alla","All access":"Alla åtkomsttyper","All categories":"Alla kategorier","Open":"Öppen","Closed":"Stängd","Open resource":"Öppen resurs","Closed / hosted":"Stängd / hosted","Repo":"Repo","Skill":"Färdighet","Copy":"Kopiera","Source pattern":"Källmönster","Application":"Applikation","Community":"Community","Visual":"Visuellt","Application logic":"Applikationslogik","Preview workflow":"Förhandsflöde","Open application":"Öppna applikation","Logic":"Logik","AI Glossary":"AI-ordlista","AI Courses":"AI-kurser","AI Papers":"AI-papers","AI Regulations":"AI-reglering","AI History":"AI-historia","AI Landscape":"AI-landskap","Landscape":"Landskap","Maturity signal":"Mognadssignal","models/tools shown":"modeller/verktyg visas","repositories shown":"repositories visas","skills shown":"färdigheter visas","Access":"Åtkomst","Category":"Kategori","Filter":"Filter","stories":"nyheter","refreshed":"uppdaterad","Daily Chinese almanac preview with personal BaZi testing.":"Daglig kinesisk almanacksförhandsvisning med personlig BaZi-test.","Test your BaZi":"Testa din BaZi","Birth date":"Födelsedatum","Birth time":"Födelsetid","Birth place":"Födelseplats","Calculate BaZi":"Beräkna BaZi","Your BaZi profile":"Din BaZi-profil","Dominant element":"Dominerande element","Today’s tendency":"Dagens tendens","Recent week":"Senaste veckan","Recent month":"Senaste månaden","Place context":"Platskontext"}
 };
 function LT(s){ if(s===undefined||s===null)return ''; const key=String(s); return (lang==='en'?key:(contentLexicon[lang]&&contentLexicon[lang][key])||key); }
 function localizeStatic(root=document.body){
@@ -3509,14 +3562,26 @@ function renderCompass(){
 
 
 function getIndustryLayer(id){return industryMap.find(layer=>layer.id===id)||industryMap[0]}
+const IM_COLORS={applications:'#A794FF',agents:'#8B9CFF',access:'#5AC8FA',platform:'#7FB6F5',data:'#6E8FF0',models:'#3B5BDB',infra:'#1B2A4E',governance:'#9AA6C2'};
+function imTitle(t){t=String(t||'');return t.charAt(0)+t.slice(1).toLowerCase()}
+function imInk(hex){const n=parseInt(String(hex).slice(1),16),r=(n>>16)&255,g=(n>>8)&255,b=n&255;return (0.2126*r+0.7152*g+0.0722*b)/255>0.55?'#1B2A4E':'#FFFFFF'}
+function renderEnterpriseDomainCards(){
+ const ds=enterpriseKnowledgeDomains.filter(d=>d.id!=='overview');
+ return `<div class="im-head"><div><h2>${LT('What enterprise AI needs')}</h2><p class="small">${LT('Six domains a company has to cover to move from experiments to repeatable value. Open one for what to know, prepare, learn and pay for.')}</p></div></div><div class="grid three">${ds.map((d,i)=>`<button type="button" class="card im-domain" onclick="openEnterpriseDomain('${d.id}')"><span class="arch-num">${String(i+1).padStart(2,'0')}</span><h3>${LT(d.title)}</h3><p class="small">${LT((d.lines||[]).join(', '))}</p></button>`).join('')}</div>`;
+}
 function renderIndustryMap(){
  const mapEl=document.getElementById('industryMap');
- const drillEl=document.getElementById('industryDrilldown');
- if(!mapEl||!drillEl)return;
+ if(!mapEl)return;
  const active=getIndustryLayer(activeIndustryId);
- const layerIndex=industryMap.findIndex(layer=>layer.id===active.id);
- mapEl.innerHTML=`<div class="industry-stack-layout"><div class="industry-stack-side"><div class="industry-stack-heading">AI INDUSTRY STACK</div><div class="industry-stack-3d">${industryMap.map((layer,i)=>{const top=20+i*68;return `<button class="stack-slab ${layer.id===active.id?'active':''}" style="top:${top}px;--slab:${layer.color}" onclick="openIndustryNode('${layer.id}');return false" type="button"><div class="stack-slab-inner"><div class="stack-slab-top"><div><div>${layer.title}</div><small>${layer.categories.length} categories</small></div><div class="stack-slab-num">${String(i+1).padStart(2,'0')}</div></div><div class="stack-slab-right"></div><div class="stack-slab-front"></div></div>${i===layerIndex?'<span class="stack-dot-link"></span><span class="stack-link-dash"></span>':''}</button>`}).join('')}</div></div><div class="industry-board-side"><div class="industry-board" style="--accent:${active.color}"><div class="industry-board-head"><div><h3>${LT(active.title)}</h3><p>${LT(active.summary)}</p></div><div class="industry-board-meta"><span class="tag">${LT('Layer')}</span><span class="tag">${active.categories.length} categories</span></div></div><div class="industry-board-body"><div class="industry-category-map">${active.categories.map((cat,idx)=>`<button class="industry-category-card ${idx===activeIndustryCategory?'active':''}" onclick="openIndustryCategory('${active.id}',${idx});return false" type="button"><div class="industry-category-top"><h4>${LT(cat.name)}</h4><span class="industry-count">${cat.items.length} items</span></div><p>${LT(cat.blurb)}</p><div class="industry-chip-cloud">${cat.items.slice(0,6).map((item,itemIdx)=>`<span class="industry-mini-chip" onclick="event.stopPropagation();openIndustryChild('${active.id}',${idx},${itemIdx})">${LT(item.name)}</span>`).join('')}</div></button>`).join('')}</div></div></div></div></div>${renderEnterpriseKnowledgeMap()}`;
- if(drillEl) drillEl.innerHTML='';
+ const idx=industryMap.findIndex(l=>l.id===active.id);
+ const list=document.getElementById('imLayers');
+ if(list) list.innerHTML=industryMap.map((l,i)=>{const c=IM_COLORS[l.id]||'#6E8FF0';return `<li><button type="button" class="${l.id===active.id?'active':''}" style="--layer:${c};--layer-ink:${imInk(c)}" onclick="openIndustryNode('${l.id}')"><span class="im-num">${String(i+1).padStart(2,'0')}</span><span>${LT(imTitle(l.title))}</span></button></li>`}).join('');
+ const color=IM_COLORS[active.id]||'#6E8FF0';
+ mapEl.innerHTML=`<div class="im-panel-card" style="--layer:${color}"><div class="im-kicker">${LT('Layer')} ${idx+1} / ${industryMap.length}</div><h3>${LT(imTitle(active.title))}</h3><p class="im-summary">${LT(active.summary)}</p><p class="small im-why">${LT(active.why)}</p><div class="im-cats">${active.categories.map((cat,ci)=>`<div class="im-cat"><button type="button" class="im-cat-head" onclick="openIndustryCategory('${active.id}',${ci})"><strong>${LT(cat.name)}</strong><span>${cat.items.length} ${LT('items')}</span></button><p class="small">${LT(cat.blurb)}</p><div class="im-chips">${cat.items.map((it,ii)=>`<button type="button" onclick="openIndustryChild('${active.id}',${ci},${ii})">${LT(it.name)}</button>`).join('')}</div></div>`).join('')}</div></div>`;
+ const dom=document.getElementById('imDomains'); if(dom) dom.innerHTML=renderEnterpriseDomainCards();
+ const panel=document.getElementById('industry');
+ if(panel&&panel.classList.contains('active')&&window.imWorldStart) window.imWorldStart();
+ if(window.imWorld) window.imWorld.go(active.id);
 }
 function openIndustryNode(id){
  activeIndustryId=id;
@@ -3530,7 +3595,7 @@ function openIndustryCategory(id,index){
  const layer=getIndustryLayer(id);
  const cat=layer.categories[index];
  modalTitle.textContent=cat.name;
- modalBody.innerHTML=`<div class="industry-modal-grid"><div class="industry-detail-card"><div class="landscape-hero"><div class="landscape-big-icon">${layer.icon}</div><div><h2>${LT(cat.name)}</h2><p class="small">${LT(cat.blurb)}</p><div class="industry-metric-row"><span class="industry-metric">${LT(layer.title)}</span><span class="industry-metric">${cat.items.length} ${LT('Next-level items')}</span></div></div></div><h3>${LT('Market role')}</h3><p class="small">${LT(layer.role)}</p><h3 style="margin-top:16px">${LT('Why it matters')}</h3><p class="small">${LT(layer.why)}</p></div><div class="industry-detail-card"><h3>${LT('Next-level items')}</h3><div class="industry-subitem-list">${cat.items.map((item,itemIdx)=>`<button class="industry-subitem" onclick="openIndustryChild('${layer.id}',${index},${itemIdx})"><strong>${LT(item.name)}</strong><p>${LT(item.type)} · ${LT(item.detail)}</p></button>`).join('')}</div></div></div>`;
+ modalBody.innerHTML=`<div class="industry-modal-grid"><div class="industry-detail-card"><div class="landscape-hero"><div class="landscape-big-icon"><span class="im-dot" style="--layer:${IM_COLORS[layer.id]||'#6E8FF0'}"></span></div><div><h2>${LT(cat.name)}</h2><p class="small">${LT(cat.blurb)}</p><div class="industry-metric-row"><span class="industry-metric">${LT(imTitle(layer.title))}</span><span class="industry-metric">${cat.items.length} ${LT('Next-level items')}</span></div></div></div><h3>${LT('Market role')}</h3><p class="small">${LT(layer.role)}</p><h3 style="margin-top:16px">${LT('Why it matters')}</h3><p class="small">${LT(layer.why)}</p></div><div class="industry-detail-card"><h3>${LT('Next-level items')}</h3><div class="industry-subitem-list">${cat.items.map((item,itemIdx)=>`<button class="industry-subitem" onclick="openIndustryChild('${layer.id}',${index},${itemIdx})"><strong>${LT(item.name)}</strong><p>${LT(item.type)} · ${LT(item.detail)}</p></button>`).join('')}</div></div></div>`;
  modal.classList.add('open');
 }
 function openIndustryChild(id,catIndex,itemIndex){
@@ -3541,7 +3606,7 @@ function openIndustryChild(id,catIndex,itemIndex){
  const cat=layer.categories[catIndex];
  const item=cat.items[itemIndex];
  modalTitle.textContent=item.name;
- modalBody.innerHTML=`<div class="industry-modal-grid"><div class="industry-detail-card"><div class="landscape-hero"><div class="landscape-big-icon">${layer.icon}</div><div><h2>${LT(item.name)}</h2><p class="small">${LT(item.type)}</p><div class="industry-metric-row"><span class="industry-metric">${LT(layer.title)}</span><span class="industry-metric">${LT(cat.name)}</span></div></div></div><h3>${LT('What it means')}</h3><p class="small">${LT(item.detail)}</p><h3 style="margin-top:16px">${LT('Why it matters')}</h3><p class="small">${LT(item.note||('Representative player inside '+cat.name+' of the '+layer.title.toLowerCase()+' layer.'))}</p></div><div class="industry-detail-card"><h3>${LT('Layer context')}</h3><p class="small">${LT(layer.summary)}</p><h3 style="margin-top:16px">${LT('Category context')}</h3><p class="small">${LT(cat.blurb)}</p><h3 style="margin-top:16px">${LT('Explore peers')}</h3><div class="industry-subitem-list">${cat.items.filter((_,idx)=>idx!==itemIndex).map((peer,peerIdx)=>`<button class="industry-subitem" onclick="openIndustryChild('${layer.id}',${catIndex},${cat.items.indexOf(peer)})"><strong>${LT(peer.name)}</strong><p>${LT(peer.type)} · ${LT(peer.detail)}</p></button>`).join('')}</div></div></div>`;
+ modalBody.innerHTML=`<div class="industry-modal-grid"><div class="industry-detail-card"><div class="landscape-hero"><div class="landscape-big-icon"><span class="im-dot" style="--layer:${IM_COLORS[layer.id]||'#6E8FF0'}"></span></div><div><h2>${LT(item.name)}</h2><p class="small">${LT(item.type)}</p><div class="industry-metric-row"><span class="industry-metric">${LT(imTitle(layer.title))}</span><span class="industry-metric">${LT(cat.name)}</span></div></div></div><h3>${LT('What it means')}</h3><p class="small">${LT(item.detail)}</p><h3 style="margin-top:16px">${LT('Why it matters')}</h3><p class="small">${LT(item.note||('Representative player inside '+cat.name+' of the '+layer.title.toLowerCase()+' layer.'))}</p></div><div class="industry-detail-card"><h3>${LT('Layer context')}</h3><p class="small">${LT(layer.summary)}</p><h3 style="margin-top:16px">${LT('Category context')}</h3><p class="small">${LT(cat.blurb)}</p><h3 style="margin-top:16px">${LT('Explore peers')}</h3><div class="industry-subitem-list">${cat.items.filter((_,idx)=>idx!==itemIndex).map((peer,peerIdx)=>`<button class="industry-subitem" onclick="openIndustryChild('${layer.id}',${catIndex},${cat.items.indexOf(peer)})"><strong>${LT(peer.name)}</strong><p>${LT(peer.type)} · ${LT(peer.detail)}</p></button>`).join('')}</div></div></div>`;
  modal.classList.add('open');
 }
 
@@ -4094,21 +4159,36 @@ applyInitialHash();
 </script>
 
 <script>
-/* Tab fly-through. A small 3D world in the silk colours, one stop per tab. Switching tabs flies the camera
-   to that stop on a curved path, zooming and turning on the way. three.js loads lazily from jsDelivr; without
-   WebGL, with reduced motion or with data saving on, the silk ribbon simply stays. */
+/* One lazy loader for three.js, shared by the hero world and the industry map */
+window.loadThree = function(){ return window.__threeP || (window.__threeP = import('https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.min.js')); };
+/* Moves a label down until it no longer overlaps the labels already placed this frame; returns its new centre y */
+window.unclash = function(boxes, x, y, w, h){
+  var x0 = x - w / 2, y0 = y - h / 2;
+  for (var k = 0; k < 8; k++){
+    var hit = null;
+    for (var i = 0; i < boxes.length; i++){ var b = boxes[i]; if (x0 < b[2] + 6 && x0 + w > b[0] - 6 && y0 < b[3] + 4 && y0 + h > b[1] - 4){ hit = b; break; } }
+    if (!hit) break; y0 = hit[3] + 5;
+  }
+  boxes.push([x0, y0, x0 + w, y0 + h]); return y0 + h / 2;
+};
+</script>
+<script>
+/* Tab fly-through. A small 3D world in the silk colours, one stop per tab. Each object stands for what is on
+   that page, and its labels lead there. Switching tabs flies the camera to the stop on a curved path, zooming
+   and turning on the way. Without WebGL, with reduced motion or with data saving on, the silk ribbon stays. */
 (function(){
   var reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   var saveData = !!(navigator.connection && navigator.connection.saveData);
   if (reduce || saveData) return;
   try { var probe = document.createElement('canvas'); if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) return; } catch (e) { return; }
-  var THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.min.js';
-  function start(){ import(THREE_URL).then(init).catch(function(){}); }
+  function start(){ window.loadThree().then(init).catch(function(){}); }
   if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1500 }); else setTimeout(start, 500);
 
   function init(THREE){
     var canvas = document.createElement('canvas');
     canvas.className = 'world'; canvas.setAttribute('aria-hidden', 'true');
+    var tagsEl = document.createElement('div');
+    tagsEl.className = 'world-tags'; tagsEl.setAttribute('aria-hidden', 'true');
     var renderer;
     try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'low-power' }); } catch (e) { return; }
     var narrow = matchMedia('(max-width:720px)');
@@ -4138,66 +4218,103 @@ applyInitialHash();
       var g = new THREE.ExtrudeGeometry(rounded(w, h, r), { depth: d, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 3, curveSegments: 6 });
       g.center(); return g;
     }
+
+    // Labels are off in the hero: the objects are just there to fly between. The industry map keeps its labels.
+    var LABELS = false;
+    var TAGS = {};
+    function tag(stopId, parent, off, text, action, cls){
+      if (!LABELS) return;
+      var a = new THREE.Object3D(); a.position.set(off[0], off[1], off[2]); parent.add(a);
+      var el = document.createElement(action ? 'button' : 'span');
+      el.className = 'wtag' + (action ? '' : ' still') + (cls ? ' ' + cls : ''); el.textContent = text; el.hidden = true;
+      if (action){ el.type = 'button'; el.tabIndex = -1; el.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); action(); }); }
+      tagsEl.appendChild(el); (TAGS[stopId] = TAGS[stopId] || []).push({ el: el, a: a });
+    }
+    function goTo(id){ return function(){ var el = document.getElementById(id); if (!el) return; var box = el.closest('.ai-news-shell, .brief-card') || el; if (box.hidden) return; box.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; }
+
     var floaters = [], spinners = [];
     function bob(o, amp, speed, phase){ floaters.push({ o: o, y: o.position.y, a: amp, s: speed, p: phase }); }
     var ST = {};
     function stop(id, x, y, z){ var g = new THREE.Group(); g.position.set(x, y, z); scene.add(g); ST[id] = g; return g; }
     var i, m, g;
 
-    // AI Hub: a wall of dashboard cards
+    // AI Hub: one card for each live panel, and the orb is the daily brief an open model writes
     g = stop('hub', 0, 0, 0);
-    var cardGeo = slab(4.4, 2.8, 0.34, 0.5), cardCols = [C.navy, C.blue, C.white, C.cyan, C.white, C.lilac, C.white, C.sky, C.mist];
-    for (i = 0; i < 9; i++){
+    var hubTags = [['AI News', 'newsList'], ['Models', 'modelRows'], ['Hugging Face', 'hfModelList'], ['AI Repos', 'repoList'], ['Agent skills', 'skillList'], ['Prompts', 'promptGrid']];
+    var cardGeo = slab(4.6, 2.9, 0.34, 0.5), cardCols = [C.navy, C.blue, C.white, C.cyan, C.lilac, C.sky];
+    for (i = 0; i < 6; i++){
       var r = Math.floor(i / 3), c = i % 3;
       m = new THREE.Mesh(cardGeo, mat(cardCols[i], { r: 0.32 }));
-      m.position.set((c - 1) * 5.1, (1 - r) * 3.5, -Math.abs(c - 1) * 1.6);
+      m.position.set((c - 1) * 5.4, (0.5 - r) * 3.9, -Math.abs(c - 1) * 1.6);
       m.rotation.y = -(c - 1) * 0.32;
       g.add(m); bob(m, 0.22, 0.55 + i * 0.06, i * 0.7);
+      tag('hub', m, [0, r ? -2.05 : 2.05, 0.3], hubTags[i][0], goTo(hubTags[i][1]), 'nm');
     }
-    m = new THREE.Mesh(new THREE.SphereGeometry(1.05, 40, 24), mat(C.cyan, { r: 0.18 }));
-    m.position.set(2.6, -0.4, 3.2); g.add(m); bob(m, 0.55, 0.9, 0);
+    var orb = new THREE.Mesh(new THREE.SphereGeometry(1.1, 40, 24), mat(C.cyan, { r: 0.18 }));
+    orb.position.set(0, -5.6, 3.2); g.add(orb); bob(orb, 0.45, 0.9, 0);
+    tag('hub', orb, [1.9, 0, 0], 'Today in AI', goTo('aiBrief'));
 
-    // AI Compass: rings and a swinging needle
+    // AI Compass: eight sections around the ring, and a needle that keeps looking for north
     g = stop('compass', 72, 10, -42); g.rotation.x = -0.32;
     g.add(new THREE.Mesh(new THREE.TorusGeometry(5.2, 0.42, 24, 120), mat(C.navy, { r: 0.3, m: 0.15 })));
     g.add(new THREE.Mesh(new THREE.TorusGeometry(3.9, 0.12, 12, 120), mat(C.lilac)));
+    for (i = 0; i < 8; i++){
+      m = new THREE.Mesh(new THREE.SphereGeometry(0.22, 12, 10), mat(i % 2 ? C.cyan : C.blue));
+      var ang = Math.PI / 2 - i * Math.PI / 4; m.position.set(Math.cos(ang) * 5.2, Math.sin(ang) * 5.2, 0.42); g.add(m);
+    }
     var needle = new THREE.Group();
     m = new THREE.Mesh(new THREE.ConeGeometry(0.55, 4.2, 4), mat(C.blue)); m.position.y = 2.1; needle.add(m);
     m = new THREE.Mesh(new THREE.ConeGeometry(0.55, 4.2, 4), mat(C.cyan)); m.position.y = -2.1; m.rotation.z = Math.PI; needle.add(m);
     g.add(needle); g.add(new THREE.Mesh(new THREE.SphereGeometry(0.6, 24, 16), mat(C.white)));
+    [['Glossary', 'glossary'], ['Architecture', 'architecture'], ['Courses', 'courses'], ['Papers', 'papers'], ['Regulations', 'regs'], ['History', 'history'], ['Landscape', 'landscape'], ['Industry map', 'industry']].forEach(function(t, k){
+      var a = Math.PI / 2 - k * Math.PI / 4;
+      tag('compass', g, [Math.cos(a) * 7.3, Math.sin(a) * 7.3, 0.4], t[0], function(){
+        if (typeof switchCompass !== 'function') return;
+        switchCompass(t[1]); var tabsRow = document.getElementById('compassTabs'); if (tabsRow) tabsRow.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
 
-    // AI Playbook: a staircase of six steps, one per playbook
+    // AI Playbook: six steps, one for each playbook, in the order the work happens
     g = stop('knowledge', 128, -4, 26);
     var stepCols = [C.navy, C.blue, C.sky, C.cyan, C.lilac, C.mist], stepGeo = slab(5.2, 3.2, 0.5, 0.5);
+    var pbShort = ['Find use cases', 'Choose the architecture', 'Design trusted agents', 'Build with Claude Code', 'Prove it with evals', 'Hand it over'];
     for (i = 0; i < 6; i++){
       m = new THREE.Mesh(stepGeo, mat(stepCols[i]));
       m.rotation.x = -Math.PI / 2;
       m.position.set((i - 2.5) * 1.55, (i - 2.5) * 1.1, -(i - 2.5) * 0.9);
       g.add(m); bob(m, 0.16, 0.7, i * 0.6);
+      tag('knowledge', m, [3.5, 0, 0], (i + 1) + '  ' + pbShort[i], (function(ix){ return function(){ if (typeof openPlaybook === 'function') openPlaybook(ix); }; })(i));
     }
 
-    // AI Portfolio: discs on a shelf
+    // AI Portfolio: one disc for each weekend project, like albums on a shelf
     g = stop('portfolio', 72, 4, 92);
     var disc = new THREE.Shape(); disc.absarc(0, 0, 3, 0, Math.PI * 2, false);
     var hole = new THREE.Path(); hole.absarc(0, 0, 0.55, 0, Math.PI * 2, true); disc.holes.push(hole);
     var discGeo = new THREE.ExtrudeGeometry(disc, { depth: 0.16, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.04, bevelSegments: 2, curveSegments: 64 }); discGeo.center();
-    var discCols = [C.blue, C.cyan, C.lilac, C.navy, C.mist];
-    for (i = 0; i < 5; i++){
-      m = new THREE.Mesh(discGeo, mat(discCols[i], { r: 0.2, m: 0.25 }));
-      m.position.set((i - 2) * 2.3, 0, (i - 2) * -0.5);
-      m.rotation.y = 0.85 + (i - 2) * 0.12;
+    var discCols = [C.blue, C.cyan, C.lilac, C.navy, C.sky, C.mist, C.blue];
+    var projs = (typeof projects !== 'undefined' && projects.length) ? projects.slice(0, 7) : [];
+    var nDisc = Math.max(5, projs.length);
+    for (i = 0; i < nDisc; i++){
+      m = new THREE.Mesh(discGeo, mat(discCols[i % discCols.length], { r: 0.2, m: 0.25 }));
+      m.position.set((i - (nDisc - 1) / 2) * 3.0, 0, (i - (nDisc - 1) / 2) * -0.5);
+      m.rotation.y = 0.85 + (i - (nDisc - 1) / 2) * 0.1;
       g.add(m); bob(m, 0.3, 0.8, i); spinners.push({ o: m, base: m.rotation.y, a: 0.16, s: 0.5 + i * 0.07, p: i });
+      if (projs[i]) tag('portfolio', m, [0, i % 2 ? -3.9 : 3.9, 0], projs[i].title, (function(p){ return function(){ if (typeof openProjectByIndex === 'function') openProjectByIndex(projects.indexOf(p)); }; })(projs[i]));
     }
 
-    // Human Intelligence: the spark, with a halo and three small moons
+    // Human Intelligence: the spark, with the tools Emma builds with as moons around it
     g = stop('human', -36, 8, 56);
     var sp = new THREE.Shape(), R = 4, k = 0.32;
     sp.moveTo(0, R); sp.quadraticCurveTo(k, k, R, 0); sp.quadraticCurveTo(k, -k, 0, -R); sp.quadraticCurveTo(-k, -k, -R, 0); sp.quadraticCurveTo(-k, k, 0, R);
     var sparkGeo = new THREE.ExtrudeGeometry(sp, { depth: 0.9, bevelEnabled: true, bevelThickness: 0.3, bevelSize: 0.22, bevelSegments: 4, curveSegments: 24 }); sparkGeo.center();
     var spark = new THREE.Mesh(sparkGeo, mat(C.blue, { r: 0.22, m: 0.18 })); g.add(spark);
-    g.add(new THREE.Mesh(new THREE.TorusGeometry(6.2, 0.09, 8, 160), mat(C.cyan, { op: 0.8 })));
-    var moons = [];
-    [C.lilac, C.navy, C.cyan].forEach(function(col, j){ var mo = new THREE.Mesh(new THREE.SphereGeometry(0.45, 20, 14), mat(col)); g.add(mo); moons.push({ o: mo, p: j * 2.1 }); });
+    g.add(new THREE.Mesh(new THREE.TorusGeometry(5.6, 0.09, 8, 160), mat(C.cyan, { op: 0.8 })));
+    tag('human', g, [0, 5.6, 0], 'Ask me something', function(){ var b = document.getElementById('hiLaunch'), box = document.getElementById('hiChat'); if (b && box && box.hidden) b.click(); });
+    var moons = [], tools = ['Claude Code', 'Microsoft Foundry', 'Copilot Studio', 'Azure', 'Dynamics 365', 'GitHub Copilot'], moonCols = [C.lilac, C.navy, C.cyan, C.blue, C.sky, C.lilac];
+    tools.forEach(function(name, j){
+      var mo = new THREE.Mesh(new THREE.SphereGeometry(0.42, 20, 14), mat(moonCols[j])); g.add(mo);
+      moons.push({ o: mo, p: j * Math.PI / 3 }); tag('human', mo, [0, 1.05, 0], name, null);
+    });
 
     // Silk ribbons along the route, so the flights feel like travel
     var route = ['hub', 'compass', 'knowledge', 'portfolio', 'human'].map(function(id){ return ST[id].position.clone(); });
@@ -4207,7 +4324,7 @@ applyInitialHash();
       scene.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 420, t[1], 8, true), mat(t[0], { op: t[2], r: 0.3 })));
     });
 
-    // Drifting dust
+    // Drifting dust, as small soft dots
     var dust = new Float32Array(420 * 3);
     for (i = 0; i < 420; i++){ dust[i * 3] = -80 + Math.random() * 250; dust[i * 3 + 1] = -20 + Math.random() * 55; dust[i * 3 + 2] = -90 + Math.random() * 230; }
     var dustGeo = new THREE.BufferGeometry(); dustGeo.setAttribute('position', new THREE.BufferAttribute(dust, 3));
@@ -4219,11 +4336,11 @@ applyInitialHash();
 
     // Where the camera stands at each stop. ux and uy place the stop on the canvas.
     var POSE = {
-      hub:       { az: -24, el: 12, dist: 38, fov: 36, ux: 0.5,  uy: 0.6 },
-      compass:   { az: 24,  el: 14, dist: 34, fov: 34, ux: 0.5,  uy: 0.58 },
-      knowledge: { az: -36, el: 22, dist: 38, fov: 34, ux: 0.5,  uy: 0.6 },
-      portfolio: { az: 30,  el: 9,  dist: 40, fov: 34, ux: 0.5,  uy: 0.58 },
-      human:     { az: 12,  el: 10, dist: 46, fov: 34, ux: 0.36, uy: 0.4 }
+      hub:       { az: -24, el: 12, dist: 40, fov: 36, ux: 0.5,  uy: 0.58 },
+      compass:   { az: 24,  el: 14, dist: 37, fov: 34, ux: 0.5,  uy: 0.58 },
+      knowledge: { az: -36, el: 22, dist: 40, fov: 34, ux: 0.46, uy: 0.6 },
+      portfolio: { az: 30,  el: 9,  dist: 43, fov: 34, ux: 0.5,  uy: 0.58 },
+      human:     { az: 12,  el: 10, dist: 46, fov: 34, ux: 0.3,  uy: 0.4 }
     };
     function rad(d){ return d * Math.PI / 180; }
     function poseOf(id, drift){
@@ -4236,18 +4353,22 @@ applyInitialHash();
 
     var tgt = new THREE.Vector3(), view = { ux: 0.5, uy: 0.5 }, flight = null, cur = null, roll = 0;
     var px = 0, py = 0, dz = { az: 0, el: 0 };
+    function showTags(id){
+      Object.keys(TAGS).forEach(function(s){ TAGS[s].forEach(function(t){ t.el.hidden = s !== id; t.el.classList.add('off'); }); });
+    }
     function flyTo(id, dur){
       var to = poseOf(id), from = { pos: camera.position.clone(), tgt: tgt.clone(), fov: camera.fov, ux: view.ux, uy: view.uy };
       var d = from.pos.distanceTo(to.pos);
       flight = { id: id, from: from, t0: performance.now(), dur: dur || Math.min(3200, 1500 + d * 9), lift: Math.min(d * 0.22, 26), side: Math.random() < 0.5 ? -1 : 1 };
-      cur = id;
+      cur = id; tagsEl.classList.remove('show'); showTags(id);
     }
-
     function heroOf(id){ var pg = document.getElementById('page-' + id); return pg ? pg.querySelector('.hero') : null; }
+    var blockers = [];
     function place(id, intro){
-      if (!POSE[id]) { canvas.classList.remove('on'); return; }
+      if (!POSE[id]) { canvas.classList.remove('on'); tagsEl.classList.remove('show'); return; }
       var h = heroOf(id); if (!h) return;
-      if (canvas.parentNode !== h) h.insertBefore(canvas, h.firstChild);
+      if (canvas.parentNode !== h){ if (LABELS) h.insertBefore(tagsEl, h.firstChild); h.insertBefore(canvas, h.firstChild); }
+      blockers = [].slice.call(h.querySelectorAll('.hi-float > *'));
       resize();
       if (intro){
         var c = ST[id].position;
@@ -4273,6 +4394,22 @@ applyInitialHash();
     var first = document.querySelector('.page.active');
     place(first ? first.id.replace('page-', '') : 'hub', true);
 
+    var v = new THREE.Vector3();
+    function placeTags(){
+      var list = TAGS[cur] || [], W = canvas.clientWidth, H = canvas.clientHeight, maxY = H * (narrow.matches ? 0.8 : 0.92);
+      var cr = canvas.getBoundingClientRect(), rects = blockers.map(function(b){ return b.getBoundingClientRect(); });
+      var boxes = [];
+      list.forEach(function(t){
+        t.a.getWorldPosition(v); v.project(camera);
+        var x = (v.x * 0.5 + 0.5) * W, y = (-v.y * 0.5 + 0.5) * H, vx = cr.left + x, vy = cr.top + y;
+        var covered = rects.some(function(r){ return vx > r.left - 40 && vx < r.right + 40 && vy > r.top - 14 && vy < r.bottom + 14; });
+        var off = covered || v.z > 1 || x < 12 || x > W - 12 || y < 12 || y > maxY;
+        if (!off && t.el.offsetWidth){ y = unclash(boxes, x, y, t.el.offsetWidth, t.el.offsetHeight); }
+        t.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) translate(-50%,-50%)';
+        t.el.classList.toggle('off', off);
+      });
+    }
+
     var t0 = performance.now();
     function frame(now){
       requestAnimationFrame(frame);
@@ -4292,7 +4429,7 @@ applyInitialHash();
         camera.fov = f.from.fov + (to.fov - f.from.fov) * e + arc * 9;
         view.ux = f.from.ux + (to.ux - f.from.ux) * e; view.uy = f.from.uy + (to.uy - f.from.uy) * e;
         roll = arc * 0.07 * f.side;
-        if (u >= 1){ flight = null; roll = 0; }
+        if (u >= 1){ flight = null; roll = 0; tagsEl.classList.add('show'); }
       } else {
         var p = poseOf(cur, dz);
         camera.position.copy(p.pos); tgt.copy(p.tgt); camera.fov = p.fov; view.ux = p.ux; view.uy = p.uy;
@@ -4301,12 +4438,239 @@ applyInitialHash();
       spinners.forEach(function(q){ q.o.rotation.y = q.base + Math.sin(t * q.s + q.p) * q.a; });
       needle.rotation.z = Math.sin(t * 0.8) * 0.55;
       spark.rotation.y = t * 0.45;
-      moons.forEach(function(q){ var a = t * 0.6 + q.p; q.o.position.set(Math.cos(a) * 6.2, Math.sin(a * 1.3) * 1.2, Math.sin(a) * 6.2); });
+      moons.forEach(function(q){ var a = t * 0.32 + q.p; q.o.position.set(Math.cos(a) * 5.6, Math.sin(a * 2 + q.p) * 1.1, Math.sin(a) * 5.6); });
       camera.lookAt(tgt);
       if (roll) camera.rotateZ(roll);
       var W = canvas.clientWidth, H = canvas.clientHeight;
       if (W && H){ camera.aspect = W / H; camera.setViewOffset(W, H, (0.5 - view.ux) * W, (0.5 - view.uy) * H, W, H); }
       renderer.render(scene, camera);
+      if (!flight && LABELS) placeTags();
+    }
+    requestAnimationFrame(frame);
+  }
+})();
+</script>
+<script>
+/* AI industry map in 3D. Seven layers of the AI stack sit on top of each other, from compute at the bottom to
+   the apps people use at the top, and governance is the frame around all of them. Picking a layer flies the
+   camera to it and labels its categories. The list and the panel beside it work on their own without 3D. */
+(function(){
+  var stage = document.getElementById('imStage'); if (!stage) return;
+  var reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var saveData = !!(navigator.connection && navigator.connection.saveData);
+  var ok = !(reduce || saveData);
+  if (ok){ try { var probe = document.createElement('canvas'); ok = !!(probe.getContext('webgl2') || probe.getContext('webgl')); } catch (e) { ok = false; } }
+  if (!ok || typeof window.loadThree !== 'function'){ stage.classList.add('no3d'); return; }
+  var started = false;
+  window.imWorldStart = function(){
+    if (started) return; started = true;
+    window.loadThree().then(build).catch(function(){ stage.classList.add('no3d'); });
+  };
+  var panel = document.getElementById('industry');
+  if (panel && panel.classList.contains('active')) window.imWorldStart();
+
+  function build(THREE){
+    var V3 = THREE.Vector3;
+    var canvas = document.createElement('canvas'); canvas.className = 'im-canvas'; canvas.setAttribute('aria-hidden', 'true');
+    stage.insertBefore(canvas, stage.firstChild);
+    var tagsEl = document.getElementById('imTags');
+    var renderer;
+    try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true }); } catch (e) { stage.classList.add('no3d'); canvas.remove(); return; }
+    renderer.setClearColor(0x000000, 0);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    stage.classList.add('is3d');
+    var ovBtn = document.getElementById('imOverview'); if (ovBtn) ovBtn.hidden = false;
+
+    var scene = new THREE.Scene();
+    scene.fog = new THREE.Fog(new THREE.Color('#F7F9FC'), 60, 170);
+    var camera = new THREE.PerspectiveCamera(32, 1, 0.1, 600);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xd3dcf0, 1.9));
+    var key = new THREE.DirectionalLight(0xffffff, 2.3); key.position.set(30, 70, 50); scene.add(key);
+    var rim = new THREE.DirectionalLight(0x9fc8ff, 1.1); rim.position.set(-50, 20, -60); scene.add(rim);
+
+    function rounded(w, h, r){
+      var s = new THREE.Shape(), x = -w / 2, y = -h / 2;
+      s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
+      s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
+      s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s;
+    }
+    function slab(w, h, d, r){
+      var b = Math.min(r, d) * 0.45;
+      var g = new THREE.ExtrudeGeometry(rounded(w, h, r), { depth: d, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 3, curveSegments: 6 });
+      g.center(); return g;
+    }
+    function title(l){ return typeof imTitle === 'function' ? imTitle(l.title) : l.title; }
+    var COL = (typeof IM_COLORS !== 'undefined') ? IM_COLORS : {};
+
+    var TAGS = {};
+    function tag(set, parent, off, text, action){
+      var a = new THREE.Object3D(); a.position.set(off[0], off[1], off[2]); parent.add(a);
+      var el = document.createElement('button'); el.type = 'button'; el.tabIndex = -1; el.className = 'wtag'; el.textContent = text; el.hidden = true;
+      el.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); action(); });
+      tagsEl.appendChild(el); (TAGS[set] = TAGS[set] || []).push({ el: el, a: a });
+    }
+
+    var LAYERS = industryMap;
+    var stackIds = LAYERS.map(function(l){ return l.id; }).filter(function(id){ return id !== 'governance'; });
+    var N = stackIds.length, GAP = 3.1, LY = {}, pickables = [];
+    stackIds.forEach(function(id, i){
+      var L = LAYERS.filter(function(l){ return l.id === id; })[0];
+      var y = ((N - 1) / 2 - i) * GAP;
+      var grp = new THREE.Group(); grp.position.y = y; scene.add(grp);
+      var col = new THREE.Color(COL[id] || '#6E8FF0');
+      var sm = new THREE.MeshStandardMaterial({ color: col, roughness: 0.34, metalness: 0.06, transparent: true, opacity: 0.95 });
+      var s = new THREE.Mesh(slab(16, 10, 0.7, 1.2), sm); s.rotation.x = -Math.PI / 2; s.userData.layer = id; grp.add(s); pickables.push(s);
+      var tint = col.clone().lerp(new THREE.Color(0xffffff), 0.5);
+      var n = L.categories.length, step = 13.6 / n, tiles = [];
+      L.categories.forEach(function(cat, j){
+        var tm = new THREE.MeshStandardMaterial({ color: tint, roughness: 0.3, metalness: 0.04, transparent: true, opacity: 1 });
+        var t = new THREE.Mesh(slab(Math.min(2.8, step - 0.5), 2.6, 0.5, 0.35), tm);
+        t.rotation.x = -Math.PI / 2; t.position.set((j - (n - 1) / 2) * step, 0.62, 1.4);
+        t.userData.layer = id; t.userData.cat = j; grp.add(t); tiles.push(t); pickables.push(t);
+        tag(id, grp, [(j - (n - 1) / 2) * step, 1.75 + (n > 3 && j % 2 ? 1.5 : 0), 1.4], cat.name, function(){ openIndustryCategory(id, j); });
+      });
+      LY[id] = { y: y, grp: grp, mat: sm, tiles: tiles, lift: 0 };
+    });
+
+    // Governance is the frame around every layer
+    var H = N * GAP + 2.4, govCol = new THREE.Color(COL.governance || '#9AA6C2');
+    var frameLines = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(19.5, H, 13.5)), new THREE.LineBasicMaterial({ color: govCol, transparent: true, opacity: 0.85 }));
+    scene.add(frameLines);
+    var pillarMat = new THREE.MeshStandardMaterial({ color: govCol, roughness: 0.4, metalness: 0.1, transparent: true, opacity: 0.9 });
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function(c){
+      var p = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, H, 12), pillarMat);
+      p.position.set(c[0] * 9.75, 0, c[1] * 6.75); p.userData.layer = 'governance'; scene.add(p); pickables.push(p);
+    });
+    var gov = LAYERS.filter(function(l){ return l.id === 'governance'; })[0];
+    if (gov){
+      gov.categories.forEach(function(cat, j){ tag('governance', scene, [9.75, H / 2 - 2.5 - j * (H - 5) / Math.max(1, gov.categories.length - 1), 6.75], cat.name, function(){ openIndustryCategory('governance', j); }); });
+    }
+
+    // Value flowing up the stack, from compute to the apps
+    var pulses = [];
+    for (var i = 0; i < 18; i++){
+      var pm = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 10), new THREE.MeshBasicMaterial({ color: i % 2 ? 0x5AC8FA : 0xA794FF, transparent: true, opacity: 0.9 }));
+      pm.userData = { x: -6.5 + Math.random() * 13, z: -3.8 + Math.random() * 7.6, s: 0.06 + Math.random() * 0.07, o: Math.random() };
+      scene.add(pm); pulses.push(pm);
+    }
+
+    function rad(d){ return d * Math.PI / 180; }
+    function poseFor(id){
+      if (id === 'overview') return { az: -32, el: 15, dist: 62, tgt: new V3(0, 0, 0), fov: 32 };
+      if (id === 'governance') return { az: 38, el: 8, dist: 66, tgt: new V3(0, 0, 0), fov: 32 };
+      var idx = stackIds.indexOf(id), L = LY[id];
+      return { az: -24 + (idx % 2 ? 9 : -5), el: 34, dist: 46, tgt: new V3(0, L.y + 0.6, 0.8), fov: 32 };
+    }
+    function poseOf(id, drift){
+      var p = poseFor(id), az = p.az + (drift ? drift.az : 0), el = p.el + (drift ? drift.el : 0);
+      var dir = new V3(Math.sin(rad(az)) * Math.cos(rad(el)), Math.sin(rad(el)), Math.cos(rad(az)) * Math.cos(rad(el)));
+      return { pos: p.tgt.clone().addScaledVector(dir, p.dist), tgt: p.tgt, fov: p.fov };
+    }
+    function ease(t){ return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    var tgt = new V3(), flight = null, cur = null, roll = 0, px = 0, py = 0, dz = { az: 0, el: 0 }, queued = null;
+    function showTags(set){ Object.keys(TAGS).forEach(function(s){ TAGS[s].forEach(function(t){ t.el.hidden = s !== set; t.el.classList.add('off'); }); }); }
+    function flyTo(id, dur){
+      var to = poseOf(id), from = { pos: camera.position.clone(), tgt: tgt.clone(), fov: camera.fov };
+      var d = from.pos.distanceTo(to.pos);
+      flight = { id: id, from: from, t0: performance.now(), dur: dur || Math.min(2600, 1200 + d * 12), lift: Math.min(d * 0.18, 14), side: Math.random() < 0.5 ? -1 : 1 };
+      cur = id; tagsEl.classList.remove('show'); showTags(id);
+      if (ovBtn) ovBtn.classList.toggle('active', id === 'overview');
+    }
+
+    // Intro: arrive at the whole stack, then settle on the layer that is selected
+    camera.position.set(40, 60, 120); tgt.set(0, 0, 0); camera.fov = 40;
+    flyTo('overview', 2200);
+    queued = (typeof activeIndustryId !== 'undefined' && activeIndustryId) ? activeIndustryId : null;
+    window.imWorld = {
+      go: function(id){ if (flight && flight.id === 'overview' && queued !== null && cur === 'overview' && performance.now() - flight.t0 < flight.dur){ queued = id; return; } if (id !== cur) flyTo(id); },
+      overview: function(){ queued = null; flyTo('overview'); }
+    };
+
+    function resize(){
+      var w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
+      renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    }
+    if ('ResizeObserver' in window) new ResizeObserver(resize).observe(stage); else window.addEventListener('resize', resize);
+    resize();
+    var visible = true;
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ visible = es[0].isIntersecting; }).observe(stage);
+
+    var ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+    function hit(e){
+      var r = canvas.getBoundingClientRect(); if (!r.width) return null;
+      ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+      ray.setFromCamera(ndc, camera); var hs = ray.intersectObjects(pickables, false);
+      return hs.length ? hs[0].object : null;
+    }
+    stage.addEventListener('pointermove', function(e){
+      var r = stage.getBoundingClientRect(); px = (e.clientX - r.left) / r.width * 2 - 1; py = (e.clientY - r.top) / r.height * 2 - 1;
+      if (e.pointerType === 'mouse' && !e.target.closest('button')) canvas.style.cursor = hit(e) ? 'pointer' : 'default';
+    }, { passive: true });
+    canvas.addEventListener('click', function(e){
+      var o = hit(e); if (!o) return;
+      if (o.userData.cat != null) openIndustryCategory(o.userData.layer, o.userData.cat); else openIndustryNode(o.userData.layer);
+    });
+
+    var v = new V3();
+    function placeTags(){
+      var list = TAGS[cur] || [], W = canvas.clientWidth, Hh = canvas.clientHeight;
+      var boxes = [];
+      list.forEach(function(t){
+        t.a.getWorldPosition(v); v.project(camera);
+        var x = (v.x * 0.5 + 0.5) * W, y = (-v.y * 0.5 + 0.5) * Hh, off = v.z > 1 || x < 10 || x > W - 10 || y < 10 || y > Hh - 10;
+        if (!off && t.el.offsetWidth){ y = unclash(boxes, x, y, t.el.offsetWidth, t.el.offsetHeight); }
+        t.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) translate(-50%,-50%)';
+        t.el.classList.toggle('off', off);
+      });
+    }
+
+    var t0 = performance.now();
+    function frame(now){
+      requestAnimationFrame(frame);
+      if (document.hidden || !visible || !canvas.clientWidth) return;
+      var t = (now - t0) / 1000;
+      var tz = { az: Math.sin(t * 0.1) * 4 + px * 6, el: Math.sin(t * 0.07 + 1) * 1.4 - py * 3 };
+      dz.az += (tz.az - dz.az) * 0.05; dz.el += (tz.el - dz.el) * 0.05;
+      if (flight){
+        var f = flight, u = Math.min(1, (now - f.t0) / f.dur), e = ease(u), to = poseOf(f.id, { az: dz.az * e, el: dz.el * e });
+        var mid = f.from.pos.clone().lerp(to.pos, 0.5); mid.y += f.lift;
+        var travel = to.pos.clone().sub(f.from.pos); travel.y = 0;
+        if (travel.lengthSq() > 0.01) mid.add(new V3(-travel.z, 0, travel.x).normalize().multiplyScalar(f.lift * 0.5 * f.side));
+        var a1 = f.from.pos.clone().lerp(mid, e), b1 = mid.clone().lerp(to.pos, e);
+        camera.position.copy(a1.lerp(b1, e));
+        tgt.copy(f.from.tgt).lerp(to.tgt, e);
+        var arc = Math.sin(Math.PI * e);
+        camera.fov = f.from.fov + (to.fov - f.from.fov) * e + arc * 7;
+        roll = arc * 0.05 * f.side;
+        if (u >= 1){
+          flight = null; roll = 0; tagsEl.classList.add('show');
+          if (queued){ var q = queued; queued = null; setTimeout(function(){ if (!flight && cur === 'overview') flyTo(q); }, 700); }
+        }
+      } else {
+        var p = poseOf(cur, dz); camera.position.copy(p.pos); tgt.copy(p.tgt); camera.fov = p.fov;
+      }
+      var focus = (cur && cur !== 'overview' && cur !== 'governance') ? cur : null;
+      var fy = focus ? LY[focus].y : 0;
+      stackIds.forEach(function(id){
+        var L = LY[id], on = id === focus, above = focus && L.y > fy;
+        L.lift += ((on ? 0.7 : 0) - L.lift) * 0.08;
+        L.grp.position.y = L.y + L.lift + Math.sin(t * 0.6 + L.y) * 0.08;
+        var op = !focus || on ? 0.95 : (above ? 0.16 : 0.42); L.mat.opacity += (op - L.mat.opacity) * 0.08;
+        L.tiles.forEach(function(tl){ tl.material.opacity += ((!focus || on ? 1 : (above ? 0.14 : 0.4)) - tl.material.opacity) * 0.08; });
+      });
+      frameLines.material.opacity += ((cur === 'governance' ? 1 : 0.6) - frameLines.material.opacity) * 0.08;
+      pulses.forEach(function(pm){
+        var d = pm.userData, k = (t * d.s + d.o) % 1;
+        pm.position.set(d.x, -H / 2 + k * H, d.z);
+        var sc = Math.sin(k * Math.PI); pm.scale.setScalar(0.4 + sc * 0.8);
+      });
+      camera.lookAt(tgt);
+      if (roll) camera.rotateZ(roll);
+      var W = canvas.clientWidth, Hc = canvas.clientHeight, wide = W > 560;
+      camera.aspect = W / Hc; camera.setViewOffset(W, Hc, (0.5 - (wide ? 0.6 : 0.5)) * W, (0.5 - (wide ? 0.5 : 0.44)) * Hc, W, Hc);
+      renderer.render(scene, camera);
+      if (!flight) placeTags();
     }
     requestAnimationFrame(frame);
   }
