@@ -6,6 +6,9 @@ name: Site agent
 on:
   schedule:
     - cron: "17 5 * * *" # every day, about 06:17 Swedish time
+  push:
+    branches: [main]
+    paths: [scripts/site_agent.py, .github/workflows/site-agent.yml]
   workflow_dispatch:
     inputs:
       task:
@@ -38,6 +41,7 @@ jobs:
         id: tasks
         run: |
           TASK="${{ github.event.inputs.task || 'brief' }}"
+          if [ "${{ github.event_name }}" = "push" ]; then TASK=both; fi
           if [ "${{ github.event_name }}" = "schedule" ] && [ "$(date -u +%u)" = "1" ]; then TASK=both; fi
           echo "brief=$([ "$TASK" != health ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
           echo "health=$([ "$TASK" != brief ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
