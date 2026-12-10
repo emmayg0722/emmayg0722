@@ -1353,7 +1353,7 @@ html.world-on .hero .silk{opacity:0}
         <button class="hi-close" type="button" aria-label="Close Ask Emma"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
       <div class="hi-msgs" role="log" aria-live="polite">
         <div class="hi-bub her">Hi, I'm Emma 👋 Most days I build with these.<div class="hi-tags"><span class="hi-tag">Claude Code</span><span class="hi-tag">Microsoft Foundry</span><span class="hi-tag">Copilot Studio</span><span class="hi-tag">Azure</span><span class="hi-tag">Dynamics 365</span><span class="hi-tag">GitHub Copilot</span></div></div>
-        <div class="hi-bub her">Pick a question below and I'll answer.</div>
+        <div class="hi-bub her">Pick a question below, or type your own.</div>
       </div>
       <div class="hi-ask"><div class="hi-ask-list"></div><form class="hi-type" id="hiType" autocomplete="off"><input id="hiInput" type="text" maxlength="160" placeholder="Or type your own question" aria-label="Type a question for Emma"><button type="submit" aria-label="Send question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></form><p class="hi-note">Answers are pre-written by Emma and matched to your words.</p></div>
     </div>
@@ -4393,7 +4393,7 @@ applyInitialHash();
     thanks: { a: "You're welcome. Have a lovely day!" },
     bye: { a: "Bye for now. Always learning, always discovering." }
   };
-  var FALLBACK = { a: "Good question, but I don't have a pre-written answer for that one. Ask the real me:", contact: true };
+  var FALLBACK = { a: "Good question, but this one needs the human in the loop. That's me, so reach me here:", contact: true };
   var INTENTS = [
     [QA[0], ['what do you do', 'who are you', 'about you', 'yourself', 'ai architect', 'architect', 'job', 'role', 'work as', 'profession', 'background', 'career', 'position']],
     [QA[1], ['stack', 'tool', 'tools', 'tech', 'technology', 'technologies', 'claude code', 'claude', 'azure', 'foundry', 'copilot studio', 'react', 'typescript', 'python', 'node', 'framework', 'frameworks', 'programming', 'cloud', 'build with', 'do you use']],
