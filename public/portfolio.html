@@ -4161,6 +4161,16 @@ applyInitialHash();
 <script>
 /* One lazy loader for three.js, shared by the hero world and the industry map */
 window.loadThree = function(){ return window.__threeP || (window.__threeP = import('https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.min.js')); };
+/* Moves a label down until it no longer overlaps the labels already placed this frame; returns its new centre y */
+window.unclash = function(boxes, x, y, w, h){
+  var x0 = x - w / 2, y0 = y - h / 2;
+  for (var k = 0; k < 8; k++){
+    var hit = null;
+    for (var i = 0; i < boxes.length; i++){ var b = boxes[i]; if (x0 < b[2] + 6 && x0 + w > b[0] - 6 && y0 < b[3] + 4 && y0 + h > b[1] - 4){ hit = b; break; } }
+    if (!hit) break; y0 = hit[3] + 5;
+  }
+  boxes.push([x0, y0, x0 + w, y0 + h]); return y0 + h / 2;
+};
 </script>
 <script>
 /* Tab fly-through. A small 3D world in the silk colours, one stop per tab. Each object stands for what is on
@@ -4386,12 +4396,15 @@ window.loadThree = function(){ return window.__threeP || (window.__threeP = impo
     function placeTags(){
       var list = TAGS[cur] || [], W = canvas.clientWidth, H = canvas.clientHeight, maxY = H * (narrow.matches ? 0.8 : 0.92);
       var cr = canvas.getBoundingClientRect(), rects = blockers.map(function(b){ return b.getBoundingClientRect(); });
+      var boxes = [];
       list.forEach(function(t){
         t.a.getWorldPosition(v); v.project(camera);
         var x = (v.x * 0.5 + 0.5) * W, y = (-v.y * 0.5 + 0.5) * H, vx = cr.left + x, vy = cr.top + y;
         var covered = rects.some(function(r){ return vx > r.left - 40 && vx < r.right + 40 && vy > r.top - 14 && vy < r.bottom + 14; });
+        var off = covered || v.z > 1 || x < 12 || x > W - 12 || y < 12 || y > maxY;
+        if (!off && t.el.offsetWidth){ y = unclash(boxes, x, y, t.el.offsetWidth, t.el.offsetHeight); }
         t.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) translate(-50%,-50%)';
-        t.el.classList.toggle('off', covered || v.z > 1 || x < 12 || x > W - 12 || y < 12 || y > maxY);
+        t.el.classList.toggle('off', off);
       });
     }
 
@@ -4600,11 +4613,13 @@ window.loadThree = function(){ return window.__threeP || (window.__threeP = impo
     var v = new V3();
     function placeTags(){
       var list = TAGS[cur] || [], W = canvas.clientWidth, Hh = canvas.clientHeight;
+      var boxes = [];
       list.forEach(function(t){
         t.a.getWorldPosition(v); v.project(camera);
-        var x = (v.x * 0.5 + 0.5) * W, y = (-v.y * 0.5 + 0.5) * Hh;
+        var x = (v.x * 0.5 + 0.5) * W, y = (-v.y * 0.5 + 0.5) * Hh, off = v.z > 1 || x < 10 || x > W - 10 || y < 10 || y > Hh - 10;
+        if (!off && t.el.offsetWidth){ y = unclash(boxes, x, y, t.el.offsetWidth, t.el.offsetHeight); }
         t.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) translate(-50%,-50%)';
-        t.el.classList.toggle('off', v.z > 1 || x < 10 || x > W - 10 || y < 10 || y > Hh - 10);
+        t.el.classList.toggle('off', off);
       });
     }
 
