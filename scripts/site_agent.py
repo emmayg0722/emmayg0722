@@ -194,11 +194,15 @@ def health():
     html = open(os.path.join(ROOT, "public", "portfolio.html"), encoding="utf-8").read()
     p = LinkParser()
     p.feed(html.split("<script", 1)[0])
-    js_links = re.findall(r"https?://[^\s'\"`<>)\\]+", html.split("<script", 1)[1])
-    links = sorted(
-        {u.rstrip(".,;") for u in p.links | set(js_links)}
-        - {""}
-    )
+    js_links = re.findall(r"https?://[^\s'\"`<>\\]+", html.split("<script", 1)[1])
+
+    def clean(u):
+        u = u.rstrip(".,;")
+        while u.endswith(")") and u.count(")") > u.count("("):
+            u = u[:-1].rstrip(".,;")
+        return u
+
+    links = sorted({clean(u) for u in p.links | set(js_links)} - {""})
     links = [u for u in links if "${" not in u and "api." not in u and "fonts.g" not in u]
     broken = []
     for u in links:
