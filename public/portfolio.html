@@ -914,6 +914,21 @@ textarea::placeholder,input::placeholder{color:var(--muted)}
   .hero h1{font-size:32px}
   .hero{padding-top:150px}.hero .silk{width:420px;right:-140px;top:-120px}
 }
+
+/* Today in AI brief, written daily by the site agent */
+.brief-card{position:relative;z-index:1;background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);padding:var(--space-6);margin:0 0 var(--space-6)}
+.brief-card[hidden]{display:none}
+.brief-head{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-4);flex-wrap:wrap}
+.brief-head h2{font-size:18px;line-height:1.4;margin:0}
+.brief-head .eyebrow{margin-bottom:2px}
+.brief-meta{font-size:13px;color:var(--muted)}
+.brief-summary{margin:var(--space-3) 0 var(--space-4);color:var(--muted);max-width:var(--reading-max)}
+.brief-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-3)}
+.brief-list li{background:var(--sunken);border-radius:var(--radius-md);padding:var(--space-3) var(--space-4)}
+.brief-list a{color:var(--ink);font-weight:600;text-decoration:none}
+.brief-list a:hover{color:var(--accent);text-decoration:underline}
+.brief-list .src{font-size:13px;color:var(--muted);margin-left:6px}
+.brief-list p{margin:2px 0 0;font-size:14px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -933,6 +948,11 @@ textarea::placeholder,input::placeholder{color:var(--muted)}
 <main>
 <section class="page active" id="page-hub">
   <div class="hero"><svg class="silk" viewBox="0 0 460 360" aria-hidden="true" focusable="false"><g filter="url(#silk-blur)"><path d="M60,380 C140,260 200,300 270,190 S390,40 480,10 L480,110 C400,140 340,230 280,280 S160,380 120,400 Z" fill="url(#silk-c)"/><path d="M110,380 C190,250 250,270 310,170 S420,20 500,-20 L500,60 C430,90 370,190 320,240 S220,360 170,400 Z" fill="url(#silk-a)"/><path d="M200,390 C260,300 320,290 370,200 S450,80 500,50 L500,140 C450,170 410,250 370,300 S290,380 250,410 Z" fill="url(#silk-b)" opacity=".9"/></g></svg><div class="eyebrow" data-i18n="hubEyebrow">AI Hub</div><h1 data-i18n="hubTitle">Your bright AI command center.</h1><p class="lead" data-i18n="hubLead">Explore AI news, a live model catalogue, GitHub trends, prompt recipes, Claude skills, and tool recommendations from one calm dashboard.</p></div>
+  <section class="brief-card" id="aiBrief" hidden aria-labelledby="aiBriefTitle">
+    <div class="brief-head"><div><div class="eyebrow">Today in AI</div><h2 id="aiBriefTitle">The short version</h2></div><span class="brief-meta" id="aiBriefMeta"></span></div>
+    <p class="brief-summary" id="aiBriefSummary"></p>
+    <ol class="brief-list" id="aiBriefList"></ol>
+  </section>
   <div class="split">
     <div>
       <div class="section ai-news-shell">
@@ -3562,6 +3582,22 @@ function manualRefreshRecentPapers(){
 function boot(){initTabs();renderNews();renderModels();renderRepos();renderHfModels();renderPrompts();renderCompass();renderRecentPapers();renderPlaybooks();renderProjects();applyLang();handlePolicyHash();loadLiveNews();loadLiveModels();loadLiveRepos();loadLiveHfModels();loadLiveRecentPapers()}boot();window.addEventListener("hashchange",handlePolicyHash);
 
 applyInitialHash();
+</script>
+<script>
+(function(){
+  var esc=function(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+  fetch('data/ai-brief.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+    if(!d||!d.items||!d.items.length)return;
+    var when=new Date(d.updated);
+    document.getElementById('aiBriefMeta').textContent='Written by '+d.model+', an open model · '+when.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+    document.getElementById('aiBriefSummary').textContent=d.summary||'';
+    document.getElementById('aiBriefList').innerHTML=d.items.map(function(i){
+      var safe=/^https?:\/\//.test(i.url)?i.url:'#';
+      return '<li><a href="'+esc(safe)+'" target="_blank" rel="noopener">'+esc(i.title)+'</a><span class="src">'+esc(i.source)+'</span><p>'+esc(i.why)+'</p></li>';
+    }).join('');
+    document.getElementById('aiBrief').hidden=false;
+  }).catch(function(){});
+})();
 </script>
 </body>
 </html>

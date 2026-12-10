@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  workflow_run:
+    workflows: [Site agent]
+    types: [completed]
 
 permissions:
   contents: write
@@ -23,6 +26,7 @@ jobs:
         run: |
           mkdir -p _site
           cp public/portfolio.html _site/index.html
+          if [ -d data ]; then cp -r data _site/data; fi
 
       - name: Publish to gh-pages branch
         uses: peaceiris/actions-gh-pages@v4

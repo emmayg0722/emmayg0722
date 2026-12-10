@@ -1,0 +1,89 @@
+name: Site agent
+
+# A free open model (Qwen 2.5 7B, Apache 2.0) that runs on GitHub's own runner via Ollama.
+# Daily: writes the "Today in AI" brief. Mondays: checks every link and reports in an issue.
+
+on:
+  schedule:
+    - cron: "17 5 * * *" # every day, about 06:17 Swedish time
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "What should the agent do?"
+        type: choice
+        options: [brief, health, both]
+        default: both
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: site-agent
+  cancel-in-progress: false
+
+env:
+  SITE_AGENT_MODEL: qwen2.5:7b
+  SITE_AGENT_MODEL_LABEL: Qwen 2.5 7B
+  OLLAMA_MODELS: /home/runner/.ollama/models
+
+jobs:
+  agent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Decide tasks
+        id: tasks
+        run: |
+          TASK="${{ github.event.inputs.task || 'brief' }}"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(date -u +%u)" = "1" ]; then TASK=both; fi
+          echo "brief=$([ "$TASK" != health ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          echo "health=$([ "$TASK" != brief ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache the model
+        uses: actions/cache@v4
+        with:
+          path: /home/runner/.ollama/models
+          key: ollama-${{ env.SITE_AGENT_MODEL }}
+
+      - name: Start Ollama with the open model
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          sudo systemctl stop ollama || true
+          nohup ollama serve > /tmp/ollama.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:11434/api/version && break; sleep 2; done
+          ollama pull "$SITE_AGENT_MODEL"
+
+      - name: Write today's AI brief
+        if: steps.tasks.outputs.brief == 'true'
+        run: python3 scripts/site_agent.py brief
+
+      - name: Publish the brief
+        if: steps.tasks.outputs.brief == 'true'
+        run: |
+          git config user.name "emmayg site agent"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ai-brief.json
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git commit -m "Today in AI brief, $(date -u +%Y-%m-%d)"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Check site health
+        if: steps.tasks.outputs.health == 'true'
+        run: python3 scripts/site_agent.py health
+
+      - name: Report site health in an issue
+        if: steps.tasks.outputs.health == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="Site health report"
+          NUM=$(gh issue list --state open --search "$TITLE in:title" --json number --jq '.[0].number')
+          if [ -n "$NUM" ]; then
+            gh issue comment "$NUM" --body-file health-report.md
+          else
+            gh issue create --title "$TITLE" --body-file health-report.md
+          fi
