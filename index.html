@@ -1128,6 +1128,56 @@ html.world-on .hero .silk{opacity:0}
 .im-domain{text-align:left;font:inherit;color:inherit;cursor:pointer}
 @media (max-width:980px){.im-wrap{grid-template-columns:1fr}.im-stage{height:520px}.im-cats{max-height:none}}
 @media (max-width:720px){.im-stage{height:430px}.im-layers{top:auto;bottom:8px;left:8px;right:8px;flex-direction:row;overflow-x:auto;padding-bottom:2px}.im-layers li{flex-shrink:0}.im-layers button{font-size:11px;padding:3px 10px 3px 3px}.im-num{min-width:18px;height:18px;font-size:9px}#industry .im-head{flex-direction:column;align-items:flex-start}}
+
+/* Enterprise AI knowledge map */
+.dm-stage{position:relative;height:460px;border-radius:var(--radius-xl);background:radial-gradient(ellipse at 50% 45%,#FFFFFF 0%,var(--bg) 70%);border:1px solid var(--line);box-shadow:var(--shadow-sm);overflow:hidden}
+.dm-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.dm-pills button{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font:inherit;font-size:13px;font-weight:600;border-radius:var(--radius-full);padding:6px 14px;cursor:pointer;transition:background .15s ease-out}
+.dm-pills button:hover{background:var(--primary-soft)}
+#imDomains:not(.is3d) .dm-stage,#imDomains:not(.is3d) .dm-pills{display:none}
+#imDomains.is3d .dm-cards{display:none}
+.wtag.hot{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+@media (max-width:720px){.dm-stage{height:380px}}
+
+/* Ask Emma: a launcher that stands out, and a box for typed questions */
+.hi-launch{width:auto;height:60px;padding:0 22px 0 6px;gap:10px;display:flex;align-items:center;font:inherit;font-size:15px;font-weight:700;letter-spacing:-.01em;position:relative;box-shadow:0 12px 30px rgba(27,42,78,.3),0 0 0 4px rgba(90,200,250,.38)}
+.hi-launch-face{width:48px;height:48px;border-radius:var(--radius-full);overflow:hidden;border:2px solid #fff;flex-shrink:0;background:var(--sunken)}
+.hi-launch-face img{width:100%;height:100%;object-fit:cover;display:block}
+.hi-launch::before{content:"";position:absolute;inset:-5px;border-radius:inherit;border:2px solid #5AC8FA;opacity:0;animation:hiPulse 2.8s ease-out infinite;pointer-events:none}
+@keyframes hiPulse{0%{opacity:.75;transform:scale(1)}70%{opacity:0;transform:scale(1.16)}100%{opacity:0;transform:scale(1.16)}}
+.hi-launch[aria-expanded="true"]{width:56px;height:56px;padding:0;justify-content:center}
+.hi-launch[aria-expanded="true"] .hi-launch-face,.hi-launch[aria-expanded="true"] .hi-launch-text{display:none}
+.hi-launch[aria-expanded="true"]::before{animation:none;opacity:0}
+.hi-ask-list{max-height:104px;overflow-y:auto}
+.hi-type{display:flex;gap:8px;margin-top:10px}
+.hi-type input{flex:1;min-width:0;font:inherit;font-size:14px;color:var(--ink);background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius-full);padding:8px 14px}
+.hi-type input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.hi-type button{width:38px;height:38px;flex-shrink:0;border:0;border-radius:var(--radius-full);background:var(--primary);color:var(--on-primary);display:grid;place-items:center;cursor:pointer}
+.hi-type button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hi-note{margin:6px 2px 0;font-size:11.5px;line-height:1.4;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.hi-launch::before{animation:none}}
+@media (max-width:720px){.hi-launch{height:54px;font-size:14px;padding:0 18px 0 5px}.hi-launch-face{width:44px;height:44px}}
+
+/* portfolio: content types still to come */
+#projectShelf[hidden]{display:none !important}
+.pf-soon{margin-left:7px;padding:2px 7px;border-radius:999px;background:var(--sunken);border:1px solid var(--line);color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.02em;vertical-align:1px}
+.filter.active .pf-soon{color:var(--primary-ink);background:var(--primary-soft);border-color:transparent}
+.pf-next{margin-top:24px}.pf-next[hidden]{display:none}
+.pf-next-head h2{font-size:1.08rem;letter-spacing:-.02em;color:var(--ink)}
+.pf-next-head p{font-size:13px;color:var(--muted);margin-top:4px}
+.pf-next-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+.pf-tile{display:flex;flex-direction:column;gap:7px;padding:16px;border-radius:22px;border:1px dashed var(--line-strong);background:var(--surface);min-height:168px}
+.pf-tile b{font-size:15px;color:var(--ink);letter-spacing:-.01em}
+.pf-line{font-size:12.5px;line-height:1.5;color:var(--muted)}
+.pf-tile em,.pf-pill{font-style:normal;align-self:flex-start;margin-top:auto;padding:4px 10px;border-radius:999px;background:var(--primary-soft);color:var(--primary-ink);font-size:11px;font-weight:800}
+.pf-ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--sunken);border:1px solid var(--line);color:var(--primary)}
+.pf-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pf-empty{display:grid;justify-items:center;text-align:center;gap:10px;padding:64px 20px;border-radius:34px;border:1px dashed var(--line-strong);background:var(--surface)}
+.pf-empty .pf-ic{width:56px;height:56px;border-radius:17px}.pf-empty .pf-ic svg{width:28px;height:28px}
+.pf-empty h3{font-size:1.25rem;letter-spacing:-.02em;color:var(--ink)}
+.pf-empty p{font-size:14px;color:var(--muted);max-width:420px}
+.pf-empty .pf-pill{align-self:center;margin-top:4px}
+@media(max-width:780px){.pf-next-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pf-tile{min-height:150px}.pf-empty{padding:44px 18px}}
 </style>
 </head>
 <body>
@@ -1140,12 +1190,12 @@ html.world-on .hero .silk{opacity:0}
 <nav class="nav">
   <a class="logo" href="#human" onclick="showPage('human')"><span class="logo-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#1B2A4E"/><g fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" transform="translate(8.2 9.6) scale(0.7)"><path d="M23,19 H10 V45 H23 M10,32 H20"/><path d="M54.96,23.64 A13,13 0 1 0 58,32 H47"/></g></svg></span><span>Emma Gao</span></a>
   <div class="nav-right">
-    <div class="tabbar" id="desktopTabs"><button class="nav-tab active" data-tab="hub" onclick="showPage('hub')">AI Hub</button><button class="nav-tab " data-tab="compass" onclick="showPage('compass')">AI Compass</button><button class="nav-tab " data-tab="knowledge" onclick="showPage('knowledge')">AI Playbook</button><button class="nav-tab " data-tab="portfolio" onclick="showPage('portfolio')">AI Portfolio</button><button class="nav-tab " data-tab="human" onclick="showPage('human')">Human Intelligence</button></div>
+    <div class="tabbar" id="desktopTabs"><button class="nav-tab active" data-tab="human" onclick="showPage('human')">Human in the Loop</button><button class="nav-tab" data-tab="hub" onclick="showPage('hub')">AI Hub</button><button class="nav-tab " data-tab="compass" onclick="showPage('compass')">AI Compass</button><button class="nav-tab " data-tab="knowledge" onclick="showPage('knowledge')">AI Playbook</button><button class="nav-tab " data-tab="portfolio" onclick="showPage('portfolio')">AI Portfolio</button></div>
     <div class="lang"><button onclick="toggleLang()" id="langBtn">EN ▾</button><div class="lang-menu" id="langMenu"><button onclick="setLang('en')">English</button><button onclick="setLang('zh')">中文</button><button onclick="setLang('da')">Dansk</button><button onclick="setLang('sv')">Svenska</button></div></div>
   </div>
 </nav>
 <main>
-<section class="page active" id="page-hub">
+<section class="page" id="page-hub">
   <div class="hero"><svg class="silk" viewBox="0 0 460 360" aria-hidden="true" focusable="false"><g filter="url(#silk-blur)"><path d="M60,380 C140,260 200,300 270,190 S390,40 480,10 L480,110 C400,140 340,230 280,280 S160,380 120,400 Z" fill="url(#silk-c)"/><path d="M110,380 C190,250 250,270 310,170 S420,20 500,-20 L500,60 C430,90 370,190 320,240 S220,360 170,400 Z" fill="url(#silk-a)"/><path d="M200,390 C260,300 320,290 370,200 S450,80 500,50 L500,140 C450,170 410,250 370,300 S290,380 250,410 Z" fill="url(#silk-b)" opacity=".9"/></g></svg><div class="eyebrow" data-i18n="hubEyebrow">AI Hub</div><h1 data-i18n="hubTitle">Your bright AI command center.</h1><p class="lead" data-i18n="hubLead">Explore AI news, a live model catalogue, GitHub trends, agent skills and prompt recipes from one calm dashboard.</p></div>
   <section class="brief-card" id="aiBrief" hidden aria-labelledby="aiBriefTitle">
     <div class="brief-head"><div><div class="eyebrow">Today in AI</div><h2 id="aiBriefTitle">The short version</h2></div><span class="brief-meta" id="aiBriefMeta"></span></div>
@@ -1221,12 +1271,12 @@ html.world-on .hero .silk{opacity:0}
 </section>
 <section class="page" id="page-portfolio">
   <div class="hero"><svg class="silk" viewBox="0 0 460 360" aria-hidden="true" focusable="false"><g filter="url(#silk-blur)"><path d="M60,380 C140,260 200,300 270,190 S390,40 480,10 L480,110 C400,140 340,230 280,280 S160,380 120,400 Z" fill="url(#silk-c)"/><path d="M110,380 C190,250 250,270 310,170 S420,20 500,-20 L500,60 C430,90 370,190 320,240 S220,360 170,400 Z" fill="url(#silk-a)"/><path d="M200,390 C260,300 320,290 370,200 S450,80 500,50 L500,140 C450,170 410,250 370,300 S290,380 250,410 Z" fill="url(#silk-b)" opacity=".9"/></g></svg><div class="eyebrow" data-i18n="portfolioEyebrow">AI Portfolio</div><h1 data-i18n="portfolioTitle">AI projects.</h1></div>
-  <div class="filters" id="projectFilters"></div><div class="cd-shelf" id="projectShelf"></div>
+  <div class="filters" id="projectFilters"></div><div class="cd-shelf" id="projectShelf"></div><div class="pf-next" id="projectNext" hidden></div>
 </section>
-<section class="page" id="page-human">
+<section class="page active" id="page-human">
   <div class="hero hi-hero"><svg class="silk" viewBox="0 0 460 360" aria-hidden="true" focusable="false"><g filter="url(#silk-blur)"><path d="M60,380 C140,260 200,300 270,190 S390,40 480,10 L480,110 C400,140 340,230 280,280 S160,380 120,400 Z" fill="url(#silk-c)"/><path d="M110,380 C190,250 250,270 310,170 S420,20 500,-20 L500,60 C430,90 370,190 320,240 S220,360 170,400 Z" fill="url(#silk-a)"/><path d="M200,390 C260,300 320,290 370,200 S450,80 500,50 L500,140 C450,170 410,250 370,300 S290,380 250,410 Z" fill="url(#silk-b)" opacity=".9"/></g></svg>
     <div class="hi-hero-copy">
-      <div class="eyebrow" data-i18n="humanEyebrow">Human Intelligence</div>
+      <div class="eyebrow" data-i18n="humanEyebrow">Human in the Loop</div>
       <h1 data-i18n="humanTitle">Emma Yu Gao</h1>
       <p class="lead" data-i18n="humanLead">I sit between the business and the model. As an AI architect, I find the use cases worth building and then build them, from the first workshop to a working solution on Azure.</p>
       <p class="hi-facts">AI architect · use cases to working solutions · builds small apps on weekends</p>
@@ -1305,11 +1355,12 @@ html.world-on .hero .silk{opacity:0}
         <div class="hi-bub her">Hi, I'm Emma 👋 Most days I build with these.<div class="hi-tags"><span class="hi-tag">Claude Code</span><span class="hi-tag">Microsoft Foundry</span><span class="hi-tag">Copilot Studio</span><span class="hi-tag">Azure</span><span class="hi-tag">Dynamics 365</span><span class="hi-tag">GitHub Copilot</span></div></div>
         <div class="hi-bub her">Pick a question below and I'll answer.</div>
       </div>
-      <div class="hi-ask"><div class="hi-ask-list"></div></div>
+      <div class="hi-ask"><div class="hi-ask-list"></div><form class="hi-type" id="hiType" autocomplete="off"><input id="hiInput" type="text" maxlength="160" placeholder="Or type your own question" aria-label="Type a question for Emma"><button type="submit" aria-label="Send question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></form><p class="hi-note">Answers are pre-written by Emma and matched to your words.</p></div>
     </div>
     <div class="hi-nudge" id="hiNudge" hidden>Hi, I'm Emma 👋 Ask me something</div>
     <button class="hi-launch" id="hiLaunch" type="button" aria-expanded="false" aria-controls="hiChat" aria-label="Open Ask Emma">
-      <svg class="hi-ico-chat" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H11l-4.5 3.5V17H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg>
+      <span class="hi-launch-face" aria-hidden="true"><img id="hiLaunchImg" alt=""></span>
+      <span class="hi-launch-text">Ask Emma</span>
       <svg class="hi-ico-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div>
@@ -1347,10 +1398,10 @@ html.world-on .hero .silk{opacity:0}
   <span>Malmö, Sweden</span>
 </footer>
 
-<div class="mobile-nav" id="mobileTabs"><button data-tab="hub" class="active" onclick="showPage('hub')">AI Hub</button><button data-tab="compass" class="" onclick="showPage('compass')">AI Compass</button><button data-tab="knowledge" class="" onclick="showPage('knowledge')">AI Playbook</button><button data-tab="portfolio" class="" onclick="showPage('portfolio')">AI Portfolio</button><button data-tab="human" class="" onclick="showPage('human')">Human Intelligence</button></div>
+<div class="mobile-nav" id="mobileTabs"><button data-tab="human" class="active" onclick="showPage('human')">Human in the Loop</button><button data-tab="hub" class="" onclick="showPage('hub')">AI Hub</button><button data-tab="compass" class="" onclick="showPage('compass')">AI Compass</button><button data-tab="knowledge" class="" onclick="showPage('knowledge')">AI Playbook</button><button data-tab="portfolio" class="" onclick="showPage('portfolio')">AI Portfolio</button></div>
 <div class="modal" id="modal" onclick="closeModalOutside(event)"><div class="modal-box"><div class="modal-head"><strong id="modalTitle">Project</strong><button class="close" onclick="closeModal()">Close</button></div><div class="modal-body" id="modalBody"></div></div></div>
 <script>
-const tabs=[['hub','AI Hub'],['compass','AI Compass'],['knowledge','AI Playbook'],['portfolio','AI Portfolio'],['human','Human Intelligence']];
+const tabs=[['human','Human in the Loop'],['hub','AI Hub'],['compass','AI Compass'],['knowledge','AI Playbook'],['portfolio','AI Portfolio']];
 const byId=(id)=>document.getElementById(id);
 var desktopTabs=byId('desktopTabs'), mobileTabs=byId('mobileTabs'), langMenu=byId('langMenu'), langBtn=byId('langBtn');
 var newsList=byId('newsList'), newsFilters=byId('newsFilters'), newsCount=byId('newsCount'), newsClock=byId('newsClock'), newsFooter=byId('newsFooter');
@@ -1363,8 +1414,8 @@ var industryDrilldown=byId('industryDrilldown'), playbookGrid=byId('playbookGrid
 var modal=byId('modal'), modalTitle=byId('modalTitle'), modalBody=byId('modalBody');
 var complianceRegion=byId('complianceRegion'), complianceText=byId('complianceText'), complianceAnswer=byId('complianceAnswer'), regionMenu=byId('regionMenu'), regionSelectLabel=byId('regionSelectLabel');
 
-const translations={en:{hub:'AI Hub',compass:'AI Compass',knowledge:'AI Playbook',portfolio:'AI Portfolio',human:'Human Intelligence',hubEyebrow:'AI Hub',hubTitle:'Your bright AI command center.',hubLead:'Explore AI news, a live model catalogue, GitHub trends, agent skills and prompt recipes from one calm dashboard.',compassEyebrow:'AI Compass',compassTitle:'Decision-first AI knowledge base.',compassLead:'Architecture, glossary, courses, papers, regulations, history and landscape, searchable in one place.',knowledgeEyebrow:'AI Playbook',knowledgeTitle:'Reusable AI playbooks.',knowledgeLead:'How I take an AI use case from the first workshop to a solution the client can run.',portfolioEyebrow:'AI Portfolio',portfolioTitle:'AI projects.',portfolioLead:'',humanEyebrow:'Human Intelligence',humanTitle:'Emma Yu Gao',humanLead:'I sit between the business and the model. As an AI architect, I find the use cases worth building and then build them, from the first workshop to a working solution on Azure.',contactEyebrow:'Contact',contactTitle:'Get in touch',contactLead:'Have an idea you want to explore? Building something with AI and need a thinking partner? Or just want to talk about what is possible — I am always up for an interesting conversation.'},zh:{"Updated":"更新日期","Reference":"参考","Refreshed":"刷新时间","ranked view":"排行视图","GitHub snapshot":"GitHub 快照","Live from GitHub":"实时来自 GitHub","applied taxonomy":"应用技能分类","Exact source URLs · ranked by newest + editorial importance":"精确来源链接 · 按最新与重要性排序","Ranked by capability, access type, category fit, benchmark signals, and product usefulness":"按能力、访问方式、类别匹配、基准信号与产品实用性排序","Curated from GitHub Trending, AI topic popularity, repo relevance, and practical developer utility":"参考 GitHub Trending、AI 主题热度、仓库相关性与开发者实用性整理","Curated applied AI skills from prompt engineering, enterprise AI workflows, and practical AI product delivery":"基于提示工程、企业 AI 工作流与实际 AI 产品交付整理的应用技能","AI Industry Visual Map":"AI 行业视觉地图","A clickable market map of representative AI companies, products, infrastructure, applications, and governance layers. Click any block to open a detail card and expand next-level items.":"一张可点击的 AI 行业市场地图，覆盖代表性的公司、产品、基础设施、应用和治理层。点击任意模块可打开详情卡片并展开下一层项目。","Interactive":"可交互","Select a block to expand companies, products, signals, and next-level items.":"选择一个模块，展开公司、产品、信号和下一层项目。","Representative map":"代表性地图","Next-level items":"下一层项目","Market role":"市场角色","What it means":"含义","Why it matters":"为什么重要","Signals to watch":"观察信号","Representative companies / products":"代表公司 / 产品","Companies":"公司","Products":"产品","Infrastructure":"基础设施","Applications":"应用","Governance":"治理","Layer":"层级",hub:'AI中心',compass:'AI指南针',knowledge:'AI行动手册',portfolio:'AI作品集',human:'人类智能',hubEyebrow:'AI中心',hubTitle:'明亮的 AI 指挥中心。',hubLead:'从一个清爽仪表盘探索 AI 新闻、模型排行、GitHub 趋势、智能体技能和提示词。',compassEyebrow:'AI指南针',compassTitle:'以决策为核心的 AI 知识库。',compassLead:'架构、术语、课程、论文、监管、历史与生态地图，可在一处搜索。',knowledgeEyebrow:'AI行动手册',knowledgeTitle:'可复用的 AI 行动手册。',knowledgeLead:'我如何把一个 AI 用例，从第一次工作坊带到客户可以自己运行的解决方案。',portfolioEyebrow:'AI作品集',portfolioTitle:'像选 CD 一样浏览 AI 项目。',portfolioLead:'',humanEyebrow:'人类智能',humanTitle:'Emma Yu Gao',humanLead:'我站在业务与模型之间。作为 AI 架构师，我找出值得做的用例，再把它们做出来，从第一次工作坊到在 Azure 上运行的解决方案。',contactEyebrow:'联系',contactTitle:'联系我',contactLead:'有想探索的想法？正在用 AI 做东西，需要一个思考伙伴？或者只是想聊聊什么是可能的——我一直欢迎有趣的对话。'},da:{"Updated":"Opdateret","Reference":"Reference","Refreshed":"Opdateret kl.","ranked view":"ranket visning","GitHub snapshot":"GitHub-snapshot","Live from GitHub":"Live fra GitHub","applied taxonomy":"anvendt taksonomi","AI Industry Visual Map":"AI Industry Visual Map","Interactive":"Interaktiv","Select a block to expand companies, products, signals, and next-level items.":"Vælg en blok for at udvide virksomheder, produkter, signaler og næste niveau.","Next-level items":"Næste niveau","Market role":"Markedsrolle","What it means":"Hvad det betyder","Why it matters":"Hvorfor det er vigtigt","Signals to watch":"Signaler at følge","Representative companies / products":"Repræsentative virksomheder / produkter",hub:'AI Hub',compass:'AI Kompas',knowledge:'AI Playbook',portfolio:'AI Portfolio',human:'Menneskelig intelligens',hubEyebrow:'AI Hub',hubTitle:'Dit lyse AI-kommandocenter.',hubLead:'Udforsk AI-nyheder, modelrangeringer, GitHub-trends, agent skills og prompts.',compassEyebrow:'AI Kompas',compassTitle:'Beslutningsklar AI-viden.',compassLead:'Arkitektur, ordliste, kurser, papers, regulering, historie og landskab, søgbart ét sted.',knowledgeEyebrow:'AI Playbook',knowledgeTitle:'Genbrugelige AI-playbooks.',knowledgeLead:'Sådan tager jeg en AI-use case fra den første workshop til en løsning, kunden selv kan drive.',portfolioEyebrow:'AI Portfolio',portfolioTitle:'AI-projekter som i en CD-butik.',portfolioLead:'',humanEyebrow:'Menneskelig intelligens',humanTitle:'Emma Yu Gao',humanLead:'Jeg står mellem forretningen og modellen. Som AI-arkitekt finder jeg de use cases, der er værd at bygge, og bygger dem, fra den første workshop til en løsning, der kører på Azure.',contactEyebrow:'Kontakt',contactTitle:'Kontakt mig',contactLead:'Har du en idé, du vil udforske? Bygger du noget med AI og mangler en sparringspartner? Eller vil du bare tale om, hvad der er muligt — jeg er altid klar på en interessant samtale.'},sv:{"Updated":"Uppdaterad","Reference":"Referens","Refreshed":"Uppdaterad","ranked view":"rankad vy","GitHub snapshot":"GitHub-ögonblicksbild","Live from GitHub":"Live från GitHub","applied taxonomy":"tillämpad taxonomi","AI Industry Visual Map":"AI Industry Visual Map","Interactive":"Interaktiv","Select a block to expand companies, products, signals, and next-level items.":"Välj ett block för att expandera företag, produkter, signaler och nästa nivå.","Next-level items":"Nästa nivå","Market role":"Marknadsroll","What it means":"Vad det betyder","Why it matters":"Varför det spelar roll","Signals to watch":"Signaler att följa","Representative companies / products":"Representativa företag / produkter",hub:'AI Hub',compass:'AI Kompass',knowledge:'AI Playbook',portfolio:'AI Portfolio',human:'Mänsklig intelligens',hubEyebrow:'AI Hub',hubTitle:'Ditt ljusa AI-kommandocenter.',hubLead:'Utforska AI-nyheter, modellrankningar, GitHub-trender, agent skills och prompts.',compassEyebrow:'AI Kompass',compassTitle:'Beslutsinriktad AI-kunskap.',compassLead:'Arkitektur, ordlista, kurser, papers, reglering, historia och landskap, sökbart på ett ställe.',knowledgeEyebrow:'AI Playbook',knowledgeTitle:'Återanvändbara AI-playbooks.',knowledgeLead:'Så tar jag ett AI-användningsfall från första workshopen till en lösning som kunden själv kan driva.',portfolioEyebrow:'AI Portfolio',portfolioTitle:'AI-projekt som i en CD-butik.',portfolioLead:'',humanEyebrow:'Mänsklig intelligens',humanTitle:'Emma Yu Gao',humanLead:'Jag står mellan verksamheten och modellen. Som AI-arkitekt hittar jag de användningsfall som är värda att bygga och bygger dem, från den första workshopen till en lösning som körs på Azure.',contactEyebrow:'Kontakt',contactTitle:'Hör av dig',contactLead:'Har du en idé du vill utforska? Bygger du något med AI och behöver en tankepartner? Eller vill du bara prata om vad som är möjligt — jag är alltid öppen för ett intressant samtal.'}};
-let lang='en',active='hub',openOnly=false,modelAccess='All access',modelCategory='All',repoCategory='All',skillCategory='All',projectFilter='All',promptFilter='All',compassActive='glossary',newsSourceFilter='All',hfModelCategory='All';
+const translations={en:{hub:'AI Hub',compass:'AI Compass',knowledge:'AI Playbook',portfolio:'AI Portfolio',human:'Human in the Loop',hubEyebrow:'AI Hub',hubTitle:'Your bright AI command center.',hubLead:'Explore AI news, a live model catalogue, GitHub trends, agent skills and prompt recipes from one calm dashboard.',compassEyebrow:'AI Compass',compassTitle:'Decision-first AI knowledge base.',compassLead:'Architecture, glossary, courses, papers, regulations, history and landscape, searchable in one place.',knowledgeEyebrow:'AI Playbook',knowledgeTitle:'Reusable AI playbooks.',knowledgeLead:'How I take an AI use case from the first workshop to a solution the client can run.',portfolioEyebrow:'AI Portfolio',portfolioTitle:'AI projects.',portfolioLead:'',humanEyebrow:'Human in the Loop',humanTitle:'Emma Yu Gao',humanLead:'I sit between the business and the model. As an AI architect, I find the use cases worth building and then build them, from the first workshop to a working solution on Azure.',contactEyebrow:'Contact',contactTitle:'Get in touch',contactLead:'Have an idea you want to explore? Building something with AI and need a thinking partner? Or just want to talk about what is possible — I am always up for an interesting conversation.'},zh:{"Updated":"更新日期","Reference":"参考","Refreshed":"刷新时间","ranked view":"排行视图","GitHub snapshot":"GitHub 快照","Live from GitHub":"实时来自 GitHub","applied taxonomy":"应用技能分类","Exact source URLs · ranked by newest + editorial importance":"精确来源链接 · 按最新与重要性排序","Ranked by capability, access type, category fit, benchmark signals, and product usefulness":"按能力、访问方式、类别匹配、基准信号与产品实用性排序","Curated from GitHub Trending, AI topic popularity, repo relevance, and practical developer utility":"参考 GitHub Trending、AI 主题热度、仓库相关性与开发者实用性整理","Curated applied AI skills from prompt engineering, enterprise AI workflows, and practical AI product delivery":"基于提示工程、企业 AI 工作流与实际 AI 产品交付整理的应用技能","AI Industry Visual Map":"AI 行业视觉地图","A clickable market map of representative AI companies, products, infrastructure, applications, and governance layers. Click any block to open a detail card and expand next-level items.":"一张可点击的 AI 行业市场地图，覆盖代表性的公司、产品、基础设施、应用和治理层。点击任意模块可打开详情卡片并展开下一层项目。","Interactive":"可交互","Select a block to expand companies, products, signals, and next-level items.":"选择一个模块，展开公司、产品、信号和下一层项目。","Representative map":"代表性地图","Next-level items":"下一层项目","Market role":"市场角色","What it means":"含义","Why it matters":"为什么重要","Signals to watch":"观察信号","Representative companies / products":"代表公司 / 产品","Companies":"公司","Products":"产品","Infrastructure":"基础设施","Applications":"应用","Governance":"治理","Layer":"层级",hub:'AI中心',compass:'AI指南针',knowledge:'AI行动手册',portfolio:'AI作品集',human:'人在回路',hubEyebrow:'AI中心',hubTitle:'明亮的 AI 指挥中心。',hubLead:'从一个清爽仪表盘探索 AI 新闻、模型排行、GitHub 趋势、智能体技能和提示词。',compassEyebrow:'AI指南针',compassTitle:'以决策为核心的 AI 知识库。',compassLead:'架构、术语、课程、论文、监管、历史与生态地图，可在一处搜索。',knowledgeEyebrow:'AI行动手册',knowledgeTitle:'可复用的 AI 行动手册。',knowledgeLead:'我如何把一个 AI 用例，从第一次工作坊带到客户可以自己运行的解决方案。',portfolioEyebrow:'AI作品集',portfolioTitle:'像选 CD 一样浏览 AI 项目。',portfolioLead:'',humanEyebrow:'人在回路',humanTitle:'Emma Yu Gao',humanLead:'我站在业务与模型之间。作为 AI 架构师，我找出值得做的用例，再把它们做出来，从第一次工作坊到在 Azure 上运行的解决方案。',contactEyebrow:'联系',contactTitle:'联系我',contactLead:'有想探索的想法？正在用 AI 做东西，需要一个思考伙伴？或者只是想聊聊什么是可能的——我一直欢迎有趣的对话。'},da:{"Updated":"Opdateret","Reference":"Reference","Refreshed":"Opdateret kl.","ranked view":"ranket visning","GitHub snapshot":"GitHub-snapshot","Live from GitHub":"Live fra GitHub","applied taxonomy":"anvendt taksonomi","AI Industry Visual Map":"AI Industry Visual Map","Interactive":"Interaktiv","Select a block to expand companies, products, signals, and next-level items.":"Vælg en blok for at udvide virksomheder, produkter, signaler og næste niveau.","Next-level items":"Næste niveau","Market role":"Markedsrolle","What it means":"Hvad det betyder","Why it matters":"Hvorfor det er vigtigt","Signals to watch":"Signaler at følge","Representative companies / products":"Repræsentative virksomheder / produkter",hub:'AI Hub',compass:'AI Kompas',knowledge:'AI Playbook',portfolio:'AI Portfolio',human:'Human in the Loop',hubEyebrow:'AI Hub',hubTitle:'Dit lyse AI-kommandocenter.',hubLead:'Udforsk AI-nyheder, modelrangeringer, GitHub-trends, agent skills og prompts.',compassEyebrow:'AI Kompas',compassTitle:'Beslutningsklar AI-viden.',compassLead:'Arkitektur, ordliste, kurser, papers, regulering, historie og landskab, søgbart ét sted.',knowledgeEyebrow:'AI Playbook',knowledgeTitle:'Genbrugelige AI-playbooks.',knowledgeLead:'Sådan tager jeg en AI-use case fra den første workshop til en løsning, kunden selv kan drive.',portfolioEyebrow:'AI Portfolio',portfolioTitle:'AI-projekter som i en CD-butik.',portfolioLead:'',humanEyebrow:'Human in the Loop',humanTitle:'Emma Yu Gao',humanLead:'Jeg står mellem forretningen og modellen. Som AI-arkitekt finder jeg de use cases, der er værd at bygge, og bygger dem, fra den første workshop til en løsning, der kører på Azure.',contactEyebrow:'Kontakt',contactTitle:'Kontakt mig',contactLead:'Har du en idé, du vil udforske? Bygger du noget med AI og mangler en sparringspartner? Eller vil du bare tale om, hvad der er muligt — jeg er altid klar på en interessant samtale.'},sv:{"Updated":"Uppdaterad","Reference":"Referens","Refreshed":"Uppdaterad","ranked view":"rankad vy","GitHub snapshot":"GitHub-ögonblicksbild","Live from GitHub":"Live från GitHub","applied taxonomy":"tillämpad taxonomi","AI Industry Visual Map":"AI Industry Visual Map","Interactive":"Interaktiv","Select a block to expand companies, products, signals, and next-level items.":"Välj ett block för att expandera företag, produkter, signaler och nästa nivå.","Next-level items":"Nästa nivå","Market role":"Marknadsroll","What it means":"Vad det betyder","Why it matters":"Varför det spelar roll","Signals to watch":"Signaler att följa","Representative companies / products":"Representativa företag / produkter",hub:'AI Hub',compass:'AI Kompass',knowledge:'AI Playbook',portfolio:'AI Portfolio',human:'Human in the Loop',hubEyebrow:'AI Hub',hubTitle:'Ditt ljusa AI-kommandocenter.',hubLead:'Utforska AI-nyheter, modellrankningar, GitHub-trender, agent skills och prompts.',compassEyebrow:'AI Kompass',compassTitle:'Beslutsinriktad AI-kunskap.',compassLead:'Arkitektur, ordlista, kurser, papers, reglering, historia och landskap, sökbart på ett ställe.',knowledgeEyebrow:'AI Playbook',knowledgeTitle:'Återanvändbara AI-playbooks.',knowledgeLead:'Så tar jag ett AI-användningsfall från första workshopen till en lösning som kunden själv kan driva.',portfolioEyebrow:'AI Portfolio',portfolioTitle:'AI-projekt som i en CD-butik.',portfolioLead:'',humanEyebrow:'Human in the Loop',humanTitle:'Emma Yu Gao',humanLead:'Jag står mellan verksamheten och modellen. Som AI-arkitekt hittar jag de användningsfall som är värda att bygga och bygger dem, från den första workshopen till en lösning som körs på Azure.',contactEyebrow:'Kontakt',contactTitle:'Hör av dig',contactLead:'Har du en idé du vill utforska? Bygger du något med AI och behöver en tankepartner? Eller vill du bara prata om vad som är möjligt — jag är alltid öppen för ett intressant samtal.'}};
+let lang='en',active='human',openOnly=false,modelAccess='All access',modelCategory='All',repoCategory='All',skillCategory='All',projectFilter='All',promptFilter='All',compassActive='glossary',newsSourceFilter='All',hfModelCategory='All';
 let hfModels=[];
 let newsRefreshTick=0;
 const news=[
@@ -3025,12 +3076,12 @@ function openEnterpriseTag(id,tag){
 }
 
 const projects=[
-{cat:'Application',icon:'🎲',title:'Caroline',slug:'caroline',desc:'A clean dice app made with GPT — simple random dice rolling for quick decisions, games, and playful party utilities.',tags:['Dice','GPT-built','Utility'],logic:'User selects or taps the dice, the app generates a fair random result, and the interface keeps the experience fast, simple, and minimal.'},
-{cat:'Application',icon:'🌸',title:'Pidgin',slug:'pidgin',desc:'A paper-oracle daily draw app with Sakura Omikuji, Chinese Qian, English Paper Oracle, Rune Whisper, and poetic fortune modes.',tags:['Oracle','Daily draw','Ritual'],logic:'User chooses an oracle bucket, draws once or unlocks more draws, and receives a short symbolic reading in a calm paper-inspired interface.'},
-{cat:'Application',icon:'☯️',title:'Yazel',slug:'yazel',desc:'A Fengshui, BaZi, and Zodiac guidance app that turns birth info and daily timing into simple environment-energy and destiny insights.',tags:['Fengshui','BaZi','Zodiac'],logic:'User enters birth profile and checks Fengshui, BaZi, or Zodiac tabs to receive daily, weekly, and monthly guidance with clear explanations.'},
-{cat:'Application',icon:'💧',title:'Sofie',slug:'sofie',desc:'A beautiful daily intake diary for water, food, and supplements — focused on personal tracking, not medical diagnosis.',tags:['Health diary','Water','Supplements'],logic:'User logs intake through quick actions, photo/voice/text notes, and manual supplement entries; the app keeps a clean daily history.'},
-{cat:'Application',icon:'📄',title:'Peter',slug:'peter',desc:'A minimal local PDF editor for scanning, uploading, deleting pages, reordering pages, rotating, renaming, merging, and exporting PDFs.',tags:['PDF','Local-first','Utility'],logic:'User imports or scans PDFs, edits pages locally on device, then exports or shares the final file without sending documents to an external backend.'},
-{cat:'Application',icon:'🕵️',title:'Andreas',slug:'andreas',desc:'A party game for finding the undercover player through hidden roles, word prompts, discussion, voting, and reveal rounds.',tags:['Party game','Undercover','Multiplayer'],logic:'Players receive hidden words or roles, discuss without revealing too much, vote out suspects, and continue until the undercover side or citizens win.'}
+{cat:'App Store',icon:'🎲',title:'Caroline',slug:'caroline',desc:'A clean dice app made with GPT — simple random dice rolling for quick decisions, games, and playful party utilities.',tags:['Dice','GPT-built','Utility'],logic:'User selects or taps the dice, the app generates a fair random result, and the interface keeps the experience fast, simple, and minimal.'},
+{cat:'App Store',icon:'🌸',title:'Pidgin',slug:'pidgin',desc:'A paper-oracle daily draw app with Sakura Omikuji, Chinese Qian, English Paper Oracle, Rune Whisper, and poetic fortune modes.',tags:['Oracle','Daily draw','Ritual'],logic:'User chooses an oracle bucket, draws once or unlocks more draws, and receives a short symbolic reading in a calm paper-inspired interface.'},
+{cat:'App Store',icon:'☯️',title:'Yazel',slug:'yazel',desc:'A Fengshui, BaZi, and Zodiac guidance app that turns birth info and daily timing into simple environment-energy and destiny insights.',tags:['Fengshui','BaZi','Zodiac'],logic:'User enters birth profile and checks Fengshui, BaZi, or Zodiac tabs to receive daily, weekly, and monthly guidance with clear explanations.'},
+{cat:'App Store',icon:'💧',title:'Sofie',slug:'sofie',desc:'A beautiful daily intake diary for water, food, and supplements — focused on personal tracking, not medical diagnosis.',tags:['Health diary','Water','Supplements'],logic:'User logs intake through quick actions, photo/voice/text notes, and manual supplement entries; the app keeps a clean daily history.'},
+{cat:'App Store',icon:'📄',title:'Peter',slug:'peter',desc:'A minimal local PDF editor for scanning, uploading, deleting pages, reordering pages, rotating, renaming, merging, and exporting PDFs.',tags:['PDF','Local-first','Utility'],logic:'User imports or scans PDFs, edits pages locally on device, then exports or shares the final file without sending documents to an external backend.'},
+{cat:'App Store',icon:'🕵️',title:'Andreas',slug:'andreas',desc:'A party game for finding the undercover player through hidden roles, word prompts, discussion, voting, and reveal rounds.',tags:['Party game','Undercover','Multiplayer'],logic:'Players receive hidden words or roles, discuss without revealing too much, vote out suspects, and continue until the undercover side or citizens win.'}
 ];
 const playbooks=[
  {
@@ -3334,20 +3385,20 @@ function applyInitialHash(){
   else switchTab(active||'hub',false);
 }
 
-function initTabs(){desktopTabs.innerHTML='';mobileTabs.innerHTML='';for(const [id,label] of tabs){desktopTabs.innerHTML+=`<button class="nav-tab ${id==='hub'?'active':''}" data-tab="${id}" onclick="showPage('${id}')">${label}</button>`;mobileTabs.innerHTML+=`<button data-tab="${id}" class="${id==='hub'?'active':''}" onclick="showPage('${id}')">${label}</button>`;}}
+function initTabs(){desktopTabs.innerHTML='';mobileTabs.innerHTML='';for(const [id,label] of tabs){desktopTabs.innerHTML+=`<button class="nav-tab ${id===active?'active':''}" data-tab="${id}" onclick="showPage('${id}')">${label}</button>`;mobileTabs.innerHTML+=`<button data-tab="${id}" class="${id===active?'active':''}" onclick="showPage('${id}')">${label}</button>`;}}
 function showPage(id){switchTab(id,true)}
 function toggleLang(){langMenu.classList.toggle('open')}
 /* v35 broader language localization */
 const contentLexicon={
-  zh:{
+  zh:{"How it works":"运作方式","View app":"查看应用","Videos":"视频","Graphs":"图表","Agents":"智能体","Soon":"即将","Coming soon":"即将推出","Coming next":"即将上线","New kinds of work I am adding to this page.":"我正在为这一页添加的新内容。","Short build videos and demos.":"简短的构建视频和演示。","Diagrams and maps from my builds.":"来自我项目的图表与地图。","Agent skills I package and share.":"我打包并分享的智能体技能。","Agents I build, and how they work.":"我构建的智能体，以及它们如何运作。",
     "AI industry map":"AI 产业地图","Seven layers, from the chips and clouds at the bottom to the apps people use at the top, with governance around all of them. Pick a layer to fly there, then open any company.":"七个层级，从底部的芯片和云，到顶部人们使用的应用，治理贯穿所有层级。选择一个层级飞过去，再打开任意公司。","Whole stack":"整个技术栈","Layer":"层级","items":"项","What enterprise AI needs":"企业 AI 需要什么","Six domains a company has to cover to move from experiments to repeatable value. Open one for what to know, prepare, learn and pay for.":"企业要从试验走向可重复的价值，需要覆盖六个领域。打开任意一个，查看需要了解、准备、学习和投入的内容。",
     "Live-looking AI resource dashboard":"实时 AI 资源仪表盘","Curated channels and reference links are separated from heavier knowledge areas so the hub stays quick to scan.":"精选频道和参考链接与更重的知识区分开，让首页保持快速、清爽、易扫读。","AI News":"AI 新闻","Live":"实时","Ranked Models & Tools":"模型与工具排行","Benchmark-oriented model and tool shortlist with access and category filters.":"按基准与实用性整理的模型和工具清单，支持访问方式与类别筛选。","Benchmarked":"已基准化","AI Repos":"AI 仓库","GitHub":"GitHub","Skills":"技能","Applied":"应用型","Curated prompt library":"精选提示词库","Longer, reusable prompt templates curated from proven prompt-library patterns and official prompting guidance.":"更长、更可复用的提示词模板，参考成熟提示词库和官方提示指南整理。","AI tool robot":"AI 工具机器人","Tell it your purpose. It suggests model, tool, skill, and prompt stack.":"告诉它你的目标，它会推荐模型、工具、技能和提示词组合。","Recommend stack":"推荐组合","Try: “build a pitch deck”, “summarize papers”, “code a web app”, “make AI video”, or “check compliance”.":"试试：“做路演文稿”“总结论文”“写网页应用”“制作 AI 视频”或“检查合规”。","Search glossary, courses, papers, regulations, history…":"搜索术语、课程、论文、监管、历史…","Regulation finder":"法规查询","A quick lookup by region and use case. Rule-based, not an AI model.":"按地区和用例快速查询。基于规则，不是 AI 模型。","AI Architecture":"AI 架构","Map obligations":"映射义务","Add a region and use case to get a clean regulation map: relevant regulation, chapter/article, why it matters, and first actions.":"添加地区和用例，生成清晰的监管映射：相关法规、章节/条款、相关原因和第一步行动。","AI Product Explorer":"AI 产品探索者","Malmö, Sweden":"瑞典 Malmö","AI Product":"AI 产品","Data + Regulation":"数据 + 监管","Get in touch":"联系我","Have an idea you want to explore? Building something with AI and need a thinking partner? Or just want to talk about what is possible — I am always up for an interesting conversation.":"有想探索的想法？正在用 AI 做东西，需要一个思考伙伴？或者只是想聊聊什么是可能的——我一直欢迎有趣的对话。","Email":"邮箱","LinkedIn":"领英","All":"全部","All access":"全部访问方式","All categories":"全部类别","Open":"开源","Closed":"闭源","Open resource":"开源资源","Closed / hosted":"闭源 / 托管","Repo":"仓库","Skill":"技能","Copy":"复制","Source pattern":"来源模式","Application":"应用","Community":"社区","Visual":"视觉","Application logic":"应用逻辑","Preview workflow":"预览工作流","Open application":"打开应用","Logic":"逻辑","AI Glossary":"AI 术语","AI Courses":"AI 课程","AI Papers":"AI 论文","AI Regulations":"AI 监管","AI History":"AI 历史","AI Landscape":"AI 生态","Landscape":"生态","Maturity signal":"成熟度信号","models/tools shown":"个模型/工具","repositories shown":"个仓库","skills shown":"项技能","Access":"访问方式","Category":"类别","Filter":"筛选","stories":"条新闻","refreshed":"已刷新",
     "Regulatory Monitor":"监管监控器","Long Distance":"远距离","Whos Undercovering?":"谁是卧底？","OOTD":"今日穿搭","FengShui & BaZi":"风水与八字","Nothing":"Nothing","Live EBA and AI regulatory updates — browse rules, track a timeline, and stay ahead of compliance changes.":"实时 EBA 与 AI 监管更新——浏览规则、跟踪时间线，提前掌握合规变化。","Weather and local news for a place on your mind — useful for long-distance relationships, travel planning, or caring about somewhere far away.":"关注某个远方地点的天气与本地新闻——适合异地关系、旅行规划或关心远方的人。","Party word game where everyone talks about the same topic except the undercover agent. Find the impostor before it is too late.":"派对词语游戏：除卧底外，大家围绕同一主题发言。及时找出冒充者。","Daily outfit assistant — get weather-based outfit ideas or style looks from your own closet with a personalised figure.":"每日穿搭助手——基于天气和个人衣橱生成穿搭建议与风格造型。","Daily fortune guide based on ancient Chinese FengShui. Calculate BaZi and ask the oracle questions about destiny.":"基于中国传统风水的每日运势指南。可计算八字并向 AI Oracle 提问。","Private rooms for quiet conversations. Create a room, set a password, and share it with whoever should find it.":"用于安静对话的私人房间。创建房间、设置密码，并分享给该看到的人。","Fetches regulatory feeds, filters by topic, highlights selected items, and shows a timeline for compliance monitoring.":"抓取监管信息流，按主题筛选，高亮选中项目，并显示合规监控时间线。","Search city, fetch weather forecast, show local context, and link to source news.":"搜索城市、获取天气预报、展示本地背景，并链接原始新闻。","Select players and category, deal hidden roles, flip cards, translate words, kick suspected players, reveal result.":"选择玩家和类别，分发隐藏角色，翻卡、翻译词语、踢出嫌疑人并揭示结果。","Combines profile, local weather, closet uploads, and style chips to recommend a wearable outfit.":"结合个人资料、本地天气、衣橱上传和风格标签，推荐可穿的造型。","Uses real pillar logic for year, month, day, and hour pillars; production BaZi uses solar-term calendar precision and timezone handling.":"使用年、月、日、时柱的真实柱逻辑；生产级八字需要节气历精度和时区处理。","Password-protected room flow with simple private conversation space and shareable access pattern.":"带密码保护的房间流程，提供简单私人对话空间和可分享访问方式。",
     "How to choose an AI tool":"如何选择 AI 工具","Prompt operating system":"提示词操作系统","AI compliance workflow":"AI 合规流程","AI product delivery":"AI 产品交付","AI content production":"AI 内容生产","Data + AI analytics":"数据 + AI 分析","Daily Chinese almanac preview with personal BaZi testing.":"每日黄历预览与个人八字测试。","Test your BaZi":"测试你的八字","Birth date":"出生日期","Birth time":"出生时间","Birth place":"出生地点","Calculate BaZi":"计算八字","Your BaZi profile":"你的八字档案","Dominant element":"主导五行","Today’s tendency":"今日倾向","Recent week":"近一周","Recent month":"近一月","Place context":"地点背景","Thursday, May 14, 2026":"2026年5月14日 星期四","✅ Favorable Today · 今日宜":"✅ 今日宜","⛔ Avoid Today · 今日忌":"⛔ 今日忌","Real estate deals":"房地产交易","Construction start":"开工建设","Business negotiations":"商务谈判","Family gatherings":"家庭聚会","Meditation":"冥想","Breaking ground":"动土","Moving homes":"搬家","Starting diets":"开始节食","Water sports":"水上运动","Enter birth time and place to generate a BaZi four-pillar profile and today’s destiny reading. Uses real pillar logic; production BaZi uses solar-term calendar precision and timezone handling.":"输入出生时间和地点，生成八字四柱与今日运势。使用真实柱逻辑；生产级八字需要节气历精度和时区处理。"
   },
-  da:{
+  da:{"How it works":"Sådan virker den","View app":"Se app","Videos":"Videoer","Graphs":"Grafer","Agents":"Agenter","Soon":"Snart","Coming soon":"Kommer snart","Coming next":"På vej","New kinds of work I am adding to this page.":"Nye slags arbejde, jeg tilføjer til siden.","Short build videos and demos.":"Korte byggevideoer og demoer.","Diagrams and maps from my builds.":"Diagrammer og kort fra mine projekter.","Agent skills I package and share.":"Agent-skills, jeg pakker og deler.","Agents I build, and how they work.":"Agenter, jeg bygger, og hvordan de virker.",
     "AI industry map":"AI-branchekort","Seven layers, from the chips and clouds at the bottom to the apps people use at the top, with governance around all of them. Pick a layer to fly there, then open any company.":"Syv lag, fra chips og cloud i bunden til de apps, folk bruger, i toppen, med governance rundt om det hele. Vælg et lag for at flyve derhen, og åbn så et hvilket som helst firma.","Whole stack":"Hele stakken","Layer":"Lag","items":"emner","What enterprise AI needs":"Hvad enterprise AI kræver","Six domains a company has to cover to move from experiments to repeatable value. Open one for what to know, prepare, learn and pay for.":"Seks domæner, en virksomhed skal dække for at gå fra eksperimenter til værdi, der kan gentages. Åbn et for at se, hvad man skal vide, forberede, lære og betale for.","AI News":"AI-nyheder","Live":"Live","Ranked Models & Tools":"Rangerede modeller og værktøjer","AI Repos":"AI-repos","Skills":"Kompetencer","Curated prompt library":"Kurateret promptbibliotek","AI tool robot":"AI-værktøjsrobot","Recommend stack":"Anbefal stack","Regulation finder":"Regelfinder","A quick lookup by region and use case. Rule-based, not an AI model.":"Et hurtigt opslag efter region og use case. Regelbaseret, ikke en AI-model.","AI Architecture":"AI-arkitektur","Map obligations":"Kortlæg forpligtelser","AI Product Explorer":"AI Product Explorer","Malmö, Sweden":"Malmø, Sverige","Data + Regulation":"Data + regulering","Get in touch":"Kontakt mig","All":"Alle","All access":"Alle adgangstyper","All categories":"Alle kategorier","Open":"Open","Closed":"Closed","Open resource":"Åben ressource","Closed / hosted":"Lukket / hosted","Repo":"Repo","Skill":"Kompetence","Copy":"Kopiér","Source pattern":"Kildemønster","Application":"Applikation","Community":"Community","Visual":"Visuelt","Application logic":"Applikationslogik","Preview workflow":"Preview-workflow","Open application":"Åbn applikation","Logic":"Logik","AI Glossary":"AI-ordliste","AI Courses":"AI-kurser","AI Papers":"AI-papers","AI Regulations":"AI-regulering","AI History":"AI-historie","AI Landscape":"AI-landskab","Landscape":"Landskab","Maturity signal":"Modenhedssignal","models/tools shown":"modeller/værktøjer vist","repositories shown":"repositories vist","skills shown":"kompetencer vist","Access":"Adgang","Category":"Kategori","Filter":"Filter","stories":"historier","refreshed":"opdateret","Daily Chinese almanac preview with personal BaZi testing.":"Daglig kinesisk almanak-preview med personlig BaZi-test.","Test your BaZi":"Test din BaZi","Birth date":"Fødselsdato","Birth time":"Fødselstidspunkt","Birth place":"Fødested","Calculate BaZi":"Beregn BaZi","Your BaZi profile":"Din BaZi-profil","Dominant element":"Dominerende element","Today’s tendency":"Dagens tendens","Recent week":"Seneste uge","Recent month":"Seneste måned","Place context":"Stedskontekst"},
-  sv:{
+  sv:{"How it works":"Så fungerar den","View app":"Visa app","Videos":"Videor","Graphs":"Grafer","Agents":"Agenter","Soon":"Snart","Coming soon":"Kommer snart","Coming next":"På gång","New kinds of work I am adding to this page.":"Nya sorters arbete som jag lägger till här.","Short build videos and demos.":"Korta byggvideor och demor.","Diagrams and maps from my builds.":"Diagram och kartor från mina projekt.","Agent skills I package and share.":"Agent-skills som jag paketerar och delar.","Agents I build, and how they work.":"Agenter som jag bygger, och hur de fungerar.",
     "AI industry map":"AI-branschkarta","Seven layers, from the chips and clouds at the bottom to the apps people use at the top, with governance around all of them. Pick a layer to fly there, then open any company.":"Sju lager, från chip och moln längst ner till apparna som folk använder högst upp, med styrning runt alltihop. Välj ett lager för att flyga dit och öppna sedan vilket företag som helst.","Whole stack":"Hela stacken","Layer":"Lager","items":"poster","What enterprise AI needs":"Vad enterprise AI kräver","Six domains a company has to cover to move from experiments to repeatable value. Open one for what to know, prepare, learn and pay for.":"Sex områden som ett företag behöver täcka för att gå från experiment till värde som går att upprepa. Öppna ett för att se vad man ska veta, förbereda, lära sig och betala för.","AI News":"AI-nyheter","Live":"Live","Ranked Models & Tools":"Rankade modeller och verktyg","AI Repos":"AI-repon","Skills":"Färdigheter","Curated prompt library":"Kurerat promptbibliotek","AI tool robot":"AI-verktygsrobot","Recommend stack":"Rekommendera stack","Regulation finder":"Regelsökare","A quick lookup by region and use case. Rule-based, not an AI model.":"En snabb sökning efter region och användningsfall. Regelbaserad, inte en AI-modell.","AI Architecture":"AI-arkitektur","Map obligations":"Kartlägg skyldigheter","AI Product Explorer":"AI Product Explorer","Malmö, Sweden":"Malmö, Sverige","Data + Regulation":"Data + reglering","Get in touch":"Hör av dig","All":"Alla","All access":"Alla åtkomsttyper","All categories":"Alla kategorier","Open":"Öppen","Closed":"Stängd","Open resource":"Öppen resurs","Closed / hosted":"Stängd / hosted","Repo":"Repo","Skill":"Färdighet","Copy":"Kopiera","Source pattern":"Källmönster","Application":"Applikation","Community":"Community","Visual":"Visuellt","Application logic":"Applikationslogik","Preview workflow":"Förhandsflöde","Open application":"Öppna applikation","Logic":"Logik","AI Glossary":"AI-ordlista","AI Courses":"AI-kurser","AI Papers":"AI-papers","AI Regulations":"AI-reglering","AI History":"AI-historia","AI Landscape":"AI-landskap","Landscape":"Landskap","Maturity signal":"Mognadssignal","models/tools shown":"modeller/verktyg visas","repositories shown":"repositories visas","skills shown":"färdigheter visas","Access":"Åtkomst","Category":"Kategori","Filter":"Filter","stories":"nyheter","refreshed":"uppdaterad","Daily Chinese almanac preview with personal BaZi testing.":"Daglig kinesisk almanacksförhandsvisning med personlig BaZi-test.","Test your BaZi":"Testa din BaZi","Birth date":"Födelsedatum","Birth time":"Födelsetid","Birth place":"Födelseplats","Calculate BaZi":"Beräkna BaZi","Your BaZi profile":"Din BaZi-profil","Dominant element":"Dominerande element","Today’s tendency":"Dagens tendens","Recent week":"Senaste veckan","Recent month":"Senaste månaden","Place context":"Platskontext"}
 };
 function LT(s){ if(s===undefined||s===null)return ''; const key=String(s); return (lang==='en'?key:(contentLexicon[lang]&&contentLexicon[lang][key])||key); }
@@ -3565,9 +3616,12 @@ function getIndustryLayer(id){return industryMap.find(layer=>layer.id===id)||ind
 const IM_COLORS={applications:'#A794FF',agents:'#8B9CFF',access:'#5AC8FA',platform:'#7FB6F5',data:'#6E8FF0',models:'#3B5BDB',infra:'#1B2A4E',governance:'#9AA6C2'};
 function imTitle(t){t=String(t||'');return t.charAt(0)+t.slice(1).toLowerCase()}
 function imInk(hex){const n=parseInt(String(hex).slice(1),16),r=(n>>16)&255,g=(n>>8)&255,b=n&255;return (0.2126*r+0.7152*g+0.0722*b)/255>0.55?'#1B2A4E':'#FFFFFF'}
-function renderEnterpriseDomainCards(){
+function renderEnterpriseDomains(){
+ const dom=document.getElementById('imDomains'); if(!dom)return;
+ if(!dom.dataset.ready){dom.innerHTML='<div id="dmHead"></div><div class="dm-stage" id="dmStage"><div class="im-tags dm-tags" id="dmTags" aria-hidden="true"></div></div><div id="dmList"></div>';dom.dataset.ready='1'}
  const ds=enterpriseKnowledgeDomains.filter(d=>d.id!=='overview');
- return `<div class="im-head"><div><h2>${LT('What enterprise AI needs')}</h2><p class="small">${LT('Six domains a company has to cover to move from experiments to repeatable value. Open one for what to know, prepare, learn and pay for.')}</p></div></div><div class="grid three">${ds.map((d,i)=>`<button type="button" class="card im-domain" onclick="openEnterpriseDomain('${d.id}')"><span class="arch-num">${String(i+1).padStart(2,'0')}</span><h3>${LT(d.title)}</h3><p class="small">${LT((d.lines||[]).join(', '))}</p></button>`).join('')}</div>`;
+ document.getElementById('dmHead').innerHTML=`<div class="im-head"><div><h2>${LT('What enterprise AI needs')}</h2><p class="small">${LT('Six domains a company has to cover to move from experiments to repeatable value. Open one for what to know, prepare, learn and pay for.')}</p></div></div>`;
+ document.getElementById('dmList').innerHTML=`<div class="dm-pills"><button type="button" onclick="openEnterpriseDomain('overview')">${LT('Enterprise AI')}</button>${ds.map(d=>`<button type="button" onclick="openEnterpriseDomain('${d.id}')">${LT(d.title)}</button>`).join('')}</div><div class="grid three dm-cards">${ds.map((d,i)=>`<button type="button" class="card im-domain" onclick="openEnterpriseDomain('${d.id}')"><span class="arch-num">${String(i+1).padStart(2,'0')}</span><h3>${LT(d.title)}</h3><p class="small">${LT((d.lines||[]).join(', '))}</p></button>`).join('')}</div>`;
 }
 function renderIndustryMap(){
  const mapEl=document.getElementById('industryMap');
@@ -3578,9 +3632,10 @@ function renderIndustryMap(){
  if(list) list.innerHTML=industryMap.map((l,i)=>{const c=IM_COLORS[l.id]||'#6E8FF0';return `<li><button type="button" class="${l.id===active.id?'active':''}" style="--layer:${c};--layer-ink:${imInk(c)}" onclick="openIndustryNode('${l.id}')"><span class="im-num">${String(i+1).padStart(2,'0')}</span><span>${LT(imTitle(l.title))}</span></button></li>`}).join('');
  const color=IM_COLORS[active.id]||'#6E8FF0';
  mapEl.innerHTML=`<div class="im-panel-card" style="--layer:${color}"><div class="im-kicker">${LT('Layer')} ${idx+1} / ${industryMap.length}</div><h3>${LT(imTitle(active.title))}</h3><p class="im-summary">${LT(active.summary)}</p><p class="small im-why">${LT(active.why)}</p><div class="im-cats">${active.categories.map((cat,ci)=>`<div class="im-cat"><button type="button" class="im-cat-head" onclick="openIndustryCategory('${active.id}',${ci})"><strong>${LT(cat.name)}</strong><span>${cat.items.length} ${LT('items')}</span></button><p class="small">${LT(cat.blurb)}</p><div class="im-chips">${cat.items.map((it,ii)=>`<button type="button" onclick="openIndustryChild('${active.id}',${ci},${ii})">${LT(it.name)}</button>`).join('')}</div></div>`).join('')}</div></div>`;
- const dom=document.getElementById('imDomains'); if(dom) dom.innerHTML=renderEnterpriseDomainCards();
+ renderEnterpriseDomains();
  const panel=document.getElementById('industry');
  if(panel&&panel.classList.contains('active')&&window.imWorldStart) window.imWorldStart();
+ if(panel&&panel.classList.contains('active')&&window.domWorldStart) window.domWorldStart();
  if(window.imWorld) window.imWorld.go(active.id);
 }
 function openIndustryNode(id){
@@ -3741,11 +3796,25 @@ function projectBgClass(p,i){
  };
  return map[p.title] || `cd-bg-${i%10}`;
 }
+const projectCats=['All','App Store','Videos','Graphs','Skills','Agents'];
+const projectSoon={
+ Videos:{line:'Short build videos and demos.',icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M10.2 9.4v5.2l4.4-2.6z" fill="currentColor" stroke="none"/></svg>'},
+ Graphs:{line:'Diagrams and maps from my builds.',icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="17" r="2.3"/><circle cx="12" cy="6.5" r="2.3"/><circle cx="18.2" cy="15" r="2.3"/><path d="M7.2 15l3.7-6.4M13.4 8.4l3.6 4.8M8.3 16.6l7.6-1.2"/></svg>'},
+ Skills:{line:'Agent skills I package and share.',icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l8.5 4.6L12 12.7 3.5 8.1z"/><path d="M3.5 12.2l8.5 4.6 8.5-4.6M3.5 16.2l8.5 4.6 8.5-4.6"/></svg>'},
+ Agents:{line:'Agents I build, and how they work.',icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="8.2" stroke-dasharray="2.2 3"/><circle cx="19.6" cy="8.8" r="1.7" fill="currentColor" stroke="none"/><circle cx="5.2" cy="16.4" r="1.3" fill="currentColor" stroke="none"/></svg>'}
+};
 function renderProjects(){
- const cats=['All',...new Set(projects.map(p=>p.cat))];
- projectFilters.innerHTML=cats.map(c=>`<button class="filter ${c===projectFilter?'active':''}" onclick="projectFilter='${c}';renderProjects()">${LT(c)}</button>`).join('');
+ if(!projectCats.includes(projectFilter))projectFilter='All';
+ projectFilters.innerHTML=projectCats.map(c=>`<button class="filter ${c===projectFilter?'active':''}" onclick="projectFilter='${c}';renderProjects()">${LT(c)}${projectSoon[c]?`<span class="pf-soon">${LT('Soon')}</span>`:''}</button>`).join('');
  const visible=projects.filter(p=>projectFilter==='All'||p.cat===projectFilter);
- projectShelf.innerHTML=visible.map((p,i)=>`<article class="cd-card ${projectBgClass(p,i)}" onclick="openProjectByIndex(${projects.indexOf(p)})" tabindex="0" onkeydown="if(event.key==='Enter')openProjectByIndex(${projects.indexOf(p)})"><div><div class="cd-topline"><div class="icon">${p.icon}</div><span class="cd-type">${LT(p.cat)}</span></div><h3 class="project-title">${LT(p.title)}</h3><p class="small">${LT(p.desc)}</p><div class="cd-hidden"><div class="tagrow">${p.tags.map(t=>`<span class="tag">${LT(t)}</span>`).join('')}</div><p class="small" style="margin-top:10px"><strong>${LT('Logic')}:</strong> ${LT(p.logic)}</p></div></div><button class="project-open" onclick="event.stopPropagation();openProjectByIndex(${projects.indexOf(p)})">${LT('Open application')}</button></article>`).join('')
+ projectShelf.hidden=!visible.length;
+ projectShelf.innerHTML=visible.map((p,i)=>`<article class="cd-card ${projectBgClass(p,i)}" onclick="openProjectByIndex(${projects.indexOf(p)})" tabindex="0" onkeydown="if(event.key==='Enter')openProjectByIndex(${projects.indexOf(p)})"><div><div class="cd-topline"><div class="icon">${p.icon}</div><span class="cd-type">${LT(p.cat)}</span></div><h3 class="project-title">${LT(p.title)}</h3><p class="small">${LT(p.desc)}</p><div class="cd-hidden"><div class="tagrow">${p.tags.map(t=>`<span class="tag">${LT(t)}</span>`).join('')}</div><p class="small" style="margin-top:10px"><strong>${LT('Logic')}:</strong> ${LT(p.logic)}</p></div></div><button class="project-open" onclick="event.stopPropagation();openProjectByIndex(${projects.indexOf(p)})">${LT('View app')}</button></article>`).join('');
+ const nx=byId('projectNext'); if(!nx)return;
+ const soon=projectSoon[projectFilter];
+ if(soon){nx.hidden=false;nx.innerHTML=`<div class="pf-empty"><span class="pf-ic">${soon.icon}</span><h3>${LT(projectFilter)}</h3><p>${LT(soon.line)}</p><span class="pf-pill">${LT('Coming soon')}</span></div>`;return}
+ if(projectFilter!=='All'){nx.hidden=true;nx.innerHTML='';return}
+ nx.hidden=false;
+ nx.innerHTML=`<div class="pf-next-head"><h2>${LT('Coming next')}</h2><p>${LT('New kinds of work I am adding to this page.')}</p></div><div class="pf-next-grid">${Object.keys(projectSoon).map(c=>`<div class="pf-tile"><span class="pf-ic">${projectSoon[c].icon}</span><b>${LT(c)}</b><span class="pf-line">${LT(projectSoon[c].line)}</span><em>${LT('Coming soon')}</em></div>`).join('')}</div>`;
 }
 
 function projectDocLabel(type){return type==='terms'?'Terms of Use':(type==='support'?'Support Page':'Privacy Policy')}
@@ -3765,7 +3834,182 @@ function genericProjectDocHtml(p,type){
  if(type==='support')return `<article class="legal-doc"><h2>${title} Support</h2><p class="legal-lead">${desc}</p><h3>Contact</h3><p>Email: <a href="mailto:emmagao0722@gmail.com">emmagao0722@gmail.com</a></p><p>When contacting support, include the app name, your device model, iOS version, app version, a short issue description, and screenshots if helpful.</p><h3>Status</h3><p>This project is listed in the AI Portfolio. Full App Store legal pages will be added when this app is prepared for release.</p></article>`;
  return `<article class="legal-doc"><h2>${projectDocLabel(type)} for ${title}</h2><div class="project-pending-doc"><p><strong>Draft pending.</strong> ${title} has been added to the portfolio, but the full ${projectDocLabel(type)} has not been inserted yet.</p><p>Current project intro: ${desc}</p><p>Contact: <a href="mailto:emmagao0722@gmail.com">emmagao0722@gmail.com</a></p></div></article>`;
 }
-function projectDocHtml(p,type){return p.title==='Caroline' ? carolineLegalDocs[type||'privacy'] : genericProjectDocHtml(p,type||'privacy')}
+/* Standard App Store legal pages for the apps without hand-written ones.
+   Caroline keeps its own pages in carolineLegalDocs. Content here is ours, so it is inserted as HTML. */
+const APP_DEV='emmayg studio', APP_MAIL='emmagao0722@gmail.com', APP_DOCS_DATE='10 December 2026';
+const appLegalProfiles={
+ pidgin:{
+  name:'Pidgin', kind:'a paper-oracle daily draw app',
+  about:'Pidgin is a daily draw app inspired by paper oracles. It includes Sakura Omikuji, Chinese Qian, English Paper Oracle, Rune Whisper and poetic fortune modes.',
+  purpose:'The app is intended for reflection, culture and entertainment.',
+  local:['Your chosen oracle styles and app settings','Your draw history and any readings you save','Your daily draw status, so the app knows when a new draw is ready','Whether extra draws or Pro features have been unlocked'],
+  iap:'extra draws or a Pro unlock',
+  notice:['Readings are for reflection, not advice',['Pidgin readings are short symbolic texts. They are not predictions of the future, and they are not professional advice.','Do not rely on a reading for medical, legal, financial, relationship or safety decisions. Please talk to a qualified professional for those.','Pidgin does not offer betting, cash prizes or rewards of real-world value.']],
+  rules:['To pressure, frighten or mislead other people with readings'],
+  content:'Pidgin stores your draw history, saved readings and settings on your device.',
+  warranty:'Readings are symbolic texts for reflection and entertainment. They should not be relied on for serious financial, medical, legal, safety or life decisions.',
+  kids:'Pidgin is not specifically directed to children. Oracle traditions talk about luck and fate, so parents may want to decide whether the app suits younger users.',
+  faq:[['Are the readings real predictions?','No. Each reading is a short symbolic text for reflection and fun. Please do not use it for important decisions.'],['Where is my draw history stored?','On your device. Deleting the app deletes your history.']]
+ },
+ yazel:{
+  name:'Yazel', kind:'a Fengshui, BaZi and Zodiac guidance app',
+  about:'Yazel turns your birth details and daily timing into simple Fengshui, BaZi and Zodiac guidance, with daily, weekly and monthly views.',
+  purpose:'The app is intended for cultural interest, reflection and entertainment.',
+  local:['The birth profile you enter, such as your birth date and, if you choose, your birth time and birth place','Readings and guidance the app has calculated for you','Your app settings and language choice','Whether Pro features have been unlocked'],
+  sensitive:'Your birth profile is personal information. Yazel uses it only to calculate your readings on your device. It is not sent to emmayg studio, and it is never used for advertising or profiling.',
+  iap:'a Pro unlock',
+  notice:['Guidance is for reflection, not advice',['Fengshui, BaZi and Zodiac readings come from cultural traditions. Yazel presents them for reflection and entertainment. They are not scientific predictions.','Do not rely on Yazel for medical, legal, financial, property, career or relationship decisions. Please talk to a qualified professional for those.']],
+  rules:['With another person’s birth details without their permission','To pressure, frighten or mislead other people with readings'],
+  content:'Yazel stores your birth profile, readings and settings on your device. Only enter birth details for yourself, or for someone who has agreed to it.',
+  warranty:'Guidance is based on traditional systems and is for reflection and entertainment. It should not be relied on for serious financial, medical, legal, property, safety or life decisions.',
+  kids:'Yazel is not specifically directed to children. A birth profile is personal information, so a parent or guardian should decide whether a child’s details are entered.',
+  faq:[['Where is my birth profile stored?','On your device. Yazel uses it only to calculate your readings. Delete the app to remove it.'],['Are the readings accurate predictions?','No. They come from traditional systems and are meant for reflection and fun, not for important decisions.'],['Can I add someone else’s birth details?','Only with their permission, because a birth profile is personal information.']]
+ },
+ sofie:{
+  name:'Sofie', kind:'a daily diary for water, food and supplements',
+  about:'Sofie is a personal diary for logging what you drink, eat and take each day. You can log with quick actions, photo, voice or text notes, and manual supplement entries.',
+  purpose:'The app is intended for personal tracking. It is not a medical device and it does not give medical advice.',
+  local:['Your diary entries for water, food and supplements','Photo, voice and text notes you add to your entries','Your app settings and preferences','Whether Pro features have been unlocked'],
+  sensitive:'Your diary can include health-related information, such as the supplements you take. It stays on your device. emmayg studio does not receive it, and it is never used for advertising or profiling.',
+  perms:[['Camera','to take a photo for an entry'],['Photos','to attach a photo you already have'],['Microphone','to record a voice note']],
+  uses:['photos','camera','microphone','health'],
+  iap:'a Pro unlock',
+  notice:['Not medical advice',['Sofie helps you keep a personal record. It does not diagnose, treat or prevent any condition, and it is not a medical device.','Talk to a doctor, pharmacist or dietitian before you change your diet or start, stop or combine supplements, and always follow the product label.','If you think you have a medical emergency, call your local emergency number.']],
+  rules:['As a substitute for medical care when you need it'],
+  content:'Sofie stores your diary entries, notes and settings on your device. You are responsible for what you log and for keeping your device secure, for example with a passcode.',
+  warranty:'Sofie is a personal diary. It should not be relied on for medical decisions, and it does not replace advice from a doctor, pharmacist or dietitian.',
+  kids:'Sofie is not specifically directed to children. Diet and supplement choices for children should be guided by a parent and a health professional.',
+  supportNote:'Please do not send health details unless they are needed to fix the issue.',
+  faq:[['Is my diary private?','Yes. Your entries, photos and voice notes are stored on your device. Sofie does not upload them to emmayg studio.'],['Can Sofie tell me which supplements to take?','No. Sofie is a diary, not medical advice. Please ask a doctor or pharmacist.'],['Why does Sofie ask for the camera or microphone?','Only so you can add a photo or a voice note to an entry. You can say no and still log with text or quick actions.']]
+ },
+ peter:{
+  name:'Peter', kind:'a local PDF editor',
+  about:'Peter lets you scan, import, reorder, rotate, delete, rename, merge and export PDF pages on your device.',
+  purpose:'The app is intended for everyday document editing.',
+  local:['PDFs and scans you import or create','Page edits, file names and page order','Your app settings','Whether Pro features have been unlocked'],
+  sensitive:'Your documents are processed on your device. Peter does not upload them to emmayg studio or to any other server.',
+  perms:[['Camera','to scan paper documents'],['Photos','to add images as pages'],['Files','to open and save the PDFs you choose']],
+  uses:['photos','camera'],
+  thirdParty:'When you export or share a file, it goes to the app or service you pick in the share sheet, such as Mail or Files. That service handles it under its own terms.',
+  iap:'a Pro unlock',
+  notice:['Your documents',['You are responsible for the documents you open, edit, export and share with Peter, and for having the right to use them.','Keep a copy of important documents before you edit them. Edits such as deleting or merging pages can be hard to undo.']],
+  rules:['To edit or share documents you do not have the right to use','To create forged, fraudulent or misleading documents'],
+  content:'Peter stores your PDFs, scans and edits on your device. You are responsible for the documents you open, edit, export and share.',
+  warranty:'Keep copies of important files, and check exported documents before you send, sign or submit them.',
+  kids:'Peter is not specifically directed to children.',
+  supportNote:'Please do not send private documents. A screenshot of the problem is usually enough.',
+  faq:[['Are my documents uploaded anywhere?','No. Peter edits your PDFs on your device. A file only leaves your device when you export or share it yourself.'],['Why does Peter ask for the camera?','Only to scan paper documents. You can say no and still import PDFs from Files.']]
+ },
+ andreas:{
+  name:'Andreas', kind:'a party game about finding the undercover player',
+  about:'Andreas is a party game. Players get hidden words or roles, talk without giving too much away, vote out suspects, and play until the undercover side or the citizens win.',
+  purpose:'The app is intended for entertainment with friends.',
+  local:['Player names or nicknames you type in for a game','Game settings, word choices and round history','Your app settings','Whether extra word packs or Pro features have been unlocked'],
+  sensitive:'Player names stay on the device used for the game. First names or nicknames are enough.',
+  iap:'extra word packs or a Pro unlock',
+  notice:['Play kindly',['Andreas is a game of bluffing and guessing. Keep it friendly. The goal is fun, not to embarrass or hurt anyone.','Andreas does not offer betting, cash prizes or rewards of real-world value.']],
+  rules:['To humiliate or exclude other players','With custom words or prompts that are hateful, sexually explicit or abusive'],
+  content:'Andreas stores player names, game settings and round history on the device used for the game. You are responsible for any names, words or prompts you add.',
+  warranty:'Andreas is for entertainment only.',
+  kids:'Andreas is not specifically directed to children. If younger players join, an adult should check that the words and prompts suit them.',
+  faq:[['How do I play?','Each player looks at their word or role in private. Then the group talks, votes and reveals, round by round, until one side wins.'],['Are player names saved?','Only on the device used for the game. Deleting the app removes them.']]
+ }
+};
+function appLegalDoc(slug,type){
+ const a=appLegalProfiles[slug], n=a.name;
+ const P=t=>'<p>'+t+'</p>', UL=xs=>'<ul>'+xs.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+ let k=0; const H=t=>'<h3>'+(++k)+'. '+t+'</h3>';
+ const mail='<a href="mailto:'+APP_MAIL+'">'+APP_MAIL+'</a>';
+ const link=t=>'<a href="#'+slug+'-'+t+'" onclick="event.preventDefault();openProjectDoc(\''+slug+'\',\''+t+'\',true)">#'+slug+'-'+t+'</a>';
+ const dev='<p><strong>'+APP_DEV+'</strong><br>Email: '+mail+'</p>';
+ const head=title=>'<article class="legal-doc"><h2>'+title+'</h2><p><strong>Effective date:</strong> '+APP_DOCS_DATE+'</p>';
+ if(type==='support'){
+  const qs=(a.faq||[]).concat([
+   ['Does '+n+' collect personal data?',n+' is designed to work on your device. It does not need an account and does not use ads, analytics or tracking.'],
+   ['How do I restore a purchase?','Open '+n+' and look for Restore Purchase in the settings or purchase screen. Make sure you are signed in with the same Apple Account you used to buy. If it still does not work, contact support.'],
+   ['How do I request a refund?','App Store purchases and refunds are handled by Apple. Use Apple’s refund process through your Apple Account purchase history or Apple Support. '+APP_DEV+' cannot issue App Store refunds directly.'],
+   ['How do I delete my data?','Most '+n+' data is stored on your device. Delete the app to remove it. For support emails or privacy requests, contact '+APP_DEV+' at '+mail+'.']
+  ]);
+  return '<article class="legal-doc"><h2>'+n+' Support</h2><p class="legal-lead">'+n+' is '+a.kind+' by '+APP_DEV+'. Use this page for support, bug reports, privacy questions, purchase issues and feedback.</p>'
+   +'<h3>Contact</h3>'+P('Email: '+mail)+P('When you contact support, please include:')
+   +UL(['App name: '+n,'Your device model','Your iOS version','Your app version','A short description of the issue','Screenshots, if helpful'])
+   +P(a.supportNote||'Please do not send sensitive personal information unless it is needed for your request.')
+   +'<h3>Common Questions</h3>'+qs.map(q=>'<div class="support-q"><h4>'+q[0]+'</h4>'+P(q[1])+'</div>').join('')
+   +'<h3>Legal Pages</h3><p>Privacy Policy: '+link('privacy')+'<br>Terms of Use: '+link('terms')+'</p>'
+   +'<h3>Developer</h3>'+dev+'</article>';
+ }
+ if(type==='terms'){
+  return head('Terms of Use for '+n)
+   +P('These Terms of Use apply to your use of '+n+', an app developed and published by '+APP_DEV+'.')
+   +P('By downloading, opening or using '+n+', you agree to these Terms. If you do not agree, do not use the app.')
+   +H('About '+n)+P(a.about)+P(a.purpose)
+   +H('Apple App Store Terms')+P(n+' is distributed through the Apple App Store.')
+   +P('Your download and use of '+n+' is also subject to Apple’s App Store terms, the Apple Media Services terms and Apple’s Standard End User License Agreement, unless a custom license is provided through App Store Connect.')
+   +P('If these Terms conflict with mandatory Apple terms, Apple’s terms apply where required.')
+   +H('Responsible Use')+P('You agree not to use '+n+':')
+   +UL(['In a way that breaks the law or the rights of other people','To harass, threaten, bully, defame or abuse others','To encourage dangerous or harmful behaviour'].concat(a.rules||[]))
+   +H(a.notice[0])+a.notice[1].map(P).join('')
+   +H('Free Features and Purchases')+P(n+' may include free features and optional paid features, such as '+a.iap+'.')
+   +P('Paid features are unlocked through Apple’s In-App Purchase system. Apple shows the price, currency and taxes before you buy.')
+   +P(APP_DEV+' does not process your payment card information.')
+   +H('Restore Purchases')+P('If you bought a one-time unlock, you can restore it with Restore Purchase in the app while signed in with the same Apple Account. If restore does not work, contact support.')
+   +H('Refunds')+P('App Store purchases and refunds are handled by Apple under Apple’s own rules. '+APP_DEV+' cannot issue App Store refunds directly.')
+   +H('Your Content and Local Data')+P(a.content)
+   +P('Please back up anything you care about. '+APP_DEV+' is not responsible for local data lost through device failure, deleting the app, system updates or user action.')
+   +H('Intellectual Property')+P(n+', including its name, design, interface, graphics, text and original content, is owned by '+APP_DEV+' or its licensors and is protected by intellectual property laws.')
+   +P('You may use the app under these Terms and the App Store license. You may not copy, modify, reverse engineer, distribute, sell or sublicense the app, except where the law or an open-source license allows it.')
+   +H('Feedback')+P('If you send ideas, feedback or bug reports, you allow us to use them to improve '+n+' and related products without owing you anything. Please do not send confidential information in feedback.')
+   +H('Availability and Changes')+P('We may update, change, pause or stop parts of '+n+' at any time. We aim to keep the app useful and stable, but we cannot promise that every feature works on every device or iOS version.')
+   +H('No Warranty')+P(n+' is provided “as is” and “as available”. To the extent the law allows, '+APP_DEV+' gives no warranty that the app will be uninterrupted, error-free, secure or fit for a particular purpose.')+P(a.warranty)
+   +H('Limitation of Liability')+P('To the extent the law allows, '+APP_DEV+' is not liable for indirect, incidental, special, consequential or punitive damages, including loss of data, profits or goodwill, device problems or harm from misuse of the app.')
+   +P('Nothing in these Terms excludes liability that cannot be excluded by law.')
+   +H('Indemnity')+P('You are responsible for claims, losses and costs that come from your misuse of '+n+', your content, your breach of these Terms, or your breach of any law or third-party rights.')
+   +H('Termination')+P('You can stop using '+n+' at any time by deleting it. We may limit or stop features if the law, App Store rules, security concerns or serious misuse require it.')
+   +P('Sections that by their nature should survive, such as intellectual property, disclaimers and limitation of liability, continue to apply.')
+   +H('Governing Law')+P('These Terms are governed by the laws of Sweden, except where mandatory consumer law in your country or region says otherwise.')
+   +P('If you live in the European Union or another region with mandatory consumer rights, nothing in these Terms limits rights you cannot legally waive.')
+   +H('Changes to These Terms')+P('We may update these Terms. If we make material changes, we will update the effective date and, where appropriate, tell you in the app or on this website. If you keep using '+n+' after a change, you accept the updated Terms.')
+   +H('Contact')+P('For questions about these Terms, contact:')+dev+'</article>';
+ }
+ const NOT=[['name','Your name'],['email','Your email address inside the app'],['phone','Your phone number'],['contacts','Your contacts'],['location','Your device location, precise or approximate'],['photos','Your photos or videos'],['camera','Your camera data'],['microphone','Your microphone recordings'],['browsing','Your browsing or search history'],['ads','Advertising identifiers'],['ids','Device identifiers for tracking'],['health','Health or fitness information'],['money','Financial information']].filter(x=>!(a.uses||[]).includes(x[0])).map(x=>x[1]);
+ const perms=a.perms&&a.perms.length;
+ return head('Privacy Policy for '+n)
+  +P(n+' is developed and published by '+APP_DEV+'.')
+  +P('This Privacy Policy explains how '+n+' handles information when you use the app. '+n+' is designed to work on your device, and we aim to collect as little information as possible.')
+  +H('Summary')+P(n+' does not require an account.')
+  +P(n+' does not collect personal data for advertising, analytics, tracking, profiling or resale.')
+  +P(n+' does not use third-party advertising SDKs, third-party analytics SDKs or tracking technologies.')
+  +P(perms?'What you create or enter in the app is stored on your device.':'What you create or enter in the app is stored on your device. '+n+' does not ask for access to your camera, photos, microphone, contacts or location.')
+  +H('Data Stored on Your Device')+P(n+' stores some information on your device so the app works. This may include:')+UL(a.local)
+  +(a.sensitive?P(a.sensitive):'')
+  +P('This information is not sent to '+APP_DEV+', because '+n+' does not use an '+APP_DEV+' backend for these features.')
+  +P('Your device may include app data in your own backups, such as iCloud Backup, depending on your settings. Apple handles those backups under its own terms.')
+  +P('You can delete this data by deleting the app from your device.')
+  +(perms?H('Device Access')+P(n+' uses these device features only when you choose to:')+UL(a.perms.map(x=>'<strong>'+x[0]+'</strong>, '+x[1]))+P('iOS asks for your permission first. You can change it at any time in Settings. If you say no, the rest of the app still works.'):'')
+  +H('Information We Do Not Collect')+P(APP_DEV+' does not collect:')+UL(NOT)
+  +P('We do not sell personal data.')+P('We do not share personal data with advertisers.')+P('We do not track users across apps or websites.')
+  +H('In-App Purchases')+P(n+' may offer optional purchases, such as '+a.iap+', through Apple’s In-App Purchase system.')
+  +P('Payments are processed by Apple through the App Store. '+APP_DEV+' does not receive your payment card number, bank details, Apple Account password or full payment information.')
+  +P(n+' may use Apple StoreKit to check whether a purchase has been made or restored. This is used only to give you what you bought.')
+  +H('Support Communications')+P('If you email '+APP_DEV+' for support, feedback or bug reports, we receive what you choose to send, such as:')
+  +UL(['Your email address','Your message','Screenshots or technical details','App version or device information'])
+  +P('We use this only to answer you, provide support, improve the app and keep necessary records. We do not use support emails for advertising or tracking.')
+  +H('Third-Party Services')+P(n+' does not use third-party advertising networks or analytics services.')
+  +P('The app relies on Apple services such as the App Store and StoreKit for distribution and purchases. Apple handles those under its own terms and privacy policy.')
+  +(a.thirdParty?P(a.thirdParty):'')
+  +P('If a future version adds cloud features, accounts, analytics, advertising or online play, this policy and the App Store privacy details will be updated before or when those features are released.')
+  +H('Children’s Privacy')+P(a.kids)+P('We do not knowingly collect personal data from children. If you believe a child has sent us personal data by email, contact us and we will delete it.')
+  +H('Data Retention')+P('Data on your device stays there until you delete it or delete the app.')
+  +P('Support emails may be kept as long as reasonably needed to answer you, keep support records, resolve disputes, improve the app and meet legal duties. You can ask us to delete them.')
+  +H('Your Rights and Choices')+P('Depending on where you live, you may have the right to access, correct, delete, restrict or object to the use of personal data we hold about you.')
+  +P('Because '+n+' has no accounts and keeps app data on your device, you control that data directly. For support emails or other information you sent us, contact us to request access or deletion.')
+  +H('Security')+P('We design '+n+' to collect as little as possible. App data stays on your device unless you share it through your device’s own features.')
+  +P('No storage or transmission method is completely secure, but avoiding unnecessary data collection keeps the risk low.')
+  +H('International Users')+P(n+' may be available in many countries and regions. Support emails you send may be processed in the country where '+APP_DEV+' or its email provider operates.')
+  +H('Changes to This Privacy Policy')+P('We may update this Privacy Policy. If we make material changes, we will update the effective date and, where appropriate, tell you in the app or on this website.')
+  +H('Contact')+P('For privacy questions, support requests or data deletion requests, contact:')+dev+'</article>';
+}
+function projectDocHtml(p,type){const t=type||'privacy', slug=projectSlug(p); if(p.title==='Caroline')return carolineLegalDocs[t]; return appLegalProfiles[slug]?appLegalDoc(slug,t):genericProjectDocHtml(p,t)}
 function projectDocTabs(p,active){
  const slug=projectSlug(p);
  const tabs=['privacy','terms','support'];
@@ -3773,7 +4017,7 @@ function projectDocTabs(p,active){
 }
 function projectDetailTemplate(p,active='privacy'){
  const safeTitle=escapeHtml(p.title), safeDesc=escapeHtml(p.desc), safeLogic=escapeHtml(p.logic||'');
- return `<div class="project-detail-one"><div class="project-top-card"><div class="project-mini-icon">${p.icon}</div><div><span class="tag blue">${LT(p.cat)}</span><h2 style="margin-top:8px">${safeTitle}</h2><p class="small" style="margin-top:6px">${safeDesc}</p><div class="tagrow">${(p.tags||[]).map(t=>`<span class="tag blue">${LT(t)}</span>`).join('')}</div><p class="small" style="margin-top:12px"><strong>${LT('Application logic')}:</strong> ${safeLogic}</p></div></div>${projectDocTabs(p,active)}<div class="project-doc-content">${projectDocHtml(p,active)}</div></div>`;
+ return `<div class="project-detail-one"><div class="project-top-card"><div class="project-mini-icon">${p.icon}</div><div><span class="tag blue">${LT(p.cat)}</span><h2 style="margin-top:8px">${safeTitle}</h2><p class="small" style="margin-top:6px">${safeDesc}</p><div class="tagrow">${(p.tags||[]).map(t=>`<span class="tag blue">${LT(t)}</span>`).join('')}</div><p class="small" style="margin-top:12px"><strong>${LT('How it works')}:</strong> ${safeLogic}</p></div></div>${projectDocTabs(p,active)}<div class="project-doc-content">${projectDocHtml(p,active)}</div></div>`;
 }
 function openProjectDoc(slug,type='privacy',setHash=false){
  const p=projects.find(x=>projectSlug(x)===slug) || projects[0];
@@ -4127,7 +4371,7 @@ applyInitialHash();
       vis.textContent=text; sr.textContent=text;
       if(x.act){var a=el('button','hi-act',x.act[0]); a.type='button'; a.onclick=x.act[1]; b.appendChild(a);}
       if(x.contact) b.appendChild(contactRow());
-      busy=false; down();
+      busy=false; down(); flushPending();
     }
     if(reduce){done(); return;}
     var n=0;
@@ -4138,6 +4382,84 @@ applyInitialHash();
     while(msgs.children.length>greeting) msgs.removeChild(msgs.lastChild);
     chips();
   }
+  // Typed questions. Each answer has words and phrases people use for it; the closest match wins,
+  // small typos are forgiven, and anything unknown goes to Emma herself.
+  var EXTRA = {
+    where: { a: "I live in Malmö and work across the Öresund bridge in Copenhagen, so my workday crosses a border." },
+    edu: { a: "I have an MSc in Sustainability and Entrepreneurship from Uppsala University and a BBA in Accounting from Harbin Finance University. Since then I keep learning through certifications, most recently GitHub Copilot." },
+    bot: { a: "I'm a small pre-written bot, not an AI model. Emma wrote every answer here, and I match your words to the closest one." },
+    joke: { a: "Why did the AI architect cross the bridge? To get to work in Copenhagen. Every single day." },
+    hi: { a: "Hi! Ask me about my work, my stack or how to reach me, or pick one of the questions below." },
+    thanks: { a: "You're welcome. Have a lovely day!" },
+    bye: { a: "Bye for now. Always learning, always discovering." }
+  };
+  var FALLBACK = { a: "Good question, but I don't have a pre-written answer for that one. Ask the real me:", contact: true };
+  var INTENTS = [
+    [QA[0], ['what do you do', 'who are you', 'about you', 'yourself', 'ai architect', 'architect', 'job', 'role', 'work as', 'profession', 'background', 'career', 'position']],
+    [QA[1], ['stack', 'tool', 'tools', 'tech', 'technology', 'technologies', 'claude code', 'claude', 'azure', 'foundry', 'copilot studio', 'react', 'typescript', 'python', 'node', 'framework', 'frameworks', 'programming', 'cloud', 'build with', 'do you use']],
+    [QA[2], ['how do you work', 'how you work', 'approach', 'method', 'methods', 'process', 'habit', 'habits', 'principle', 'principles', 'way of working', 'workflow']],
+    [QA[3], ['for fun', 'fun', 'weekend', 'weekends', 'hobby', 'hobbies', 'side project', 'side projects', 'apps', 'portfolio', 'projects', 'free time', 'personal project']],
+    [QA[4], ['certification', 'certifications', 'certificate', 'certified', 'exam', 'gh 300', 'gh300', 'credential', 'credentials', 'databricks', 'ibm']],
+    [QA[5], ['fun fact', 'interesting', 'surprise me', 'random', 'fact', 'facts', 'tell me something']],
+    [QA[6], ['ai idea', 'idea', 'ideas', 'use case', 'use cases', 'collaborate', 'collaboration', 'work together', 'partner', 'advice', 'help me', 'consult', 'consulting', 'project idea']],
+    [QA[7], ['coffee', 'fika', 'meet', 'meetup', 'meeting', 'lunch', 'in person', 'catch up']],
+    [QA[8], ['contact', 'reach', 'email', 'e mail', 'mail', 'linkedin', 'connect', 'get in touch', 'message', 'hire', 'phone', 'call', 'talk to you', 'talk with you']],
+    [EXTRA.where, ['where', 'location', 'based', 'live', 'city', 'malmö', 'malmo', 'copenhagen', 'sweden', 'denmark', 'country', 'from']],
+    [EXTRA.edu, ['education', 'study', 'studied', 'studies', 'university', 'degree', 'school', 'master', 'masters', 'msc', 'bachelor', 'uppsala', 'harbin']],
+    [EXTRA.bot, ['are you a bot', 'are you ai', 'are you real', 'are you human', 'chatgpt', 'gpt', 'llm', 'robot', 'bot', 'is this ai', 'who wrote']],
+    [EXTRA.joke, ['joke', 'jokes', 'funny', 'laugh', 'make me laugh']],
+    [EXTRA.hi, ['hi', 'hello', 'hey', 'hej', 'hallo', 'hiya', 'good morning', 'good afternoon', 'good evening']],
+    [EXTRA.thanks, ['thanks', 'thank you', 'thx', 'tack', 'tak', 'cheers', 'appreciate']],
+    [EXTRA.bye, ['bye', 'goodbye', 'see you', 'ciao', 'hej då', 'farvel']]
+  ];
+  function norm(t){ return ' ' + String(t).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9åäöæøéü]+/g, ' ').trim() + ' '; }
+  function lev(x, y){
+    var m = x.length, n = y.length, d = [], i, j;
+    for (i = 0; i <= m; i++){ d[i] = [i]; }
+    for (j = 1; j <= n; j++){ d[0][j] = j; }
+    for (i = 1; i <= m; i++){ for (j = 1; j <= n; j++){ d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (x[i - 1] === y[j - 1] ? 0 : 1)); } }
+    return d[m][n];
+  }
+  function score(text, keys){
+    var t = norm(text), toks = t.trim().split(' '), sc = 0;
+    keys.forEach(function(k){
+      var nk = norm(k).trim();
+      if (nk.indexOf(' ') > -1){ if (t.indexOf(' ' + nk + ' ') > -1) sc += 2 + nk.split(' ').length; return; }
+      for (var i = 0; i < toks.length; i++){
+        var w = toks[i];
+        if (w === nk){ sc += 2; return; }
+        if (nk.length >= 5 && Math.abs(w.length - nk.length) <= 1 && lev(w, nk) <= 1){ sc += nk.length >= 7 ? 2 : 1.5; return; }
+        if (nk.length >= 4 && w.length > nk.length && w.indexOf(nk) === 0){ sc += 1.2; return; }
+      }
+    });
+    return sc;
+  }
+  function understand(text){
+    var best = null, bs = 0;
+    INTENTS.forEach(function(it){ var sc = score(text, it[1]); if (sc > bs){ bs = sc; best = it[0]; } });
+    return bs >= 2 ? best : null;
+  }
+  function askText(text){
+    text = String(text || '').replace(/\s+/g, ' ').trim();
+    if (!text) return false;
+    if (busy){ pendingText = text; return true; }
+    var item = understand(text) || FALLBACK;
+    if (QA.indexOf(item) > -1) item.done = true;
+    busy = true; chips();
+    msgs.appendChild(el('div', 'hi-bub you', text)); down();
+    var t = el('div', 'hi-bub her hi-typing'); t.setAttribute('aria-hidden', 'true');
+    for (var k = 0; k < 3; k++) t.appendChild(el('i'));
+    msgs.appendChild(t); down();
+    setTimeout(function(){ t.remove(); answer(item); }, reduce ? 0 : 650);
+    return true;
+  }
+  var pendingText = null;
+  function flushPending(){ if (!pendingText) return; var q = pendingText; pendingText = null; setTimeout(function(){ askText(q); }, 300); }
+  var typeForm = document.getElementById('hiType'), typeInput = document.getElementById('hiInput');
+  if (typeForm && typeInput) typeForm.addEventListener('submit', function(e){ e.preventDefault(); if (askText(typeInput.value)) typeInput.value = ''; });
+  window.askEmma = askText;
+  var face = document.getElementById('hiLaunchImg'), photo = box.querySelector('.hi-chat-head .hi-photo');
+  if (face && photo) face.src = photo.src;
   chips();
 })();
 </script>
@@ -4671,6 +4993,177 @@ window.unclash = function(boxes, x, y, w, h){
       camera.aspect = W / Hc; camera.setViewOffset(W, Hc, (0.5 - (wide ? 0.6 : 0.5)) * W, (0.5 - (wide ? 0.5 : 0.44)) * Hc, W, Hc);
       renderer.render(scene, camera);
       if (!flight) placeTags();
+    }
+    requestAnimationFrame(frame);
+  }
+})();
+</script>
+<script>
+/* Enterprise AI knowledge map in 3D. Six domains circle the Enterprise AI core like moons, each linked to it,
+   with small pulses running along the links. The ring turns slowly and stops while the pointer is over it, so a
+   domain is easy to pick. Clicking a domain or its label opens what to know, prepare, learn and pay for.
+   Without 3D the six cards show instead. */
+(function(){
+  var host = document.getElementById('imDomains'); if (!host) return;
+  var reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var saveData = !!(navigator.connection && navigator.connection.saveData);
+  var ok = !(reduce || saveData) && typeof window.loadThree === 'function';
+  if (ok){ try { var probe = document.createElement('canvas'); ok = !!(probe.getContext('webgl2') || probe.getContext('webgl')); } catch (e) { ok = false; } }
+  if (!ok) return;
+  host.classList.add('is3d');
+  var started = false;
+  window.domWorldStart = function(){
+    if (started) return;
+    var stage = document.getElementById('dmStage'); if (!stage) return;
+    started = true;
+    function go(){ window.loadThree().then(function(T){ build(T, stage); }).catch(function(){ host.classList.remove('is3d'); }); }
+    if ('IntersectionObserver' in window){ var io = new IntersectionObserver(function(es){ if (es[0].isIntersecting){ io.disconnect(); go(); } }, { rootMargin: '240px' }); io.observe(stage); } else go();
+  };
+  var panel = document.getElementById('industry');
+  if (panel && panel.classList.contains('active')) window.domWorldStart();
+
+  function build(THREE, stage){
+    var V3 = THREE.Vector3;
+    var canvas = document.createElement('canvas'); canvas.className = 'im-canvas'; canvas.setAttribute('aria-hidden', 'true');
+    stage.insertBefore(canvas, stage.firstChild);
+    var tagsEl = document.getElementById('dmTags');
+    var renderer;
+    try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true }); } catch (e) { host.classList.remove('is3d'); canvas.remove(); return; }
+    renderer.setClearColor(0x000000, 0);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    var scene = new THREE.Scene();
+    scene.fog = new THREE.Fog(new THREE.Color('#F7F9FC'), 50, 140);
+    var camera = new THREE.PerspectiveCamera(30, 1, 0.1, 400);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xd3dcf0, 1.9));
+    var key = new THREE.DirectionalLight(0xffffff, 2.3); key.position.set(30, 60, 40); scene.add(key);
+    var rim = new THREE.DirectionalLight(0x9fc8ff, 1.1); rim.position.set(-40, 15, -50); scene.add(rim);
+
+    function rounded(w, h, r){
+      var s = new THREE.Shape(), x = -w / 2, y = -h / 2;
+      s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
+      s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
+      s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s;
+    }
+    function slab(w, h, d, r){
+      var b = Math.min(r, d) * 0.45;
+      var g = new THREE.ExtrudeGeometry(rounded(w, h, r), { depth: d, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 3, curveSegments: 6 });
+      g.center(); return g;
+    }
+    var TAGS = [];
+    function tag(parent, off, text, action){
+      var a = new THREE.Object3D(); a.position.set(off[0], off[1], off[2]); parent.add(a);
+      var el = document.createElement('button'); el.type = 'button'; el.tabIndex = -1; el.className = 'wtag off'; el.textContent = text;
+      el.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); action(); });
+      tagsEl.appendChild(el); TAGS.push({ el: el, a: a }); return el;
+    }
+
+    // The core: Enterprise AI, with two thin rings around it
+    var core = new THREE.Mesh(new THREE.SphereGeometry(2.3, 48, 32), new THREE.MeshStandardMaterial({ color: 0x1B2A4E, roughness: 0.28, metalness: 0.2 }));
+    core.userData.id = 'overview'; scene.add(core);
+    var glow = new THREE.Mesh(new THREE.SphereGeometry(3.05, 40, 28), new THREE.MeshStandardMaterial({ color: 0x5AC8FA, transparent: true, opacity: 0.16, roughness: 0.2, depthWrite: false }));
+    scene.add(glow);
+    var ringA = new THREE.Mesh(new THREE.TorusGeometry(3.9, 0.07, 10, 140), new THREE.MeshStandardMaterial({ color: 0xA794FF, roughness: 0.3 }));
+    var ringB = new THREE.Mesh(new THREE.TorusGeometry(4.5, 0.05, 10, 160), new THREE.MeshStandardMaterial({ color: 0x5AC8FA, roughness: 0.3 }));
+    ringA.rotation.x = 1.15; ringB.rotation.x = -0.85; ringB.rotation.y = 0.6; scene.add(ringA); scene.add(ringB);
+    tag(core, [0, 0, 2.5], 'Enterprise AI', function(){ openEnterpriseDomain('overview'); });
+
+    // Six domains on a slowly turning ring, each linked to the core
+    var COLS = { technology: '#3B5BDB', datainfra: '#6E8FF0', usecases: '#5AC8FA', strategy: '#7FB6F5', governance: '#A794FF', market: '#B9A8FF' };
+    var DOM = enterpriseKnowledgeDomains.filter(function(d){ return d.id !== 'overview'; });
+    var orbit = new THREE.Group(); scene.add(orbit);
+    var R = 14, tiles = [], pulses = [], curves = [], tileGeo = slab(4.4, 2.6, 0.4, 0.5);
+    DOM.forEach(function(d, i){
+      var a = -Math.PI / 2 + 0.3 + i * Math.PI * 2 / DOM.length;
+      var pos = new V3(Math.cos(a) * R, Math.sin(i * 1.7) * 1.1, Math.sin(a) * R);
+      var col = new THREE.Color(COLS[d.id] || '#6E8FF0');
+      var tile = new THREE.Mesh(tileGeo, new THREE.MeshStandardMaterial({ color: col, roughness: 0.3, metalness: 0.06 }));
+      tile.position.copy(pos); tile.userData = { id: d.id, y: pos.y, p: i, s: 1 };
+      orbit.add(tile); tiles.push(tile);
+      var mid = pos.clone().multiplyScalar(0.5); mid.y += 3.2;
+      var curve = new THREE.QuadraticBezierCurve3(new V3(0, 0, 0), mid, pos.clone()); curves.push(curve);
+      orbit.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 48, 0.06, 6, false), new THREE.MeshStandardMaterial({ color: col, transparent: true, opacity: 0.55, roughness: 0.4 })));
+      for (var k = 0; k < 2; k++){
+        var pm = new THREE.Mesh(new THREE.SphereGeometry(0.17, 10, 8), new THREE.MeshBasicMaterial({ color: col.clone().lerp(new THREE.Color(0xffffff), 0.2) }));
+        pm.userData = { c: i, o: k * 0.5 + i * 0.13, dir: i % 2 ? 1 : -1, s: 0.16 + (i % 3) * 0.03 };
+        orbit.add(pm); pulses.push(pm);
+      }
+      tile.userData.tag = tag(tile, [0, 2.1, 0], d.title, function(){ openEnterpriseDomain(d.id); });
+    });
+
+    // Camera: a little above the ring, drifting, with a short fly-in
+    var px = 0, py = 0, dz = { az: 0, el: 0 }, hover = false, hovered = null, spin = 0.08, speed = 0.08, calm = 0;
+    var intro = { t0: performance.now(), dur: 2200 };
+    function rad(x){ return x * Math.PI / 180; }
+    function dist(){ var w = canvas.clientWidth || 1, h = canvas.clientHeight || 1, aspect = w / h; return Math.max(47, 2.166 * 40 / aspect); }
+    function ease(t){ return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+
+    function resize(){ var w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+    if ('ResizeObserver' in window) new ResizeObserver(resize).observe(stage); else window.addEventListener('resize', resize);
+    resize();
+    var visible = true;
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ visible = es[0].isIntersecting; }).observe(stage);
+
+    var ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), pickables = tiles.concat([core]);
+    function hit(e){
+      var r = canvas.getBoundingClientRect(); if (!r.width) return null;
+      ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+      ray.setFromCamera(ndc, camera); var hs = ray.intersectObjects(pickables, false);
+      return hs.length ? hs[0].object : null;
+    }
+    stage.addEventListener('pointerenter', function(){ hover = true; });
+    stage.addEventListener('pointerleave', function(){ hover = false; hovered = null; canvas.style.cursor = 'default'; });
+    stage.addEventListener('pointermove', function(e){
+      var r = stage.getBoundingClientRect(); px = (e.clientX - r.left) / r.width * 2 - 1; py = (e.clientY - r.top) / r.height * 2 - 1;
+      if (e.pointerType === 'mouse'){ var o = e.target.closest('button') ? null : hit(e); hovered = o; canvas.style.cursor = o ? 'pointer' : 'default'; }
+    }, { passive: true });
+    canvas.addEventListener('click', function(e){ var o = hit(e); if (o) openEnterpriseDomain(o.userData.id); });
+
+    var v = new V3(), qInv = new THREE.Quaternion(), last = performance.now(), t0 = last;
+    function placeTags(){
+      var W = canvas.clientWidth, H = canvas.clientHeight, boxes = [];
+      var order = TAGS.slice().sort(function(a, b){ a.a.getWorldPosition(v); var za = v.z; b.a.getWorldPosition(v); return v.z - za; });
+      order.forEach(function(t){
+        t.a.getWorldPosition(v); v.project(camera);
+        var x = (v.x * 0.5 + 0.5) * W, y = (-v.y * 0.5 + 0.5) * H, off = v.z > 1 || x < 10 || x > W - 10 || y < 10 || y > H - 10;
+        if (!off && t.el.offsetWidth){ y = window.unclash ? window.unclash(boxes, x, y, t.el.offsetWidth, t.el.offsetHeight) : y; }
+        t.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) translate(-50%,-50%)';
+        t.el.classList.toggle('off', off);
+      });
+    }
+    function frame(now){
+      requestAnimationFrame(frame);
+      var dt = Math.min(0.05, (now - last) / 1000); last = now;
+      if (document.hidden || !visible || !canvas.clientWidth) return;
+      var t = (now - t0) / 1000;
+      speed += ((hover ? 0 : spin) - speed) * 0.06;
+      calm += ((hover ? 1 : 0) - calm) * 0.06;
+      orbit.rotation.y += speed * dt;
+      var tz = { az: Math.sin(t * 0.1) * 3 * (1 - calm) + px * 3, el: Math.sin(t * 0.07 + 1) * 1.2 * (1 - calm) - py * 2 };
+      dz.az += (tz.az - dz.az) * 0.05; dz.el += (tz.el - dz.el) * 0.05;
+      var D = dist(), az = dz.az, el = 24 + dz.el;
+      var target = new V3(0, -2.6, 1.5);
+      var pos = new V3(Math.sin(rad(az)) * Math.cos(rad(el)), Math.sin(rad(el)), Math.cos(rad(az)) * Math.cos(rad(el))).multiplyScalar(D).add(target);
+      var u = Math.min(1, (now - intro.t0) / intro.dur);
+      if (u < 1){ var e = ease(u), from = new V3(0, 46, D * 2.2); pos = from.lerp(pos, e); camera.fov = 36 - 10 * e; } else camera.fov = 26;
+      camera.position.copy(pos); camera.lookAt(target); camera.updateProjectionMatrix();
+      qInv.copy(orbit.quaternion).invert();
+      tiles.forEach(function(tl){
+        tl.quaternion.copy(qInv).multiply(camera.quaternion);
+        tl.position.y = tl.userData.y + Math.sin(t * 0.8 + tl.userData.p) * 0.25 * (1 - calm);
+        var s = tl === hovered ? 1.12 : 1; tl.userData.s += (s - tl.userData.s) * 0.15; tl.scale.setScalar(tl.userData.s);
+        if (tl.userData.tag) tl.userData.tag.classList.toggle('hot', tl === hovered);
+      });
+      core.scale.setScalar(1 + Math.sin(t * 1.4) * 0.025 + (hovered === core ? 0.06 : 0));
+      glow.scale.setScalar(1 + Math.sin(t * 1.4 + 0.6) * 0.06);
+      ringA.rotation.z = t * 0.35; ringB.rotation.z = -t * 0.28;
+      pulses.forEach(function(pm){
+        var d = pm.userData, k = (t * d.s + d.o) % 1, f = d.dir > 0 ? k : 1 - k;
+        pm.position.copy(curves[d.c].getPoint(f));
+        pm.scale.setScalar(0.6 + Math.sin(k * Math.PI) * 0.7);
+      });
+      renderer.render(scene, camera);
+      if (u >= 1){ tagsEl.classList.add('show'); placeTags(); }
     }
     requestAnimationFrame(frame);
   }
