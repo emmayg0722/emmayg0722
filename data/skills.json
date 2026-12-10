@@ -1,0 +1,226 @@
+{
+  "updated": "2026-12-10T16:40:37Z",
+  "sources": [
+    "https://github.com/anthropics/skills",
+    "GitHub topics agent-skills, claude-skills"
+  ],
+  "items": [
+    {
+      "name": "doc-coauthoring",
+      "category": "Documents",
+      "description": "Guide users through a structured workflow for co-authoring documentation. Use when user wants to write documentation, proposals, technical specs, decision docs, or…",
+      "url": "https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring",
+      "source": "Anthropic"
+    },
+    {
+      "name": "docx",
+      "category": "Documents",
+      "description": "Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files) or Word templates (.dotx files). Triggers include: any mention…",
+      "url": "https://github.com/anthropics/skills/tree/main/skills/docx",
+      "source": "Anthropic"
+    },
+    {
+      "name": "pdf",
+      "category": "Documents",
+      "description": "Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining or merging multiple PDFs into…",
+      "url": "https://github.com/anthropics/skills/tree/main/skills/pdf",
+      "source": "Anthropic"
+    },
+    {
+      "name": "pptx",
+      "category": "Documents",
+      "description": "Use this skill any time a .pptx or .potx file is involved in any way — as input, output, or both. This includes: creating slide decks, pitch decks, or presentations…",
+      "url": "https://github.com/anthropics/skills/tree/main/skills/pptx",
+      "source": "Anthropic"
+    },
+    {
+      "name": "xlsx",
+      "category": "Documents",
+      "description": "Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or fix an existing .xlsx…",
+      "url": "https://github.com/anthropics/skills/tree/main/skills/xlsx",
+      "source": "Anthropic"
+    },
+    {
+      "name": "algorithmic-art",
+      "category": "Design",
+      "description": "Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art…",
+      "url": "https://github.com/anthropics/skills/tree/main/skills/algorithmic-art",
+      "source": "Anthropic"
+    },
+    {
+      "name": "brand-guidelines",
+      "category": "Design",
+      "description": "Applies Anthropic's official brand colors and typography to any sort of artifact that may benefit from having Anthropic's look-and-feel. Use it when brand colors or…",
+      "url": "https://github.com/anthropics/skills/tree/main/skills/brand-guidelines",
+      "source": "Anthropic"
+    },
+    {
+      "name": "canvas-design",
+      "category": "Design",
+      "description": "Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a poster, piece of art, design, or…",
+      "url": "https://github.com/anthropics/skills/tree/main/skills/canvas-design",
+      "source": "Anthropic"
+    },
+    {
+      "name": "frontend-design",
+      "category": "Design",
+      "description": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices…",
+      "url": "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
+      "source": "Anthropic"
+    },
+    {
+      "name": "slack-gif-creator",
+      "category": "Design",
+      "description": "Knowledge and utilities for creating animated GIFs optimized for Slack. Provides constraints, validation tools, and animation concepts. Use when users request animated…",
+      "url": "https://github.com/anthropics/skills/tree/main/skills/slack-gif-creator",
+      "source": "Anthropic"
+    },
+    {
+      "name": "theme-factory",
+      "category": "Design",
+      "description": "Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that…",
+      "url": "https://github.com/anthropics/skills/tree/main/skills/theme-factory",
+      "source": "Anthropic"
+    },
+    {
+      "name": "claude-api",
+      "category": "Development",
+      "description": "Reference for the Claude API / Anthropic SDK — model ids, pricing, params, streaming, tool use, MCP, agents, caching, token counting, model migration.",
+      "url": "https://github.com/anthropics/skills/tree/main/skills/claude-api",
+      "source": "Anthropic"
+    },
+    {
+      "name": "mcp-builder",
+      "category": "Development",
+      "description": "Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building…",
+      "url": "https://github.com/anthropics/skills/tree/main/skills/mcp-builder",
+      "source": "Anthropic"
+    },
+    {
+      "name": "skill-creator",
+      "category": "Development",
+      "description": "Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing…",
+      "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
+      "source": "Anthropic"
+    },
+    {
+      "name": "web-artifacts-builder",
+      "category": "Development",
+      "description": "Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui). Use for complex…",
+      "url": "https://github.com/anthropics/skills/tree/main/skills/web-artifacts-builder",
+      "source": "Anthropic"
+    },
+    {
+      "name": "webapp-testing",
+      "category": "Development",
+      "description": "Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser…",
+      "url": "https://github.com/anthropics/skills/tree/main/skills/webapp-testing",
+      "source": "Anthropic"
+    },
+    {
+      "name": "internal-comms",
+      "category": "Enterprise",
+      "description": "A set of resources to help me write all kinds of internal communications, using the formats that my company likes to use. Claude should use this skill whenever asked to…",
+      "url": "https://github.com/anthropics/skills/tree/main/skills/internal-comms",
+      "source": "Anthropic"
+    },
+    {
+      "name": "academy-guide",
+      "category": "Learning",
+      "description": "Stop and check this skill before finishing any reply to a question about how to use Claude or a Claude product — it recommends matching courses, tutorials, and use cases…",
+      "url": "https://github.com/anthropics/skills/tree/main/skills/academy-guide",
+      "source": "Anthropic"
+    },
+    {
+      "name": "discernment-nudge",
+      "category": "Learning",
+      "description": "After you give a substantive answer or draft that the user may act on — advice or recommendations, drafted artifacts such as goals, plans, pitches, proposals, or emails…",
+      "url": "https://github.com/anthropics/skills/tree/main/skills/discernment-nudge",
+      "source": "Anthropic"
+    },
+    {
+      "name": "morluto/rea",
+      "category": "Community",
+      "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/reatools",
+      "url": "https://github.com/morluto/rea",
+      "source": "495k stars"
+    },
+    {
+      "name": "DietrichGebert/ponytail",
+      "category": "Community",
+      "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+      "url": "https://github.com/DietrichGebert/ponytail",
+      "source": "208k stars"
+    },
+    {
+      "name": "garrytan/gstack",
+      "category": "Community",
+      "description": "Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence, for Claude Code and other coding agents.",
+      "url": "https://github.com/garrytan/gstack",
+      "source": "143k stars"
+    },
+    {
+      "name": "Leonxlnx/taste-skill",
+      "category": "Community",
+      "description": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages",
+      "url": "https://github.com/Leonxlnx/taste-skill",
+      "source": "128k stars"
+    },
+    {
+      "name": "pbakaus/impeccable",
+      "category": "Community",
+      "description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+      "url": "https://github.com/pbakaus/impeccable",
+      "source": "125k stars"
+    },
+    {
+      "name": "addyosmani/agent-skills",
+      "category": "Community",
+      "description": "Production-grade engineering skills for AI coding agents.",
+      "url": "https://github.com/addyosmani/agent-skills",
+      "source": "124k stars"
+    },
+    {
+      "name": "thedotmack/claude-mem",
+      "category": "Community",
+      "description": "Persistent Context Across Sessions for Every Agent – Captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into…",
+      "url": "https://github.com/thedotmack/claude-mem",
+      "source": "122k stars"
+    },
+    {
+      "name": "paperclipai/paperclip",
+      "category": "Community",
+      "description": "The open-source app everyone uses to manage agents at work",
+      "url": "https://github.com/paperclipai/paperclip",
+      "source": "121k stars"
+    },
+    {
+      "name": "nexu-io/open-design",
+      "category": "Community",
+      "description": "The 1st Collaborative AI Design Agent Workspace. Local-first and open source. Create motion, prototypes, websites, apps, dashboards, presentations, images, and videos…",
+      "url": "https://github.com/nexu-io/open-design",
+      "source": "112k stars"
+    },
+    {
+      "name": "tt-a1i/archify",
+      "category": "Community",
+      "description": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent…",
+      "url": "https://github.com/tt-a1i/archify",
+      "source": "107k stars"
+    },
+    {
+      "name": "heygen-com/hyperframes",
+      "category": "Community",
+      "description": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "source": "98k stars"
+    },
+    {
+      "name": "Egonex-AI/Understand-Anything",
+      "category": "Community",
+      "description": "Graphs that teach > graphs that impress. Turn any code into an interactive knowledge graph you can explore, search, and ask questions about. Works with Claude Code…",
+      "url": "https://github.com/Egonex-AI/Understand-Anything",
+      "source": "96k stars"
+    }
+  ]
+}
