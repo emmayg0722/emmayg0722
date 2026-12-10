@@ -1,25 +1,25 @@
 {
-  "updated": "2026-12-10T15:17:42Z",
+  "updated": "2026-12-10T15:34:52Z",
   "model": "Qwen 2.5 7B",
-  "summary": "today's headlines focus on ai governance, oversight, and environmental impact.",
+  "summary": "Today's headlines focus on AI governance, oversight, and product performance.",
   "items": [
     {
       "title": "A bill to provide for federal oversight of frontier AI [pdf]",
       "url": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf",
       "source": "sarajacobs.house.gov",
-      "why": "discusses federal oversight of advanced ai, crucial for governance"
+      "why": "Proposes federal oversight for advanced AI, crucial for governance."
     },
     {
-      "title": "Why are we taking AI executives seriously?",
-      "url": "https://news.ycombinator.com/item?id=50822944",
-      "source": "news.ycombinator.com",
-      "why": "questions the seriousness of ai executives, impacting industry trust"
+      "title": "Theta – A foundation model trained on neural network weights directly",
+      "url": "https://weightspacelabs.ai/theta/",
+      "source": "weightspacelabs.ai",
+      "why": "Introduces Theta, a foundation model trained on neural network weights."
     },
     {
-      "title": "How much water and electricity does AI use?",
-      "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
-      "source": "openai.com",
-      "why": "examines ai's resource consumption, important for sustainability"
+      "title": "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges",
+      "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+      "source": "aisi.gov.uk",
+      "why": "Compares AI models' performance on cyber security tests."
     }
   ]
 }
