@@ -55,6 +55,16 @@ def ask_model(system, user, as_json=False):
 
 # ---------- daily brief ----------
 
+
+def tidy(text):
+    text = re.sub(r"\bai\b", "AI", text.strip())
+    text = re.sub(r"\bllms?\b", lambda m: m.group(0).upper().replace("S", "s"), text)
+    if text and text[0].islower():
+        text = text[0].upper() + text[1:]
+    if text and text[-1] not in ".!?":
+        text += "."
+    return text
+
 AI_WORDS = re.compile(
     r"\b(AI|A\.I\.|LLMs?|GPT|Claude|Gemini|Llama|Qwen|Mistral|DeepSeek|OpenAI|Anthropic|"
     r"Hugging ?Face|model|agents?|machine learning|neural|transformer|inference|RAG)\b",
@@ -91,7 +101,8 @@ def fetch_stories():
 
 BRIEF_SYSTEM = (
     "You write a short daily AI brief for Emma Gao's website. Emma works in AI product "
-    "and governance. Write in plain, calm English. No hype, no emoji, sentence case. "
+    "and governance. Write in plain, calm English. No hype, no emoji. Start every sentence with a capital "
+    "letter and keep names and acronyms like AI, OpenAI and EU in their usual capitals. "
     "Only use facts that are in the headlines you are given; never invent details."
 )
 
@@ -125,7 +136,7 @@ def make_brief():
     items = []
     for it in data.get("items", []):
         s = by_id.get(str(it.get("id", "")).strip("[] "))
-        why = str(it.get("why", "")).strip()
+        why = tidy(str(it.get("why", "")))
         if s and why and s not in [i["story"] for i in items]:
             items.append({"story": s, "why": why})
     if not items:
@@ -133,7 +144,7 @@ def make_brief():
     out = {
         "updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "model": MODEL_LABEL,
-        "summary": str(data.get("summary", "")).strip(),
+        "summary": tidy(str(data.get("summary", ""))),
         "items": [
             {
                 "title": i["story"]["title"],
