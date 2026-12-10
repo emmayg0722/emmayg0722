@@ -275,6 +275,133 @@ def health():
     print(report)
 
 
+# ---------- daily skills catalogue (no model needed) ----------
+
+GH_API = "https://api.github.com"
+SKILL_GROUPS = {
+    "Documents": ["docx", "pdf", "pptx", "xlsx", "doc-coauthoring"],
+    "Design": ["algorithmic-art", "canvas-design", "theme-factory", "brand-guidelines",
+               "frontend-design", "slack-gif-creator"],
+    "Development": ["mcp-builder", "webapp-testing", "web-artifacts-builder", "skill-creator", "claude-api"],
+    "Enterprise": ["internal-comms"],
+    "Learning": ["academy-guide", "discernment-nudge"],
+}
+
+
+def gh_get(url, raw=False):
+    headers = {"User-Agent": UA, "Accept": "application/vnd.github+json"}
+    token = os.environ.get("GITHUB_TOKEN")
+    if token and url.startswith(GH_API):
+        headers["Authorization"] = "Bearer " + token
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=30) as r:
+        body = r.read().decode("utf-8", "replace")
+    return body if raw else json.loads(body)
+
+
+def frontmatter(md):
+    m = re.match(r"^---\s*\n(.*?)\n---", md, re.S)
+    out = {}
+    if not m:
+        return out
+    key = None
+    literal = set()
+    for line in m.group(1).splitlines():
+        kv = re.match(r"^([A-Za-z_-]+):\s*(.*)$", line)
+        if kv:
+            key = kv.group(1).lower()
+            value = kv.group(2).strip()
+            # a YAML block scalar (">", "|-", ...) starts its text on the next lines
+            block = re.fullmatch(r"[>|][+-]?\d*", value)
+            if block and value.startswith("|"):
+                literal.add(key)
+            out[key] = "" if block else value.strip('"').strip("'")
+        elif key and line.startswith((" ", "\t")):
+            joiner = "\n" if key in literal else " "
+            out[key] = (out[key] + joiner + line.strip()).strip()
+    return out
+
+
+def short(text, limit=170):
+    text = re.sub(r"\s+", " ", text or "").strip()
+    if len(text) <= limit:
+        return text
+    cut = text[:limit].rsplit(" ", 1)[0].rstrip(",;:")
+    return cut + "…"
+
+
+def compact_stars(n):
+    if n >= 10000:
+        return f"{round(n / 1000)}k stars"
+    if n >= 1000:
+        return f"{n / 1000:.1f}k stars"
+    return f"{n} stars"
+
+
+def skills_catalog():
+    items = []
+    try:
+        entries = gh_get(GH_API + "/repos/anthropics/skills/contents/skills")
+        for e in entries:
+            if e.get("type") != "dir":
+                continue
+            slug = e["name"]
+            try:
+                md = gh_get(f"https://raw.githubusercontent.com/anthropics/skills/main/skills/{slug}/SKILL.md", raw=True)
+            except urllib.error.HTTPError:
+                continue
+            fm = frontmatter(md)
+            group = next((g for g, names in SKILL_GROUPS.items() if slug in names), "Other")
+            items.append({
+                "name": fm.get("name") or slug,
+                "category": group,
+                "description": short(fm.get("description", "").split("\n")[0]),
+                "url": f"https://github.com/anthropics/skills/tree/main/skills/{slug}",
+                "source": "Anthropic",
+            })
+    except Exception as exc:
+        print("Official skills not reachable:", exc)
+    order = list(SKILL_GROUPS) + ["Other"]
+    items.sort(key=lambda x: (order.index(x["category"]), x["name"]))
+    official = len(items)
+
+    seen = {"anthropics/skills"}
+    community = []
+    for topic in ("agent-skills", "claude-skills"):
+        try:
+            q = urllib.parse.quote(f"topic:{topic}")
+            res = gh_get(f"{GH_API}/search/repositories?q={q}&sort=stars&order=desc&per_page=15")
+            for r in res.get("items", []):
+                if r["full_name"].lower() in seen or r.get("archived") or r.get("fork"):
+                    continue
+                seen.add(r["full_name"].lower())
+                community.append(r)
+        except Exception as exc:
+            print(f"Community search for {topic} failed:", exc)
+    community.sort(key=lambda r: r.get("stargazers_count", 0), reverse=True)
+    for r in community[:12]:
+        stars = r.get("stargazers_count", 0)
+        items.append({
+            "name": r["full_name"],
+            "category": "Community",
+            "description": short(r.get("description") or "Agent skills collection."),
+            "url": r["html_url"],
+            "source": compact_stars(stars),
+        })
+
+    if official == 0 and not community:
+        sys.exit("No skills could be fetched; keeping the previous catalogue.")
+    out = {
+        "updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "sources": ["https://github.com/anthropics/skills", "GitHub topics agent-skills, claude-skills"],
+        "items": items,
+    }
+    os.makedirs(os.path.join(ROOT, "data"), exist_ok=True)
+    with open(os.path.join(ROOT, "data", "skills.json"), "w") as f:
+        json.dump(out, f, indent=2, ensure_ascii=False)
+    print(f"Skills catalogue: {official} official, {len(items) - official} community")
+
+
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "brief"
-    {"brief": make_brief, "health": health}[mode]()
+    {"brief": make_brief, "health": health, "skills": skills_catalog}[mode]()

@@ -1,7 +1,7 @@
 name: Site agent
 
 # A free open model (Qwen 2.5 7B, Apache 2.0) that runs on GitHub's own runner via Ollama.
-# Daily: writes the "Today in AI" brief. Mondays: checks every link and reports in an issue.
+# Daily: writes the "Today in AI" brief and refreshes the skills list. Mondays: checks every link and reports in an issue.
 
 on:
   schedule:
@@ -64,14 +64,21 @@ jobs:
         if: steps.tasks.outputs.brief == 'true'
         run: python3 scripts/site_agent.py brief
 
-      - name: Publish the brief
+      - name: Refresh the skills catalogue
+        if: steps.tasks.outputs.brief == 'true'
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/site_agent.py skills
+
+      - name: Publish the daily data
         if: steps.tasks.outputs.brief == 'true'
         run: |
           git config user.name "emmayg site agent"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/ai-brief.json
+          git add data/
           if git diff --cached --quiet; then echo "No change"; exit 0; fi
-          git commit -m "Today in AI brief, $(date -u +%Y-%m-%d)"
+          git commit -m "Daily data: AI brief and skills, $(date -u +%Y-%m-%d)"
           git pull --rebase origin main
           git push origin HEAD:main
 
