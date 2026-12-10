@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-10T15:34:52Z",
+  "updated": "2026-12-10T16:48:08Z",
   "model": "Qwen 2.5 7B",
-  "summary": "Today's headlines focus on AI governance, oversight, and product performance.",
+  "summary": "Today's headlines focus on AI governance, oversight, and performance.",
   "items": [
     {
       "title": "A bill to provide for federal oversight of frontier AI [pdf]",
       "url": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf",
       "source": "sarajacobs.house.gov",
-      "why": "Proposes federal oversight for advanced AI, crucial for governance."
+      "why": "Proposes federal oversight of advanced AI, critical for governance."
     },
     {
       "title": "Theta – A foundation model trained on neural network weights directly",
@@ -19,7 +19,7 @@
       "title": "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges",
       "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
       "source": "aisi.gov.uk",
-      "why": "Compares AI models' performance on cyber security tests."
+      "why": "Compares AI models' performance on cyber security tasks."
     }
   ]
 }
