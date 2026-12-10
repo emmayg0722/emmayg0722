@@ -4219,9 +4219,11 @@ window.unclash = function(boxes, x, y, w, h){
       g.center(); return g;
     }
 
-    // Labels: each one hangs on a point in the scene and says what the object stands for
+    // Labels are off in the hero: the objects are just there to fly between. The industry map keeps its labels.
+    var LABELS = false;
     var TAGS = {};
     function tag(stopId, parent, off, text, action, cls){
+      if (!LABELS) return;
       var a = new THREE.Object3D(); a.position.set(off[0], off[1], off[2]); parent.add(a);
       var el = document.createElement(action ? 'button' : 'span');
       el.className = 'wtag' + (action ? '' : ' still') + (cls ? ' ' + cls : ''); el.textContent = text; el.hidden = true;
@@ -4365,7 +4367,7 @@ window.unclash = function(boxes, x, y, w, h){
     function place(id, intro){
       if (!POSE[id]) { canvas.classList.remove('on'); tagsEl.classList.remove('show'); return; }
       var h = heroOf(id); if (!h) return;
-      if (canvas.parentNode !== h){ h.insertBefore(tagsEl, h.firstChild); h.insertBefore(canvas, h.firstChild); }
+      if (canvas.parentNode !== h){ if (LABELS) h.insertBefore(tagsEl, h.firstChild); h.insertBefore(canvas, h.firstChild); }
       blockers = [].slice.call(h.querySelectorAll('.hi-float > *'));
       resize();
       if (intro){
@@ -4442,7 +4444,7 @@ window.unclash = function(boxes, x, y, w, h){
       var W = canvas.clientWidth, H = canvas.clientHeight;
       if (W && H){ camera.aspect = W / H; camera.setViewOffset(W, H, (0.5 - view.ux) * W, (0.5 - view.uy) * H, W, H); }
       renderer.render(scene, camera);
-      if (!flight) placeTags();
+      if (!flight && LABELS) placeTags();
     }
     requestAnimationFrame(frame);
   }
