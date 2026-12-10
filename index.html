@@ -1190,7 +1190,7 @@ html.world-on .hero .silk{opacity:0}
 <nav class="nav">
   <a class="logo" href="#human" onclick="showPage('human')"><span class="logo-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#1B2A4E"/><g fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" transform="translate(8.2 9.6) scale(0.7)"><path d="M23,19 H10 V45 H23 M10,32 H20"/><path d="M54.96,23.64 A13,13 0 1 0 58,32 H47"/></g></svg></span><span>Emma Gao</span></a>
   <div class="nav-right">
-    <div class="tabbar" id="desktopTabs"><button class="nav-tab active" data-tab="human" onclick="showPage('human')">Human in the Loop</button><button class="nav-tab" data-tab="hub" onclick="showPage('hub')">AI Hub</button><button class="nav-tab " data-tab="compass" onclick="showPage('compass')">AI Compass</button><button class="nav-tab " data-tab="knowledge" onclick="showPage('knowledge')">AI Playbook</button><button class="nav-tab " data-tab="portfolio" onclick="showPage('portfolio')">AI Portfolio</button></div>
+    <div class="tabbar" id="desktopTabs"><button class="nav-tab" data-tab="hub" onclick="showPage('hub')">AI Hub</button><button class="nav-tab " data-tab="compass" onclick="showPage('compass')">AI Compass</button><button class="nav-tab " data-tab="knowledge" onclick="showPage('knowledge')">AI Playbook</button><button class="nav-tab " data-tab="portfolio" onclick="showPage('portfolio')">AI Portfolio</button><button class="nav-tab active" data-tab="human" onclick="showPage('human')">Human in the Loop</button></div>
     <div class="lang"><button onclick="toggleLang()" id="langBtn">EN ▾</button><div class="lang-menu" id="langMenu"><button onclick="setLang('en')">English</button><button onclick="setLang('zh')">中文</button><button onclick="setLang('da')">Dansk</button><button onclick="setLang('sv')">Svenska</button></div></div>
   </div>
 </nav>
@@ -1398,10 +1398,10 @@ html.world-on .hero .silk{opacity:0}
   <span>Malmö, Sweden</span>
 </footer>
 
-<div class="mobile-nav" id="mobileTabs"><button data-tab="human" class="active" onclick="showPage('human')">Human in the Loop</button><button data-tab="hub" class="" onclick="showPage('hub')">AI Hub</button><button data-tab="compass" class="" onclick="showPage('compass')">AI Compass</button><button data-tab="knowledge" class="" onclick="showPage('knowledge')">AI Playbook</button><button data-tab="portfolio" class="" onclick="showPage('portfolio')">AI Portfolio</button></div>
+<div class="mobile-nav" id="mobileTabs"><button data-tab="hub" class="" onclick="showPage('hub')">AI Hub</button><button data-tab="compass" class="" onclick="showPage('compass')">AI Compass</button><button data-tab="knowledge" class="" onclick="showPage('knowledge')">AI Playbook</button><button data-tab="portfolio" class="" onclick="showPage('portfolio')">AI Portfolio</button><button data-tab="human" class="active" onclick="showPage('human')">Human in the Loop</button></div>
 <div class="modal" id="modal" onclick="closeModalOutside(event)"><div class="modal-box"><div class="modal-head"><strong id="modalTitle">Project</strong><button class="close" onclick="closeModal()">Close</button></div><div class="modal-body" id="modalBody"></div></div></div>
 <script>
-const tabs=[['human','Human in the Loop'],['hub','AI Hub'],['compass','AI Compass'],['knowledge','AI Playbook'],['portfolio','AI Portfolio']];
+const tabs=[['hub','AI Hub'],['compass','AI Compass'],['knowledge','AI Playbook'],['portfolio','AI Portfolio'],['human','Human in the Loop']];
 const byId=(id)=>document.getElementById(id);
 var desktopTabs=byId('desktopTabs'), mobileTabs=byId('mobileTabs'), langMenu=byId('langMenu'), langBtn=byId('langBtn');
 var newsList=byId('newsList'), newsFilters=byId('newsFilters'), newsCount=byId('newsCount'), newsClock=byId('newsClock'), newsFooter=byId('newsFooter');
