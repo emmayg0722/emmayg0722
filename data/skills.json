@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T16:48:11Z",
+  "updated": "2026-12-11T22:12:03Z",
   "sources": [
     "https://github.com/anthropics/skills",
     "GitHub topics agent-skills, claude-skills"
@@ -143,21 +143,21 @@
       "category": "Community",
       "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/reatools",
       "url": "https://github.com/morluto/rea",
-      "source": "495k stars"
+      "source": "497k stars"
     },
     {
       "name": "DietrichGebert/ponytail",
       "category": "Community",
       "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
       "url": "https://github.com/DietrichGebert/ponytail",
-      "source": "208k stars"
+      "source": "209k stars"
     },
     {
       "name": "garrytan/gstack",
       "category": "Community",
       "description": "Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence, for Claude Code and other coding agents.",
       "url": "https://github.com/garrytan/gstack",
-      "source": "143k stars"
+      "source": "144k stars"
     },
     {
       "name": "Leonxlnx/taste-skill",
@@ -185,7 +185,7 @@
       "category": "Community",
       "description": "Persistent Context Across Sessions for Every Agent – Captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into…",
       "url": "https://github.com/thedotmack/claude-mem",
-      "source": "122k stars"
+      "source": "123k stars"
     },
     {
       "name": "paperclipai/paperclip",
@@ -206,14 +206,14 @@
       "category": "Community",
       "description": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent…",
       "url": "https://github.com/tt-a1i/archify",
-      "source": "107k stars"
+      "source": "108k stars"
     },
     {
       "name": "heygen-com/hyperframes",
       "category": "Community",
       "description": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
       "url": "https://github.com/heygen-com/hyperframes",
-      "source": "98k stars"
+      "source": "99k stars"
     },
     {
       "name": "Egonex-AI/Understand-Anything",
