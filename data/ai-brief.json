@@ -1,25 +1,25 @@
 {
-  "updated": "2026-12-10T16:48:08Z",
+  "updated": "2026-12-11T22:12:01Z",
   "model": "Qwen 2.5 7B",
-  "summary": "Today's headlines focus on AI governance, oversight, and performance.",
+  "summary": "Legislation and open-source concerns dominate AI headlines today.",
   "items": [
     {
-      "title": "A bill to provide for federal oversight of frontier AI [pdf]",
-      "url": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf",
-      "source": "sarajacobs.house.gov",
-      "why": "Proposes federal oversight of advanced AI, critical for governance."
+      "title": "Dario Amodei wants to destroy open LLMs through the TRACE Act?",
+      "url": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants",
+      "source": "impidev.substack.com",
+      "why": "Discussion on potential legislation to restrict open LLMs."
     },
     {
-      "title": "Theta – A foundation model trained on neural network weights directly",
-      "url": "https://weightspacelabs.ai/theta/",
-      "source": "weightspacelabs.ai",
-      "why": "Introduces Theta, a foundation model trained on neural network weights."
+      "title": "US govt and frontier AI labs plotting to kill off open-weight AI models?",
+      "url": "https://twitter.com/franzbruckhoff/status/2130839147124519241",
+      "source": "twitter.com",
+      "why": "Speculation on government efforts to limit open AI models."
     },
     {
-      "title": "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges",
-      "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
-      "source": "aisi.gov.uk",
-      "why": "Compares AI models' performance on cyber security tasks."
+      "title": "GPT-6.3 Astra",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "source": "openai.com",
+      "why": "Announcement of GPT-6.3 Astra, a new AI model from OpenAI."
     }
   ]
 }
