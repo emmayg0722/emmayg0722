@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T22:12:03Z",
+  "updated": "2026-12-12T20:55:25Z",
   "sources": [
     "https://github.com/anthropics/skills",
     "GitHub topics agent-skills, claude-skills"
@@ -150,7 +150,7 @@
       "category": "Community",
       "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
       "url": "https://github.com/DietrichGebert/ponytail",
-      "source": "209k stars"
+      "source": "210k stars"
     },
     {
       "name": "garrytan/gstack",
@@ -164,14 +164,14 @@
       "category": "Community",
       "description": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages",
       "url": "https://github.com/Leonxlnx/taste-skill",
-      "source": "128k stars"
+      "source": "129k stars"
     },
     {
       "name": "pbakaus/impeccable",
       "category": "Community",
       "description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
       "url": "https://github.com/pbakaus/impeccable",
-      "source": "125k stars"
+      "source": "126k stars"
     },
     {
       "name": "addyosmani/agent-skills",
@@ -206,7 +206,7 @@
       "category": "Community",
       "description": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent…",
       "url": "https://github.com/tt-a1i/archify",
-      "source": "108k stars"
+      "source": "109k stars"
     },
     {
       "name": "heygen-com/hyperframes",
