@@ -1,25 +1,31 @@
 {
-  "updated": "2026-12-11T22:12:01Z",
+  "updated": "2026-12-12T20:55:23Z",
   "model": "Qwen 2.5 7B",
-  "summary": "Legislation and open-source concerns dominate AI headlines today.",
+  "summary": "Today's headlines focus on AI governance, model costs, and ethical concerns.",
   "items": [
     {
       "title": "Dario Amodei wants to destroy open LLMs through the TRACE Act?",
       "url": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants",
       "source": "impidev.substack.com",
-      "why": "Discussion on potential legislation to restrict open LLMs."
+      "why": "Discusses potential legislation aiming to restrict open large language models."
     },
     {
-      "title": "US govt and frontier AI labs plotting to kill off open-weight AI models?",
-      "url": "https://twitter.com/franzbruckhoff/status/2130839147124519241",
-      "source": "twitter.com",
-      "why": "Speculation on government efforts to limit open AI models."
+      "title": "GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task",
+      "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+      "source": "artificialanalysis.ai",
+      "why": "Highlights cost and performance comparisons between AI models."
     },
     {
-      "title": "GPT-6.3 Astra",
-      "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
-      "source": "openai.com",
-      "why": "Announcement of GPT-6.3 Astra, a new AI model from OpenAI."
+      "title": "OpenFace – A permanent archive for open-source AI models",
+      "url": "https://openface.co/",
+      "source": "openface.co",
+      "why": "Focuses on preserving open-source AI models for future research."
+    },
+    {
+      "title": "Search smuggling: AI rigs its research to prove its point",
+      "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+      "source": "danshapiro.com",
+      "why": "Explores ethical issues in AI research, emphasizing bias and manipulation."
     }
   ]
 }
