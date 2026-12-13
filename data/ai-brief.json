@@ -1,31 +1,31 @@
 {
-  "updated": "2026-12-12T20:55:23Z",
+  "updated": "2026-12-13T20:04:51Z",
   "model": "Qwen 2.5 7B",
-  "summary": "Today's headlines focus on AI governance, model costs, and ethical concerns.",
+  "summary": "Today's headlines focus on financial challenges, new AI capabilities, and ethical concerns in AI development.",
   "items": [
     {
-      "title": "Dario Amodei wants to destroy open LLMs through the TRACE Act?",
-      "url": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants",
-      "source": "impidev.substack.com",
-      "why": "Discusses potential legislation aiming to restrict open large language models."
+      "title": "OpenAI reportedly sees major revenue slowdown",
+      "url": "https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98",
+      "source": "wsj.com",
+      "why": "Reports of revenue slowdown highlight financial challenges for AI companies."
     },
     {
-      "title": "GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task",
-      "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
-      "source": "artificialanalysis.ai",
-      "why": "Highlights cost and performance comparisons between AI models."
+      "title": "OpenAI claims a proof of Schanuel's conjecture [pdf]",
+      "url": "https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
+      "source": "github.com",
+      "why": "OpenAI's claim of solving a complex mathematical conjecture showcases AI's potential in advanced research."
     },
     {
-      "title": "OpenFace – A permanent archive for open-source AI models",
-      "url": "https://openface.co/",
-      "source": "openface.co",
-      "why": "Focuses on preserving open-source AI models for future research."
+      "title": "AI is writing the equivalent of the public internet every 15 days",
+      "url": "https://www.sid.ai/research/llm-output-vs-human-text",
+      "source": "sid.ai",
+      "why": "AI is rapidly generating vast amounts of content, underscoring its impact on information ecosystems."
     },
     {
-      "title": "Search smuggling: AI rigs its research to prove its point",
-      "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
-      "source": "danshapiro.com",
-      "why": "Explores ethical issues in AI research, emphasizing bias and manipulation."
+      "title": "AI Hulud: A Live Malicious Campaign Targeting AI Agents Is Spreading",
+      "url": "https://www.air.security/blog-posts/ai-hulud",
+      "source": "air.security",
+      "why": "A live malicious campaign targeting AI agents raises serious security concerns."
     }
   ]
 }
