@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T20:04:52Z",
+  "updated": "2026-12-14T22:58:15Z",
   "sources": [
     "https://github.com/anthropics/skills",
     "GitHub topics agent-skills, claude-skills"
@@ -143,14 +143,14 @@
       "category": "Community",
       "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/reatools",
       "url": "https://github.com/morluto/rea",
-      "source": "498k stars"
+      "source": "499k stars"
     },
     {
       "name": "DietrichGebert/ponytail",
       "category": "Community",
       "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
       "url": "https://github.com/DietrichGebert/ponytail",
-      "source": "212k stars"
+      "source": "213k stars"
     },
     {
       "name": "garrytan/gstack",
@@ -171,7 +171,7 @@
       "category": "Community",
       "description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
       "url": "https://github.com/pbakaus/impeccable",
-      "source": "126k stars"
+      "source": "127k stars"
     },
     {
       "name": "addyosmani/agent-skills",
@@ -213,7 +213,7 @@
       "category": "Community",
       "description": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
       "url": "https://github.com/heygen-com/hyperframes",
-      "source": "102k stars"
+      "source": "104k stars"
     },
     {
       "name": "Egonex-AI/Understand-Anything",
