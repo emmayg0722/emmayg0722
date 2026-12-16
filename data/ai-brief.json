@@ -1,25 +1,25 @@
 {
-  "updated": "2026-12-16T01:23:54Z",
+  "updated": "2026-12-16T16:08:14Z",
   "model": "Qwen 2.5 7B",
-  "summary": "Today's headlines focus on AI anxiety, Gemini Agent, and contributions in the LLM era.",
+  "summary": "Today's headlines focus on AI model performance, governance, and open-source alternatives.",
   "items": [
     {
-      "title": "Ask HN: How do you deal with AI anxiety?",
-      "url": "https://news.ycombinator.com/item?id=50890747",
-      "source": "news.ycombinator.com",
-      "why": "Addresses the psychological impact of AI on users."
+      "title": "10 years after \"stop training radiologists\", AI fails 81-93% of full CT reports",
+      "url": "https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/",
+      "source": "radaibench.org",
+      "why": "Highlights the limitations of current AI in medical diagnostics, crucial for product development and governance."
     },
     {
-      "title": "Gemini Agent",
-      "url": "https://gemini.google/overview/agent/",
-      "source": "gemini.google",
-      "why": "Introduces Gemini Agent, a new AI tool."
+      "title": "AI was cheap until we couldn't work without it",
+      "url": "https://www.thepricer.org/ai-was-cheap-until-we-couldnt-work-without-it/",
+      "source": "thepricer.org",
+      "why": "Discusses the economic impact of AI, important for understanding its integration and cost-effectiveness."
     },
     {
-      "title": "Wait till AI turns its attention to papers in the humanities and social sciences",
-      "url": "https://twitter.com/paulg/status/2132515722815316160",
-      "source": "twitter.com",
-      "why": "Discusses the future of AI in humanities and social sciences."
+      "title": "Can AI models think creatively? Scientists fed them fake universes to find out",
+      "url": "https://www.simonsfoundation.org/news/can-ai-models-think-creatively-scientists-fed-them-fake-universes-to-find-out/",
+      "source": "simonsfoundation.org",
+      "why": "Explores the creative capabilities of AI models, relevant for product innovation and governance."
     }
   ]
 }

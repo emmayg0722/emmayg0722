@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T01:23:56Z",
+  "updated": "2026-12-16T16:08:18Z",
   "sources": [
     "https://github.com/anthropics/skills",
     "GitHub topics agent-skills, claude-skills"
@@ -143,7 +143,7 @@
       "category": "Community",
       "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/reatools",
       "url": "https://github.com/morluto/rea",
-      "source": "501k stars"
+      "source": "502k stars"
     },
     {
       "name": "DietrichGebert/ponytail",
@@ -213,7 +213,7 @@
       "category": "Community",
       "description": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
       "url": "https://github.com/heygen-com/hyperframes",
-      "source": "107k stars"
+      "source": "108k stars"
     },
     {
       "name": "KnowifyLab/Understand-Anything",
