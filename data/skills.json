@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T16:08:18Z",
+  "updated": "2026-12-17T11:48:19Z",
   "sources": [
     "https://github.com/anthropics/skills",
     "GitHub topics agent-skills, claude-skills"
@@ -150,14 +150,14 @@
       "category": "Community",
       "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
       "url": "https://github.com/DietrichGebert/ponytail",
-      "source": "214k stars"
+      "source": "215k stars"
     },
     {
       "name": "garrytan/gstack",
       "category": "Community",
       "description": "Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence, for Claude Code and other coding agents.",
       "url": "https://github.com/garrytan/gstack",
-      "source": "144k stars"
+      "source": "145k stars"
     },
     {
       "name": "Leonxlnx/taste-skill",
@@ -171,7 +171,7 @@
       "category": "Community",
       "description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
       "url": "https://github.com/pbakaus/impeccable",
-      "source": "127k stars"
+      "source": "128k stars"
     },
     {
       "name": "addyosmani/agent-skills",
@@ -192,28 +192,28 @@
       "category": "Community",
       "description": "The open-source app everyone uses to manage agents at work",
       "url": "https://github.com/paperclipai/paperclip",
-      "source": "122k stars"
+      "source": "123k stars"
     },
     {
       "name": "nexu-io/open-design",
       "category": "Community",
       "description": "The 1st Collaborative AI Design Agent Workspace. Local-first and open source. Create motion, prototypes, websites, apps, dashboards, presentations, images, and videos…",
       "url": "https://github.com/nexu-io/open-design",
-      "source": "112k stars"
+      "source": "113k stars"
     },
     {
       "name": "tt-a1i/archify",
       "category": "Community",
       "description": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent…",
       "url": "https://github.com/tt-a1i/archify",
-      "source": "111k stars"
+      "source": "112k stars"
     },
     {
       "name": "heygen-com/hyperframes",
       "category": "Community",
       "description": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
       "url": "https://github.com/heygen-com/hyperframes",
-      "source": "108k stars"
+      "source": "109k stars"
     },
     {
       "name": "KnowifyLab/Understand-Anything",
