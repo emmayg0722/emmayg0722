@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T11:48:19Z",
+  "updated": "2026-12-18T11:30:38Z",
   "sources": [
     "https://github.com/anthropics/skills",
     "GitHub topics agent-skills, claude-skills"
@@ -143,14 +143,14 @@
       "category": "Community",
       "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/reatools",
       "url": "https://github.com/morluto/rea",
-      "source": "502k stars"
+      "source": "503k stars"
     },
     {
       "name": "DietrichGebert/ponytail",
       "category": "Community",
       "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
       "url": "https://github.com/DietrichGebert/ponytail",
-      "source": "215k stars"
+      "source": "216k stars"
     },
     {
       "name": "garrytan/gstack",
@@ -164,7 +164,7 @@
       "category": "Community",
       "description": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages",
       "url": "https://github.com/Leonxlnx/taste-skill",
-      "source": "130k stars"
+      "source": "131k stars"
     },
     {
       "name": "pbakaus/impeccable",
@@ -178,7 +178,7 @@
       "category": "Community",
       "description": "Production-grade engineering skills for AI coding agents.",
       "url": "https://github.com/addyosmani/agent-skills",
-      "source": "125k stars"
+      "source": "126k stars"
     },
     {
       "name": "thedotmack/claude-mem",
@@ -213,7 +213,7 @@
       "category": "Community",
       "description": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
       "url": "https://github.com/heygen-com/hyperframes",
-      "source": "109k stars"
+      "source": "110k stars"
     },
     {
       "name": "KnowifyLab/Understand-Anything",
