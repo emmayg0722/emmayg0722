@@ -1,31 +1,19 @@
 {
-  "updated": "2026-12-17T11:48:15Z",
+  "updated": "2026-12-18T11:30:35Z",
   "model": "Qwen 2.5 7B",
-  "summary": "Today's headlines focus on AI governance, product challenges, and ethical concerns.",
+  "summary": "Today's headlines focus on AI model releases and governance concerns.",
   "items": [
     {
-      "title": "I don't want your goddamn Claude output",
-      "url": "https://news.ycombinator.com/item?id=50927814",
-      "source": "news.ycombinator.com",
-      "why": "Claude's output raises concerns about AI quality and control."
+      "title": "Mistral 5 Flash and Nano",
+      "url": "https://huggingnews.com/ai/mistral-ai-releases-mistral-5-flash-and-nano-models-with-1m-context-wind-ad8fdff7",
+      "source": "huggingnews.com",
+      "why": "Important for understanding new AI model releases."
     },
     {
-      "title": "Google to pay $1B, let schools opt out of AI mode in FTC settlement",
-      "url": "https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/",
-      "source": "reuters.com",
-      "why": "FTC settlement forces Google to address AI education impact."
-    },
-    {
-      "title": "10 years after \"stop training radiologists\", AI fails 81-93% of full CT reports",
-      "url": "https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/",
-      "source": "radaibench.org",
-      "why": "AI fails radiology tasks, highlighting long-term challenges."
-    },
-    {
-      "title": "AI undermines decades of research on effective problem solving",
-      "url": "https://www.fast.ai/posts/2026-12-09-problem-finding/",
-      "source": "fast.ai",
-      "why": "AI challenges established problem-solving research methods."
+      "title": "Condemn Alpöge and Anthropic's anti-scientific behavior",
+      "url": "https://proofsandprompts.com/2026/12/16/condemn-alpoge-and-anthropics-anti-scientific-behavior/",
+      "source": "proofsandprompts.com",
+      "why": "Addresses ethical concerns in AI development."
     }
   ]
 }
