@@ -1,19 +1,25 @@
 {
-  "updated": "2026-12-18T11:30:35Z",
+  "updated": "2026-12-19T10:54:21Z",
   "model": "Qwen 2.5 7B",
-  "summary": "Today's headlines focus on AI model releases and governance concerns.",
+  "summary": "Today's headlines focus on AI safety, benchmarks, and governance issues.",
   "items": [
     {
-      "title": "Mistral 5 Flash and Nano",
-      "url": "https://huggingnews.com/ai/mistral-ai-releases-mistral-5-flash-and-nano-models-with-1m-context-wind-ad8fdff7",
-      "source": "huggingnews.com",
-      "why": "Important for understanding new AI model releases."
+      "title": "Expanding our safeguards on AI research",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "source": "anthropic.com",
+      "why": "Discusses expanding safeguards in AI research, crucial for governance."
     },
     {
-      "title": "Condemn Alpöge and Anthropic's anti-scientific behavior",
-      "url": "https://proofsandprompts.com/2026/12/16/condemn-alpoge-and-anthropics-anti-scientific-behavior/",
-      "source": "proofsandprompts.com",
-      "why": "Addresses ethical concerns in AI development."
+      "title": "Lies, damned lies, and AI benchmarks",
+      "url": "https://hamel.dev/blog/posts/benchmarks/",
+      "source": "hamel.dev",
+      "why": "Critiques AI benchmarks, important for accurate product evaluation."
+    },
+    {
+      "title": "I resigned from Google today. I ran the AI interpretability team for 3 years",
+      "url": "https://twitter.com/NeelNanda5/status/2134011578966216936",
+      "source": "twitter.com",
+      "why": "Personal account of leaving an AI interpretability team, highlighting real-world concerns."
     }
   ]
 }
