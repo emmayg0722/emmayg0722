@@ -1,25 +1,31 @@
 {
-  "updated": "2026-12-19T10:54:21Z",
+  "updated": "2026-12-20T10:57:28Z",
   "model": "Qwen 2.5 7B",
-  "summary": "Today's headlines focus on AI safety, benchmarks, and governance issues.",
+  "summary": "Several stories highlight concerns about AI safety and governance.",
   "items": [
+    {
+      "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
+      "url": "https://twitter.com/mark_k/status/2134189805395120497",
+      "source": "twitter.com",
+      "why": "Discusses Anthropic as a threat to scientific freedom."
+    },
     {
       "title": "Expanding our safeguards on AI research",
       "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
       "source": "anthropic.com",
-      "why": "Discusses expanding safeguards in AI research, crucial for governance."
+      "why": "Anthropic expands safeguards in AI research."
     },
     {
-      "title": "Lies, damned lies, and AI benchmarks",
-      "url": "https://hamel.dev/blog/posts/benchmarks/",
-      "source": "hamel.dev",
-      "why": "Critiques AI benchmarks, important for accurate product evaluation."
+      "title": "Former employees say OpenAI and Anthropic prioritized winning over safety",
+      "url": "https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety",
+      "source": "npr.org",
+      "why": "Claims OpenAI and Anthropic prioritized winning over safety."
     },
     {
-      "title": "I resigned from Google today. I ran the AI interpretability team for 3 years",
-      "url": "https://twitter.com/NeelNanda5/status/2134011578966216936",
+      "title": "Claude Conjectures copies unpublished results, and presents them as its own",
+      "url": "https://twitter.com/Jwestrob/status/2133940936669581496",
       "source": "twitter.com",
-      "why": "Personal account of leaving an AI interpretability team, highlighting real-world concerns."
+      "why": "Allegations of Claude Conjectures copying unpublished results."
     }
   ]
 }
