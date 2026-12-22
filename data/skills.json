@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T13:15:05Z",
+  "updated": "2026-12-22T12:50:30Z",
   "sources": [
     "https://github.com/anthropics/skills",
     "GitHub topics agent-skills, claude-skills"
@@ -143,7 +143,7 @@
       "category": "Community",
       "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/reatools",
       "url": "https://github.com/morluto/rea",
-      "source": "506k stars"
+      "source": "507k stars"
     },
     {
       "name": "DietrichGebert/ponytail",
@@ -171,7 +171,7 @@
       "category": "Community",
       "description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
       "url": "https://github.com/pbakaus/impeccable",
-      "source": "129k stars"
+      "source": "130k stars"
     },
     {
       "name": "addyosmani/agent-skills",
@@ -192,14 +192,7 @@
       "category": "Community",
       "description": "The open-source app everyone uses to manage agents at work",
       "url": "https://github.com/paperclipai/paperclip",
-      "source": "123k stars"
-    },
-    {
-      "name": "nexu-io/open-design",
-      "category": "Community",
-      "description": "The 1st Collaborative AI Design Agent Workspace. Local-first and open source. Create motion, prototypes, websites, apps, dashboards, presentations, images, and videos…",
-      "url": "https://github.com/nexu-io/open-design",
-      "source": "113k stars"
+      "source": "124k stars"
     },
     {
       "name": "tt-a1i/archify",
@@ -209,11 +202,18 @@
       "source": "113k stars"
     },
     {
+      "name": "nexu-io/open-design",
+      "category": "Community",
+      "description": "The 1st Collaborative AI Design Agent Workspace. Local-first and open source. Create motion, prototypes, websites, apps, dashboards, presentations, images, and videos…",
+      "url": "https://github.com/nexu-io/open-design",
+      "source": "113k stars"
+    },
+    {
       "name": "heygen-com/hyperframes",
       "category": "Community",
       "description": "Open-source AI video editor: edit your footage, create and remake any video with Claude Code, Codex or HyperFrames Studio app. Write HTML, render MP4. By HeyGen.",
       "url": "https://github.com/heygen-com/hyperframes",
-      "source": "111k stars"
+      "source": "112k stars"
     },
     {
       "name": "KnowifyLab/Understand-Anything",
