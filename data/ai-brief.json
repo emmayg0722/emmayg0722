@@ -1,31 +1,31 @@
 {
-  "updated": "2026-12-22T12:50:26Z",
+  "updated": "2026-12-23T12:31:21Z",
   "model": "Qwen 2.5 7B",
-  "summary": "AI governance and usage concerns dominate today’s discussions.",
+  "summary": "AI product security, governance, and user consent are key themes today.",
   "items": [
     {
-      "title": "I hope Anthropic don’t bring an end to our luck",
-      "url": "https://simmsreeve.com/blog/lucky/",
-      "source": "simmsreeve.com",
-      "why": "Discusses potential risks and ethical concerns with AI development."
+      "title": "Claude won't finish an XSS audit on my own website without “Defense Access”",
+      "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
+      "source": "comentr.com",
+      "why": "Discusses security concerns with AI tools like Claude."
     },
     {
       "title": "I'm canceling my Anthropic Max subscription",
       "url": "https://news.ycombinator.com/item?id=51002983",
       "source": "news.ycombinator.com",
-      "why": "Highlights user dissatisfaction and potential market impacts."
+      "why": "Highlights user dissatisfaction with AI subscription services."
     },
     {
-      "title": "Anthropic to block Claude from being used to pretrain new AI models",
-      "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
-      "source": "cnbc.com",
-      "why": "Outlines restrictions on AI model training and usage."
+      "title": "DeepSeek prices may be causing Anthropic to influence government regulations",
+      "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/",
+      "source": "mutable.cc",
+      "why": "Concerns about AI influencing government regulations."
     },
     {
-      "title": "Anthropic's developer backlash has officially broken a GitHub record",
-      "url": "https://twitter.com/hanoverr56/status/2134663585133412667",
-      "source": "twitter.com",
-      "why": "Reports on developer backlash and its impact on GitHub."
+      "title": "Claude Opus 5.6 requires data retention by default",
+      "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
+      "source": "claude.com",
+      "why": "Claude's data retention policies are being scrutinized."
     }
   ]
 }
