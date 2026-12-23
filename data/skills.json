@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T12:50:30Z",
+  "updated": "2026-12-23T12:31:24Z",
   "sources": [
     "https://github.com/anthropics/skills",
     "GitHub topics agent-skills, claude-skills"
@@ -143,14 +143,14 @@
       "category": "Community",
       "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/reatools",
       "url": "https://github.com/morluto/rea",
-      "source": "507k stars"
+      "source": "508k stars"
     },
     {
       "name": "DietrichGebert/ponytail",
       "category": "Community",
       "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
       "url": "https://github.com/DietrichGebert/ponytail",
-      "source": "218k stars"
+      "source": "219k stars"
     },
     {
       "name": "garrytan/gstack",
@@ -164,7 +164,7 @@
       "category": "Community",
       "description": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages",
       "url": "https://github.com/Leonxlnx/taste-skill",
-      "source": "132k stars"
+      "source": "133k stars"
     },
     {
       "name": "pbakaus/impeccable",
@@ -199,7 +199,7 @@
       "category": "Community",
       "description": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent…",
       "url": "https://github.com/tt-a1i/archify",
-      "source": "113k stars"
+      "source": "114k stars"
     },
     {
       "name": "nexu-io/open-design",
@@ -213,7 +213,7 @@
       "category": "Community",
       "description": "Open-source AI video editor: edit your footage, create and remake any video with Claude Code, Codex or HyperFrames Studio app. Write HTML, render MP4. By HeyGen.",
       "url": "https://github.com/heygen-com/hyperframes",
-      "source": "112k stars"
+      "source": "113k stars"
     },
     {
       "name": "KnowifyLab/Understand-Anything",
