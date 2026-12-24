@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T12:31:24Z",
+  "updated": "2026-12-24T12:38:31Z",
   "sources": [
     "https://github.com/anthropics/skills",
     "GitHub topics agent-skills, claude-skills"
@@ -143,7 +143,7 @@
       "category": "Community",
       "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/reatools",
       "url": "https://github.com/morluto/rea",
-      "source": "508k stars"
+      "source": "509k stars"
     },
     {
       "name": "DietrichGebert/ponytail",
@@ -157,7 +157,7 @@
       "category": "Community",
       "description": "Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence, for Claude Code and other coding agents.",
       "url": "https://github.com/garrytan/gstack",
-      "source": "145k stars"
+      "source": "146k stars"
     },
     {
       "name": "Leonxlnx/taste-skill",
@@ -178,20 +178,20 @@
       "category": "Community",
       "description": "Production-grade engineering skills for AI coding agents.",
       "url": "https://github.com/addyosmani/agent-skills",
-      "source": "126k stars"
-    },
-    {
-      "name": "thedotmack/claude-mem",
-      "category": "Community",
-      "description": "Persistent Context Across Sessions for Every Agent – Captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into…",
-      "url": "https://github.com/thedotmack/claude-mem",
-      "source": "124k stars"
+      "source": "127k stars"
     },
     {
       "name": "paperclipai/paperclip",
       "category": "Community",
       "description": "The open-source app everyone uses to manage agents at work",
       "url": "https://github.com/paperclipai/paperclip",
+      "source": "124k stars"
+    },
+    {
+      "name": "thedotmack/claude-mem",
+      "category": "Community",
+      "description": "Persistent Context Across Sessions for Every Agent – Captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into…",
+      "url": "https://github.com/thedotmack/claude-mem",
       "source": "124k stars"
     },
     {
@@ -220,7 +220,7 @@
       "category": "Community",
       "description": "Graphs that teach > graphs that impress. Turn any code into an interactive knowledge graph you can explore, search, and ask questions about. Works with Claude Code…",
       "url": "https://github.com/KnowifyLab/Understand-Anything",
-      "source": "97k stars"
+      "source": "98k stars"
     }
   ]
 }
