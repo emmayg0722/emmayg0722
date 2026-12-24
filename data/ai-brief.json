@@ -1,31 +1,25 @@
 {
-  "updated": "2026-12-23T12:31:21Z",
+  "updated": "2026-12-24T12:38:28Z",
   "model": "Qwen 2.5 7B",
-  "summary": "AI product security, governance, and user consent are key themes today.",
+  "summary": "Today's headlines focus on AI model changes and governance concerns.",
   "items": [
     {
-      "title": "Claude won't finish an XSS audit on my own website without “Defense Access”",
-      "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
-      "source": "comentr.com",
-      "why": "Discusses security concerns with AI tools like Claude."
-    },
-    {
-      "title": "I'm canceling my Anthropic Max subscription",
-      "url": "https://news.ycombinator.com/item?id=51002983",
+      "title": "Tell HN: Claude is stopping my everything",
+      "url": "https://news.ycombinator.com/item?id=51019938",
       "source": "news.ycombinator.com",
-      "why": "Highlights user dissatisfaction with AI subscription services."
+      "why": "Claude's billing changes highlight new AI pricing strategies."
     },
     {
-      "title": "DeepSeek prices may be causing Anthropic to influence government regulations",
-      "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/",
-      "source": "mutable.cc",
-      "why": "Concerns about AI influencing government regulations."
+      "title": "Tell HN: OpenAI is nerfing their models too, even with Daybreak",
+      "url": "https://news.ycombinator.com/item?id=51027707",
+      "source": "news.ycombinator.com",
+      "why": "OpenAI's model adjustments underscore industry-wide governance trends."
     },
     {
-      "title": "Claude Opus 5.6 requires data retention by default",
-      "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
-      "source": "claude.com",
-      "why": "Claude's data retention policies are being scrutinized."
+      "title": "Ask HN: Will \"AI Safety and Guardrails\" ultimately lead us to a dystopia?",
+      "url": "https://news.ycombinator.com/item?id=51020354",
+      "source": "news.ycombinator.com",
+      "why": "Discussion on AI safety guardrails raises ethical concerns."
     }
   ]
 }
