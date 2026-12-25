@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T12:38:31Z",
+  "updated": "2026-12-25T12:25:19Z",
   "sources": [
     "https://github.com/anthropics/skills",
     "GitHub topics agent-skills, claude-skills"
@@ -143,14 +143,14 @@
       "category": "Community",
       "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/reatools",
       "url": "https://github.com/morluto/rea",
-      "source": "509k stars"
+      "source": "510k stars"
     },
     {
       "name": "DietrichGebert/ponytail",
       "category": "Community",
       "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
       "url": "https://github.com/DietrichGebert/ponytail",
-      "source": "219k stars"
+      "source": "220k stars"
     },
     {
       "name": "garrytan/gstack",
@@ -171,7 +171,7 @@
       "category": "Community",
       "description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
       "url": "https://github.com/pbakaus/impeccable",
-      "source": "130k stars"
+      "source": "131k stars"
     },
     {
       "name": "addyosmani/agent-skills",
@@ -202,17 +202,17 @@
       "source": "114k stars"
     },
     {
-      "name": "nexu-io/open-design",
-      "category": "Community",
-      "description": "The 1st Collaborative AI Design Agent Workspace. Local-first and open source. Create motion, prototypes, websites, apps, dashboards, presentations, images, and videos…",
-      "url": "https://github.com/nexu-io/open-design",
-      "source": "113k stars"
-    },
-    {
       "name": "heygen-com/hyperframes",
       "category": "Community",
       "description": "Open-source AI video editor: edit your footage, create and remake any video with Claude Code, Codex or HyperFrames Studio app. Write HTML, render MP4. By HeyGen.",
       "url": "https://github.com/heygen-com/hyperframes",
+      "source": "114k stars"
+    },
+    {
+      "name": "nexu-io/open-design",
+      "category": "Community",
+      "description": "The 1st Collaborative AI Design Agent Workspace. Local-first and open source. Create motion, prototypes, websites, apps, dashboards, presentations, images, and videos…",
+      "url": "https://github.com/nexu-io/open-design",
       "source": "113k stars"
     },
     {

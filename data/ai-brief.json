@@ -1,25 +1,25 @@
 {
-  "updated": "2026-12-24T12:38:28Z",
+  "updated": "2026-12-25T12:25:16Z",
   "model": "Qwen 2.5 7B",
-  "summary": "Today's headlines focus on AI model changes and governance concerns.",
+  "summary": "Today's headlines focus on AI model updates and governance issues.",
   "items": [
     {
-      "title": "Tell HN: Claude is stopping my everything",
-      "url": "https://news.ycombinator.com/item?id=51019938",
-      "source": "news.ycombinator.com",
-      "why": "Claude's billing changes highlight new AI pricing strategies."
+      "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
+      "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+      "source": "vectorwire.ai",
+      "why": "Nvidia's shift to AI models could impact competition in the space."
     },
     {
-      "title": "Tell HN: OpenAI is nerfing their models too, even with Daybreak",
-      "url": "https://news.ycombinator.com/item?id=51027707",
-      "source": "news.ycombinator.com",
-      "why": "OpenAI's model adjustments underscore industry-wide governance trends."
+      "title": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
+      "url": "https://github.com/openai/codex/issues/70477",
+      "source": "github.com",
+      "why": "OpenAI's restrictions on music composition could affect creative AI applications."
     },
     {
-      "title": "Ask HN: Will \"AI Safety and Guardrails\" ultimately lead us to a dystopia?",
-      "url": "https://news.ycombinator.com/item?id=51020354",
-      "source": "news.ycombinator.com",
-      "why": "Discussion on AI safety guardrails raises ethical concerns."
+      "title": "OpenAI has banned composing music in Codex",
+      "url": "https://www.reddit.com/r/codex/s/Tgrc4tzo4a",
+      "source": "reddit.com",
+      "why": "Bans on music composition in Codex raise questions about AI ethics."
     }
   ]
 }
