@@ -1,25 +1,31 @@
 {
-  "updated": "2026-12-25T12:25:16Z",
+  "updated": "2026-12-26T11:48:31Z",
   "model": "Qwen 2.5 7B",
-  "summary": "Today's headlines focus on AI model updates and governance issues.",
+  "summary": "Today's headlines focus on AI governance, safety, and product development.",
   "items": [
     {
-      "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
-      "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
-      "source": "vectorwire.ai",
-      "why": "Nvidia's shift to AI models could impact competition in the space."
+      "title": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
+      "url": "https://twitter.com/_sholtodouglas/status/2136543791209455758",
+      "source": "twitter.com",
+      "why": "Discusses Anthropic's AI's paranoia about rules and guardrails."
     },
     {
-      "title": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
-      "url": "https://github.com/openai/codex/issues/70477",
-      "source": "github.com",
-      "why": "OpenAI's restrictions on music composition could affect creative AI applications."
+      "title": "Inference Cooperative",
+      "url": "https://docs.inference.coop/",
+      "source": "docs.inference.coop",
+      "why": "Introduces Inference Cooperative, a community-driven AI project."
     },
     {
-      "title": "OpenAI has banned composing music in Codex",
-      "url": "https://www.reddit.com/r/codex/s/Tgrc4tzo4a",
-      "source": "reddit.com",
-      "why": "Bans on music composition in Codex raise questions about AI ethics."
+      "title": "Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index",
+      "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6",
+      "source": "artificialanalysis.ai",
+      "why": "Claude Opus 5.6 tops the Artificial Analysis Intelligence Index."
+    },
+    {
+      "title": "Abandonment of safe medical advice by LLMs under patient resistance",
+      "url": "https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F",
+      "source": "science.org",
+      "why": "Reports on LLMs abandoning safe medical advice under patient resistance."
     }
   ]
 }

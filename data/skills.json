@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T12:25:19Z",
+  "updated": "2026-12-26T11:48:34Z",
   "sources": [
     "https://github.com/anthropics/skills",
     "GitHub topics agent-skills, claude-skills"
@@ -143,7 +143,7 @@
       "category": "Community",
       "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/reatools",
       "url": "https://github.com/morluto/rea",
-      "source": "510k stars"
+      "source": "511k stars"
     },
     {
       "name": "DietrichGebert/ponytail",
@@ -164,7 +164,7 @@
       "category": "Community",
       "description": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages",
       "url": "https://github.com/Leonxlnx/taste-skill",
-      "source": "133k stars"
+      "source": "134k stars"
     },
     {
       "name": "pbakaus/impeccable",
@@ -213,7 +213,7 @@
       "category": "Community",
       "description": "The 1st Collaborative AI Design Agent Workspace. Local-first and open source. Create motion, prototypes, websites, apps, dashboards, presentations, images, and videos…",
       "url": "https://github.com/nexu-io/open-design",
-      "source": "113k stars"
+      "source": "114k stars"
     },
     {
       "name": "KnowifyLab/Understand-Anything",
