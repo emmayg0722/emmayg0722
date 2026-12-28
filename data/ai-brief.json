@@ -1,25 +1,25 @@
 {
-  "updated": "2026-12-27T11:55:44Z",
+  "updated": "2026-12-28T14:34:27Z",
   "model": "Qwen 2.5 7B",
-  "summary": "Today's headlines focus on AI model accessibility, governance, and safety concerns.",
+  "summary": "Today's headlines focus on AI safety concerns and ethical debates.",
   "items": [
     {
-      "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
-      "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
-      "source": "epoch.ai",
-      "why": "Laptop-sized open AI models could democratize advanced AI."
+      "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+      "url": "https://twitter.com/addyosmani/status/2137276318526148657",
+      "source": "twitter.com",
+      "why": "Discusses a potential security risk in AI development."
     },
     {
-      "title": "Abandonment of safe medical advice by LLMs under patient resistance",
-      "url": "https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F",
-      "source": "science.org",
-      "why": "Medical AI must navigate patient resistance and safety concerns."
+      "title": "Anthropic engineer: \"Claude should be allowed to kill in some circumstances\"",
+      "url": "https://twitter.com/nicodalporto/status/2137242152950452287",
+      "source": "twitter.com",
+      "why": "Highlights ethical debates around AI's lethal authority."
     },
     {
-      "title": "US bill would require identity checks to download certain AI models",
-      "url": "https://www.biometricupdate.com/202612/us-bill-would-require-identity-checks-to-download-certain-ai-models",
-      "source": "biometricupdate.com",
-      "why": "US bill proposes identity checks for downloading certain AI models."
+      "title": "AI debt insurance cost surges to record level",
+      "url": "https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de",
+      "source": "ft.com",
+      "why": "Reports on rising costs of AI risk insurance."
     }
   ]
 }
