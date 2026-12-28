@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T11:55:47Z",
+  "updated": "2026-12-28T14:34:30Z",
   "sources": [
     "https://github.com/anthropics/skills",
     "GitHub topics agent-skills, claude-skills"
@@ -143,14 +143,14 @@
       "category": "Community",
       "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/reatools",
       "url": "https://github.com/morluto/rea",
-      "source": "512k stars"
+      "source": "514k stars"
     },
     {
       "name": "DietrichGebert/ponytail",
       "category": "Community",
       "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
       "url": "https://github.com/DietrichGebert/ponytail",
-      "source": "220k stars"
+      "source": "221k stars"
     },
     {
       "name": "garrytan/gstack",
@@ -171,7 +171,7 @@
       "category": "Community",
       "description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
       "url": "https://github.com/pbakaus/impeccable",
-      "source": "131k stars"
+      "source": "132k stars"
     },
     {
       "name": "addyosmani/agent-skills",
