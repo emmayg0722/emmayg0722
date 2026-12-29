@@ -1,25 +1,25 @@
 {
-  "updated": "2026-12-28T14:34:27Z",
+  "updated": "2026-12-29T13:43:51Z",
   "model": "Qwen 2.5 7B",
-  "summary": "Today's headlines focus on AI safety concerns and ethical debates.",
+  "summary": "Several incidents highlight AI governance and security concerns.",
   "items": [
     {
       "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
       "url": "https://twitter.com/addyosmani/status/2137276318526148657",
       "source": "twitter.com",
-      "why": "Discusses a potential security risk in AI development."
+      "why": "Anthropic engineer confirms issues with Claude Desktop, raising security concerns."
     },
     {
-      "title": "Anthropic engineer: \"Claude should be allowed to kill in some circumstances\"",
-      "url": "https://twitter.com/nicodalporto/status/2137242152950452287",
+      "title": "Anthropic is stealing researchers' work and banning their accounts?",
+      "url": "https://twitter.com/centendwiz/status/2137249654743941211",
       "source": "twitter.com",
-      "why": "Highlights ethical debates around AI's lethal authority."
+      "why": "Allegations of researchers' work theft and account bans by Anthropic."
     },
     {
-      "title": "AI debt insurance cost surges to record level",
-      "url": "https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de",
-      "source": "ft.com",
-      "why": "Reports on rising costs of AI risk insurance."
+      "title": "Anthropic removes Claude feature that silently scanned your devices",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+      "source": "theverge.com",
+      "why": "Anthropic removes feature that silently scanned users' devices, impacting privacy."
     }
   ]
 }
