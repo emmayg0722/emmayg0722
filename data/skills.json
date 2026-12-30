@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T05:34:39Z",
+  "updated": "2026-12-30T12:59:55Z",
   "sources": [
     "https://github.com/anthropics/skills",
     "GitHub topics agent-skills, claude-skills"
@@ -143,7 +143,7 @@
       "category": "Community",
       "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/reatools",
       "url": "https://github.com/morluto/rea",
-      "source": "516k stars"
+      "source": "517k stars"
     },
     {
       "name": "DietrichGebert/ponytail",
@@ -171,21 +171,21 @@
       "category": "Community",
       "description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
       "url": "https://github.com/pbakaus/impeccable",
-      "source": "133k stars"
+      "source": "134k stars"
     },
     {
       "name": "addyosmani/agent-skills",
       "category": "Community",
       "description": "Production-grade engineering skills for AI coding agents.",
       "url": "https://github.com/addyosmani/agent-skills",
-      "source": "127k stars"
+      "source": "128k stars"
     },
     {
       "name": "paperclipai/paperclip",
       "category": "Community",
       "description": "The open-source app everyone uses to manage agents at work",
       "url": "https://github.com/paperclipai/paperclip",
-      "source": "125k stars"
+      "source": "126k stars"
     },
     {
       "name": "thedotmack/claude-mem",
@@ -199,7 +199,7 @@
       "category": "Community",
       "description": "Open-source AI video editor: edit your footage, create and remake any video with Claude Code, Codex or HyperFrames Studio app. Write HTML, render MP4. By HeyGen.",
       "url": "https://github.com/heygen-com/hyperframes",
-      "source": "116k stars"
+      "source": "117k stars"
     },
     {
       "name": "tt-a1i/archify",

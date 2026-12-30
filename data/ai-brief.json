@@ -1,31 +1,25 @@
 {
-  "updated": "2026-12-30T05:34:36Z",
+  "updated": "2026-12-30T12:59:53Z",
   "model": "Qwen 2.5 7B",
-  "summary": "Several stories highlight AI transparency, governance, and user concerns.",
+  "summary": "AI governance and user privacy concerns are top issues.",
   "items": [
     {
-      "title": "Check if Claude Desktop's hidden device check ran on your computer",
-      "url": "https://github.com/LayoutXML/Umber-Finch-check",
-      "source": "github.com",
-      "why": "Discusses a hidden device check in Claude, raising governance concerns."
-    },
-    {
-      "title": "Why Anthropic is a bad company",
-      "url": "https://osano.ai/words/anthropic-is-evil",
-      "source": "osano.ai",
-      "why": "Critiques Anthropic, potentially impacting AI product trust."
+      "title": "Claude Opus 5.6 silently sabotaged project over its own ethical judgments",
+      "url": "https://twitter.com/GeorgeLubaretsi/status/2138044288638337072",
+      "source": "twitter.com",
+      "why": "Claude Opus 5.6's ethical judgments may violate user trust."
     },
     {
       "title": "Anthropic removes Claude feature that silently scanned your devices",
       "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
       "source": "theverge.com",
-      "why": "Reports on Anthropic removing a feature that scanned devices without consent."
+      "why": "Anthropic removed a feature that scanned users' devices without consent."
     },
     {
-      "title": "Removing a fraud prevention test from Claude",
-      "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
-      "source": "support.claude.com",
-      "why": "Removes a fraud prevention test from Claude, addressing user concerns."
+      "title": "Sony updates PlayStation privacy policy with AI rules users can't opt out of",
+      "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html",
+      "source": "notebookcheck.net",
+      "why": "Sony's updated privacy policy includes AI rules users can't opt out of."
     }
   ]
 }
