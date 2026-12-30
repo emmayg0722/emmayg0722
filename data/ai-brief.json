@@ -1,0 +1,25 @@
+{
+  "updated": "2026-12-29T13:43:51Z",
+  "model": "Qwen 2.5 7B",
+  "summary": "Several incidents highlight AI governance and security concerns.",
+  "items": [
+    {
+      "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+      "url": "https://twitter.com/addyosmani/status/2137276318526148657",
+      "source": "twitter.com",
+      "why": "Anthropic engineer confirms issues with Claude Desktop, raising security concerns."
+    },
+    {
+      "title": "Anthropic is stealing researchers' work and banning their accounts?",
+      "url": "https://twitter.com/centendwiz/status/2137249654743941211",
+      "source": "twitter.com",
+      "why": "Allegations of researchers' work theft and account bans by Anthropic."
+    },
+    {
+      "title": "Anthropic removes Claude feature that silently scanned your devices",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+      "source": "theverge.com",
+      "why": "Anthropic removes feature that silently scanned users' devices, impacting privacy."
+    }
+  ]
+}
