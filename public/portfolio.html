@@ -222,6 +222,8 @@ main{max-width:1180px;margin:0 auto;padding:24px 18px 120px}.page{display:none;a
 }
 #projectShelf .cd-card{scroll-snap-align:start;background-blend-mode:normal;position:relative;overflow:hidden;background-size:cover !important;background-position:center !important}
 #projectShelf .cd-card:before{display:none}
+/* From the seventh card on they overlap a little more, so all of them fit without scrolling */
+@media(min-width:1100px){#projectShelf .cd-card:first-child:nth-last-child(n+7):not(:hover),#projectShelf .cd-card:first-child:nth-last-child(n+7)~.cd-card:not(:hover){margin-right:-72px}}
 #projectShelf .cd-card:after{background:var(--surface);}
 #projectShelf .cd-card .icon{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:var(--sunken);box-shadow:var(--shadow-sm);font-size:28px}
 #projectShelf .cd-card .tag{background:var(--sunken);border-color:var(--line)}
@@ -3554,7 +3556,8 @@ const projects=[
 {cat:'App Store',icon:'☯️',title:'Yazel',slug:'yazel',desc:'A Fengshui, BaZi, and Zodiac guidance app that turns birth info and daily timing into simple environment-energy and destiny insights.',tags:['Fengshui','BaZi','Zodiac'],logic:'User enters birth profile and checks Fengshui, BaZi, or Zodiac tabs to receive daily, weekly, and monthly guidance with clear explanations.'},
 {cat:'App Store',icon:'💧',title:'Sofie',slug:'sofie',desc:'A beautiful daily intake diary for water, food, and supplements — focused on personal tracking, not medical diagnosis.',tags:['Health diary','Water','Supplements'],logic:'User logs intake through quick actions, photo/voice/text notes, and manual supplement entries; the app keeps a clean daily history.'},
 {cat:'App Store',icon:'📄',title:'Peter',slug:'peter',desc:'A minimal local PDF editor for scanning, uploading, deleting pages, reordering pages, rotating, renaming, merging, and exporting PDFs.',tags:['PDF','Local-first','Utility'],logic:'User imports or scans PDFs, edits pages locally on device, then exports or shares the final file without sending documents to an external backend.'},
-{cat:'App Store',icon:'🕵️',title:'Andreas',slug:'andreas',play:'',playNote:'Nothing to install. Pass your phone around, play online or solve a detective case. The first start can take a minute.',desc:'A party game where everyone gets a secret word and someone is bluffing. Play face to face on one phone, online by voice or text, or solve detective cases alone or as a team. In English and Chinese.',tags:['Party game','Online voice and text','Detective cases'],logic:'Players give one clue each, talk it over and vote out the undercover player. In the detective game they read reports, receipts and letters, compare notes and agree on what really happened.'}
+{cat:'App Store',icon:'🕵️',title:'Andreas',slug:'andreas',play:'',playNote:'Nothing to install. Pass your phone around, play online or solve a detective case. The first start can take a minute.',desc:'A party game where everyone gets a secret word and someone is bluffing. Play face to face on one phone, online by voice or text, or solve detective cases alone or as a team. In English and Chinese.',tags:['Party game','Online voice and text','Detective cases'],logic:'Players give one clue each, talk it over and vote out the undercover player. In the detective game they read reports, receipts and letters, compare notes and agree on what really happened.'},
+{cat:'App Store',icon:'🀄',title:'Lao San',slug:'lao-san',desc:'Mahjong and the card game Dou Dizhu at one table. Send your friends a link, and the computer fills any empty chair. Sichuan, Hong Kong and Taiwan mahjong, in English and Chinese. In development.',tags:['Mahjong','Dou Dizhu','Play with friends'],logic:'One table runs all four games. The game server deals, checks every move and shows each player only their own hand. If someone drops out, the computer plays for them until they are back.'}
 ];
 const playbooks=[
  {
@@ -4260,6 +4263,7 @@ function projectBgClass(p,i){
   'Sofie':'cd-bg-6',
   'Peter':'bg-nothing',
   'Andreas':'bg-undercover',
+  'Lao San':'cd-bg-4',
   'Regulatory Monitor':'bg-regulatory',
   'Long Distance':'bg-longdistance',
   'Whos Undercovering?':'bg-undercover',
@@ -4403,6 +4407,27 @@ const appLegalProfiles={
   kids:'Andreas is not specifically directed to children. If younger players join, an adult should check that the words and cases suit them and that they only share a room code with people they know.',
   supportNote:'To report a player, include the room code, the player’s name and what happened. Please do not send other sensitive personal information unless it is needed for your request.',
   faq:[['How do I play?','Everyone looks at their word in private. Then each player gives one clue, the group talks and votes, and the round ends with a reveal. In the detective game, read the case file, take notes and agree on an answer.'],['How do I play online with friends?','Choose Online, open a room and send the invite link or the four letter code. Everyone uses their own phone. You can talk or type, whichever you prefer.'],['Why does Andreas ask for the microphone?','Only so you can talk in an online game. You can say no and type instead.'],['Someone is being rude. What can I do?','Open Messages, then Block or report a player. Blocking works at once and only for you. Reporting opens an email to us, and we read every report. Abusive words are also hidden automatically.'],['Are my voice and messages saved?','Voice is never recorded. Messages stay in the server’s memory while the room is open and are deleted about ten minutes after the last player leaves.']]
+ },
+ 'lao-san':{
+  name:'Lao San', kind:'a mahjong and card game to play with friends', date:'30 December 2026', soon:true,
+  about:'Lao San brings Sichuan, Hong Kong and Taiwan mahjong and the card game Dou Dizhu to one table. Play online with friends, or practice alone against the computer.',
+  purpose:'The app is intended for entertainment with friends.',
+  local:['The name or nickname and the character you choose','Your language, sound and display settings','The game you played last','A random code that lets you return to your seat'],
+  sensitive:'A nickname is enough. Practice games stay on the device. To remove what is saved, open Settings in the game and tap Clear saved data.',
+  uses:['name'],
+  online:{
+   games:'Online games', passes:'your name, character, moves and ready-made phrases',
+   what:['The name or nickname and the character you choose, which everyone at the table can see','Your moves in the game','The ready-made phrases you tap','A random code that lets you return to your seat if the connection drops'],
+   text:['There is no voice chat and no open text chat.','Friends join with a link or a five letter table code. If the host lets anyone join, the table and the host’s name also show in a public list.','Everything is kept only in the server’s memory. A table is deleted about ten minutes after the last player leaves, and your name about an hour after you leave. Both are also gone when the server restarts. The company that runs the server computer may keep ordinary connection records for a while, such as internet addresses.','The game server runs at a hosting provider that works for '+APP_DEV+'. Like any internet service, it needs technical details such as your IP address to make the connection.'],
+   report:'If a player uses an offensive name, email us the table code and the name.'
+  },
+  notice:['Points, not money',['Points only count for the match. They cannot be bought, sold or cashed in.','Lao San does not offer betting, cash prizes or rewards of real-world value.']],
+  rules:['With names that are hateful, sexually explicit or abusive','To disturb the game server or other players’ games','To play for money'],
+  content:'Lao San stores your name, character and settings on your device. In an online game, your name, character and moves are passed on to the other players. You are responsible for the name you choose.',
+  warranty:'Lao San is for entertainment only.',
+  kids:'Lao San is not specifically directed to children. If younger players join, an adult should check that they use a nickname and only play with people they know.',
+  supportNote:'To report a player, include the table code, the player’s name and what happened. Please do not send other sensitive personal information unless it is needed for your request.',
+  faq:[['How do I play with friends?','Choose a game, create a table and send the link. Your friends open it, type a name and join. The computer fills any empty chair, so two people are enough.'],['I lost my connection. What now?','Open the game again on the same device. If the match is still going, you get your seat back. Until then the computer plays for you.'],['I am new to these games. Where do I start?','Tap Rules for every game, with pictures, and try Practice alone. If you do not read Chinese, turn on Numbers on tiles in Settings.'],['Does Lao San use real money?','No. Points only count for the match, and there is nothing to buy.']]
  }
 };
 function appLegalDoc(slug,type){
@@ -4416,7 +4441,7 @@ function appLegalDoc(slug,type){
  const o=a.online;
  if(type==='support'){
   const qs=(a.faq||[]).concat([
-   ['Does '+n+' collect personal data?',o?n+' does not need an account and does not use ads, analytics or tracking. An online game passes your name, voice and messages to the other players in your room. See the Privacy Policy for details.':n+' is designed to work on your device. It does not need an account and does not use ads, analytics or tracking.'],
+   ['Does '+n+' collect personal data?',o?n+' does not need an account and does not use ads, analytics or tracking. An online game passes '+(o.passes||'your name, voice and messages')+' to the other players in your room. See the Privacy Policy for details.':n+' is designed to work on your device. It does not need an account and does not use ads, analytics or tracking.'],
    ...(a.iap?[['How do I restore a purchase?','Open '+n+' and look for Restore Purchase in the settings or purchase screen. Make sure you are signed in with the same Apple Account you used to buy. If it still does not work, contact support.'],
    ['How do I request a refund?','App Store purchases and refunds are handled by Apple. Use Apple’s refund process through your Apple Account purchase history or Apple Support. '+APP_DEV+' cannot issue App Store refunds directly.']]:[]),
    ['How do I delete my data?','Most '+n+' data is stored on your device. Delete the app to remove it. '+(o?'Online rooms are deleted by themselves about ten minutes after everyone has left. ':'')+'For support emails or privacy requests, contact '+APP_DEV+' at '+mail+'.']
@@ -4434,7 +4459,7 @@ function appLegalDoc(slug,type){
    +P('These Terms of Use apply to your use of '+n+', an app developed and published by '+APP_DEV+'.')
    +P('By downloading, opening or using '+n+', you agree to these Terms. If you do not agree, do not use the app.')
    +H('About '+n)+P(a.about)+P(a.purpose)
-   +H('Apple App Store Terms')+P(n+' is distributed through the Apple App Store.')
+   +H('Apple App Store Terms')+P(a.soon?n+' is being prepared for the Apple App Store. This section applies once it is available there.':n+' is distributed through the Apple App Store.')
    +P('Your download and use of '+n+' is also subject to Apple’s App Store terms, the Apple Media Services terms and Apple’s Standard End User License Agreement, unless a custom license is provided through App Store Connect.')
    +P('If these Terms conflict with mandatory Apple terms, Apple’s terms apply where required.')
    +H('Responsible Use')+P('You agree not to use '+n+':')
@@ -4471,10 +4496,10 @@ function appLegalDoc(slug,type){
   +H('Summary')+P(n+' does not require an account.')
   +P(n+' does not collect personal data for advertising, analytics, tracking, profiling or resale.')
   +P(n+' does not use third-party advertising SDKs, third-party analytics SDKs or tracking technologies.')
-  +P(o?'What you enter is stored on your device. Online games and detective cases also send it to our game server, as described below.':perms?'What you create or enter in the app is stored on your device.':'What you create or enter in the app is stored on your device. '+n+' does not ask for access to your camera, photos, microphone, contacts or location.')
+  +P(o?'What you enter is stored on your device. '+(o.games||'Online games and detective cases')+' also send it to our game server, as described below.':perms?'What you create or enter in the app is stored on your device.':'What you create or enter in the app is stored on your device. '+n+' does not ask for access to your camera, photos, microphone, contacts or location.')
   +H('Data Stored on Your Device')+P(n+' stores some information on your device so the app works. This may include:')+UL(a.local)
   +(a.sensitive?P(a.sensitive):'')
-  +P(o?'This information stays on your device, except for what online games and detective cases send to our game server, which is described below.':'This information is not sent to '+APP_DEV+', because '+n+' does not use an '+APP_DEV+' backend for these features.')
+  +P(o?'This information stays on your device, except for what '+(o.games||'Online games and detective cases').toLowerCase()+' send to our game server, which is described below.':'This information is not sent to '+APP_DEV+', because '+n+' does not use an '+APP_DEV+' backend for these features.')
   +P('Your device may include app data in your own backups, such as iCloud Backup, depending on your settings. Apple handles those backups under its own terms.')
   +P('You can delete this data by deleting the app from your device.')
   +(o?H('Online Play')+P('When you join an online room, your phone sends these to our game server, which passes them on so the game works:')+UL(o.what)+o.text.map(P).join('')+P(o.report)+P('We use this only to run the game and to look into reports.'):'')
@@ -5727,7 +5752,7 @@ window.unclash = function(boxes, x, y, w, h){
     human:{i:'user-circle',items:function(){ return [appItem('human'), appItem('chat'), appItem('call'), appItem('contact')].concat([
       { t: 'LinkedIn', p: 'linkedin', href: 'https://linkedin.com/in/emma-gao-yu' }, { t: 'GitHub', p: 'github', href: 'https://github.com/emmayg0722' }]); }}
   };
-  var TILES = ['caroline','pidgin','yazel','sofie','peter','andreas'];
+  var TILES = ['caroline','pidgin','yazel','sofie','peter','andreas','lao-san'];
   function tile(p){ return TILES.indexOf(p.slug) >= 0 ? 'p_' + p.slug : 'blank'; }
   function txt(tag, cls, s){ var e = el(tag, cls); e.textContent = s; return e; }
 
