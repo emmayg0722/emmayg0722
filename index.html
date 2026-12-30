@@ -1489,6 +1489,12 @@ button.vm-widget:active{transform:scale(.98)}.vm-widget:focus-visible,.vm-widget
 .vm-mini .ms-vol{margin:0;padding:0;width:112px}.vm-room.away .vm-mini{opacity:0;visibility:hidden}
 @media (max-width:720px){.vm-dock{gap:9px!important}.mw-music .mw-body{display:block}.ms-now{align-items:center;text-align:center;padding-top:28px}.ms-now>img{width:min(62vw,260px)}.ms-t{width:100%}.ms-vol,.vm-mini .ms-vol{display:none}.ms-list{min-height:0}
 .vm-mini{left:12px;bottom:18px;gap:4px;padding-right:6px}.vm-mini .w{min-width:0;margin:0 2px 0 6px}.vm-mini small{display:none}.vm-mini .w b{font-size:13px}}
+
+.vm-tags li{transition:opacity .2s}.vm-tags li.off:not(:focus-within){opacity:0}.vm-tags li.off:not(:focus-within) button{pointer-events:none}.vm-room.flat .vm-tags li.off{opacity:1}
+
+.vm-room canvas{cursor:grab;touch-action:none}.vm-room canvas.hot{cursor:pointer}.vm-room canvas.drag{cursor:grabbing}.vm-tags li{will-change:transform}.vm-tags button{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(24,34,72,.86)}
+
+.vm-roomhead{transition:opacity .35s}.vm-room.moved .vm-roomhead{opacity:0}
 </style>
 </head>
 <body>
@@ -5990,12 +5996,12 @@ window.unclash = function(boxes, x, y, w, h){
   /* The 3D room. It was modelled and lit in Blender (Cycles), then the light was baked into one texture for
      day and one for evening, so the browser only has to show it. Geometry: one gzipped file, positions in
      1/4000 m, back wall at z -3.2, left wall at x -4. The furniture list and screens are in ROOM. */
-  var ROOM = {"v":168075,"i":544590,"g":[["",0,402453],["window",402453,3894],["laptop",406347,19311],["board",425658,1347],["shelf",427005,56058],["tv",483063,19701],["sofa",502764,35880],["phone",538644,1731],["speaker",540375,4215]],"s":{"laptop":[[-2.844,0.8347,-2.7109],[-2.256,0.8347,-2.7109],[-2.256,1.1857,-2.8182],[-2.844,1.1857,-2.8182]],"board":[[-3.22,1.54,-3.1515],[-1.68,1.54,-3.1515],[-1.68,2.46,-3.1515],[-3.22,2.46,-3.1515]],"tv":[[-3.9065,0.9875,1.075],[-3.9065,0.9875,-0.835],[-3.9065,2.0625,-0.835],[-3.9065,2.0625,1.075]],"photo":[[-3.9675,1.71,-1.51],[-3.9675,1.71,-1.93],[-3.9675,2.23,-1.93],[-3.9675,2.23,-1.51]],"phone":[[1.7604,0.4577,-0.1659],[1.8451,0.4577,-0.2264],[1.8066,0.6716,-0.2802],[1.722,0.6716,-0.2198]]}};
+  var ROOM = {"v":172449,"i":567531,"g":[["",0,433647],["window",433647,3321],["laptop",436968,18867],["board",455835,1197],["shelf",457032,55797],["tv",512829,16752],["sofa",529581,32001],["phone",561582,1770],["speaker",563352,4179]],"s":{"laptop":[[-2.844,0.8347,-2.7109],[-2.256,0.8347,-2.7109],[-2.256,1.1857,-2.8182],[-2.844,1.1857,-2.8182]],"board":[[-3.22,1.54,-3.1515],[-1.68,1.54,-3.1515],[-1.68,2.46,-3.1515],[-3.22,2.46,-3.1515]],"tv":[[-3.9065,0.9875,1.075],[-3.9065,0.9875,-0.835],[-3.9065,2.0625,-0.835],[-3.9065,2.0625,1.075]],"phone":[[1.7604,0.4577,-0.1659],[1.8451,0.4577,-0.2264],[1.8066,0.6716,-0.2802],[1.722,0.6716,-0.2198]]}};
   function buildRoom(T, host, things, o){
     var canvas = document.createElement('canvas'); canvas.setAttribute('aria-hidden', 'true');
     var gl = new T.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true }), phone = o.small.matches;
     gl.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); gl.outputColorSpace = T.LinearSRGBColorSpace; /* textures already hold final screen colours */
-    var scene = new T.Scene(), cam = new T.PerspectiveCamera(26, 1, 0.1, 80), V = T.Vector3, dirty = 3, live = [], loader = new T.TextureLoader();
+    var scene = new T.Scene(), cam = new T.PerspectiveCamera(26, 1, 0.1, 80), V = T.Vector3, dirty = 3, live = [], ratio = { value: Math.min(window.devicePixelRatio || 1, 2) }, loader = new T.TextureLoader();
     var night = { value: 0 }, clock = { value: 0 }, wantNight = 0, meshes = {}, hots = {};
     function tex(name){ return loader.loadAsync(o.base + name).then(function(t){ t.colorSpace = T.NoColorSpace; t.anisotropy = Math.min(8, gl.capabilities.getMaxAnisotropy()); return t; }); }
     function shader(u, frag, vert){
@@ -6005,15 +6011,20 @@ window.unclash = function(boxes, x, y, w, h){
     }
     var hr = new Date().getHours(), startNight = hr >= 19 || hr < 6, m = phone ? '-m' : '', blank = new T.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); blank.needsUpdate = true;
     var light = { a: { value: blank }, b: { value: blank } };
+    var BREEZE = 'attribute vec2 an; uniform float uT, uBeat; void main(){ vUv = uv; vec3 p = position;' +
+      'float g = 0.6 + 0.4 * sin(uT * 0.23 + p.x * 0.5); vec3 q = p * vec3(5.0, 3.0, 5.0);' +
+      'p += an.x * g * vec3(sin(uT * 1.1 + q.x + q.y) * 0.011 + sin(uT * 2.3 + q.z * 2.0) * 0.004, sin(uT * 1.5 + q.x * 1.7 + q.z) * 0.008, cos(uT * 0.9 + q.z + q.y) * 0.011);' +
+      'p.z += an.y * (sin(uT * 0.7 + p.x * 4.0) * 0.5 + 0.5) * 0.075 * g; p.x += an.y * sin(uT * 0.55 + p.y * 1.4) * 0.018;';
+    var MOVE = { speaker: 'vec2 c = vec2(-0.1197, 0.9928); vec3 w = p - vec3(-3.462, 0.40, -1.339); float a = length(vec2(dot(w.xz, c), w.y)); p.x += uBeat * 0.012 * (1.0 - smoothstep(0.05, 0.145, a)) * step(-0.12, w.x);' };
     var LIT = 'uniform sampler2D tA, tB; uniform float uHot; void main(){ vec3 c = mix(texture2D(tA, vUv).rgb, texture2D(tB, vUv).rgb, uNight); c += (1.0 - c) * c * uHot; gl_FragColor = vec4(c, 1.0); }';
     function hotOf(k){ return hots[k] = hots[k] || { value: 0 }; }
 
-    var geometry = fetch(o.base + 'room.bin.gz').then(function(r){ if (!r.ok) throw new Error('room'); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }).then(function(buf){
+    var still = o.reduce.matches, beat = { value: 0 }, geometry = fetch(o.base + 'room.bin.gz').then(function(r){ if (!r.ok) throw new Error('room'); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }).then(function(buf){
       var n = ROOM.v, p = new Int16Array(buf, 0, n * 3), q = new Float32Array(n * 3), i; for (i = 0; i < p.length; i++) q[i] = p[i] / 4000;
-      var pos = new T.BufferAttribute(q, 3), uv = new T.BufferAttribute(new Uint16Array(buf, n * 6, n * 2), 2, true), idx = new Uint32Array(buf, Math.ceil(n * 10 / 4) * 4, ROOM.i);
+      var pos = new T.BufferAttribute(q, 3), uv = new T.BufferAttribute(new Uint16Array(buf, n * 6, n * 2), 2, true), an = new T.BufferAttribute(new Uint8Array(buf, n * 10, n * 2), 2, true), idx = new Uint32Array(buf, Math.ceil(n * 12 / 4) * 4, ROOM.i);
       ROOM.g.forEach(function(g){
-        var b = new T.BufferGeometry(); b.setAttribute('position', pos); b.setAttribute('uv', uv); b.setIndex(new T.BufferAttribute(idx.slice(g[1], g[1] + g[2]), 1));
-        var u = { tA: light.a, tB: light.b, uHot: hotOf(g[0]) }, x = new T.Mesh(b, shader(u, LIT)); x.userData.k = g[0]; x.frustumCulled = false; scene.add(x); meshes[g[0]] = x;
+        var b = new T.BufferGeometry(); b.setAttribute('position', pos); b.setAttribute('uv', uv); b.setAttribute('an', an); var part = idx.slice(g[1], g[1] + g[2]), bx = new T.Box3(), pt = new T.Vector3(), j; b.setIndex(new T.BufferAttribute(part, 1)); for (j = 0; j < part.length; j++) bx.expandByPoint(pt.fromArray(q, part[j] * 3)); b.boundingBox = bx.expandByScalar(0.08); b.boundingSphere = bx.getBoundingSphere(new T.Sphere());
+        var u = { tA: light.a, tB: light.b, uHot: hotOf(g[0]), uT: clock, uBeat: beat }, x = new T.Mesh(b, shader(u, LIT, BREEZE + (MOVE[g[0]] || '') + ' vP = p; gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0); }')); x.userData.k = g[0]; scene.add(x); meshes[g[0]] = x;
       });
     });
     /* screens and pictures: x, y = how bright they are by day and in the evening */
@@ -6024,94 +6035,139 @@ window.unclash = function(boxes, x, y, w, h){
         mat.polygonOffset = true; mat.polygonOffsetFactor = -1; mat.polygonOffsetUnits = -1; var x = new T.Mesh(g, mat); x.userData.k = of; scene.add(x); return x;
       });
     }
-    /* the view outside sits well behind the glass, so it shifts as you look around */
+    /* the view outside sits well behind the glass, so it shifts as you look around. Clouds drift, water moves, boats sail, a train crosses */
+    var SEA = 'uniform sampler2D tA, tB; uniform float uHot, uT;' +
+      'float tri(vec2 p, vec2 a, vec2 b, vec2 c){ vec2 e0 = b - a, e1 = c - b, e2 = a - c; float s = sign(e0.x * e2.y - e0.y * e2.x); vec3 d = s * vec3((p.x - a.x) * e0.y - (p.y - a.y) * e0.x, (p.x - b.x) * e1.y - (p.y - b.y) * e1.x, (p.x - c.x) * e2.y - (p.y - c.y) * e2.x) / vec3(length(e0), length(e1), length(e2)); float m = min(d.x, min(d.y, d.z)), w = fwidth(p.y) + 1e-5; return smoothstep(-w, w, m); }' +
+      'void boat(inout vec3 c, vec2 u, vec2 at, float h, float dirn){ vec2 p = (u - at) * vec2(1.4545, 1.0) / h; p.x *= dirn; if (abs(p.x) > 0.8 || p.y < -0.9 || p.y > 1.2) return; float tilt = sin(uT * 0.8 + at.y * 50.0) * 0.025; p = mat2(cos(tilt), sin(tilt), -sin(tilt), cos(tilt)) * p; vec3 sail = mix(vec3(0.96, 0.96, 0.95), vec3(0.17, 0.13, 0.22), uNight), hull = mix(vec3(0.17, 0.23, 0.38), vec3(0.06, 0.05, 0.12), uNight);' +
+      'vec2 r = vec2(p.x + sin(p.y * 40.0 + uT * 2.0) * 0.02, -p.y * 1.3); if (p.y < 0.0) c = mix(c, sail, 0.22 * (tri(r, vec2(0.0, 0.05), vec2(0.45, 0.05), vec2(0.0, 1.0)) + tri(r, vec2(-0.3, 0.05), vec2(-0.03, 0.05), vec2(-0.04, 0.75))));' +
+      'c = mix(c, sail, tri(p, vec2(0.0, 0.06), vec2(0.45, 0.06), vec2(0.0, 1.0))); c = mix(c, sail * 0.94, tri(p, vec2(-0.3, 0.06), vec2(-0.03, 0.06), vec2(-0.04, 0.75))); c = mix(c, hull, max(tri(p, vec2(-0.34, 0.05), vec2(-0.26, -0.03), vec2(0.5, 0.05)), tri(p, vec2(-0.26, -0.03), vec2(0.42, -0.03), vec2(0.5, 0.05)))); c += uNight * vec3(1.0, 0.75, 0.4) * smoothstep(0.05, 0.0, length(p - vec2(0.0, 1.0))); }' +
+      'float gull(vec2 u, float k){ float t = uT * (0.016 + k * 0.004) + k * 0.37; vec2 at = vec2(fract(t) * 1.3 - 0.15, 0.60 + 0.09 * k + 0.035 * sin(t * 9.0 + k)); vec2 p = (u - at) * vec2(1.4545, 1.0) / (0.015 + 0.004 * k); if (abs(p.x) > 1.0 || abs(p.y) > 1.0) return 0.0; float f = 0.32 + 0.38 * sin(uT * (5.0 + k)) * smoothstep(-0.2, 0.4, sin(uT * 0.5 + k * 2.0)), x = abs(p.x), y = f * sin(x * 2.4) * (1.0 - x * 0.35); float w = fwidth(p.y); return (1.0 - smoothstep(0.05, 0.05 + w * 1.5, abs(p.y - y))) * (1.0 - smoothstep(0.85, 1.0, x)); }' +
+      'vec3 look(sampler2D t, vec2 u){ return texture2D(t, u).rgb; }' +
+      'void main(){ vec3 d = vP - cameraPosition; vec3 h = vP + d * (1.9 / max(-d.z, 0.5)); vec2 u = (h.xy - vec2(2.0, 2.36)) / vec2(4.7, 3.23) + 0.5; u.y = clamp(u.y, 0.004, 0.996); u.x = 1.0 - abs(1.0 - mod(u.x, 2.0)); vec2 s = u;' +
+      'float sky = smoothstep(0.66, 0.84, u.y) * (1.0 - smoothstep(0.07, 0.03, abs(u.x - 0.16)) * (1.0 - smoothstep(0.83, 0.86, u.y))); s.x += sky * 0.07 * sin(uT * 0.035); s.y += sky * 0.012 * sin(uT * 0.05 + u.x * 3.0);' +
+      'float sea = smoothstep(0.31, 0.24, u.y); s.x += sea * (sin(u.y * 260.0 - uT * 1.7) * 0.0022 + sin(u.y * 90.0 + uT * 1.1) * 0.0022); s = clamp(s, 0.002, 0.998);' +
+      'vec3 c = mix(look(tA, s) * 1.04, look(tB, s) * 1.15, uNight);' +
+      'vec2 gc = u * vec2(70.0, 210.0); gc.x += fract(sin(floor(gc.y) * 91.7) * 437.5); vec2 id = floor(gc), gf = fract(gc); float gh = fract(sin(dot(id, vec2(12.9, 78.2))) * 43758.5); float gli = step(0.55, gh) * pow(0.5 + 0.5 * sin(uT * (0.8 + gh) + gh * 90.0), 10.0) * smoothstep(0.0, 0.35, gf.x) * smoothstep(1.0, 0.65, gf.x) * smoothstep(0.15, 0.45, gf.y) * smoothstep(0.85, 0.55, gf.y); c += sea * gli * mix(vec3(0.16), vec3(0.10, 0.06, 0.05), uNight);' +
+      'float tx = fract(uT / 46.0) * 2.4 - 0.7, body = step(0.0, u.x - tx) * step(u.x - tx, 0.15) * smoothstep(0.0025, 0.0015, abs(u.y - 0.4115)) * step(0.19, u.x); c = mix(c, mix(vec3(0.93, 0.94, 0.96), vec3(1.0, 0.80, 0.48) * step(0.35, fract((u.x - tx) * 95.0)), uNight), body);' +
+      'boat(c, u, vec2(fract(0.62 - uT / 260.0) * 1.3 - 0.15, 0.268), 0.115, -1.0); boat(c, u, vec2(fract(0.30 + uT / 170.0) * 1.3 - 0.15, 0.15), 0.175, 1.0);' +
+      'float b = gull(u, 0.0) + gull(u, 1.0) + gull(u, 2.0); c = mix(c, vec3(0.36, 0.40, 0.48), min(b, 1.0) * 0.85 * (1.0 - uNight));' +
+      'float gs = fract((vUv.x + vUv.y * 0.6) * 1.35); c += smoothstep(0.42, 0.44, gs) * (1.0 - smoothstep(0.56, 0.58, gs)) * mix(0.05, 0.025, uNight); gl_FragColor = vec4(c + (1.0 - c) * c * uHot, 1.0); }';
     function outside(){
       return Promise.all([tex('outside-day.webp'), tex('outside-night.webp')]).then(function(t){
-        var g = new T.PlaneGeometry(2.5, 1.75), mat = shader({ tA: { value: t[0] }, tB: { value: t[1] }, uHot: hotOf('window') },
-          'uniform sampler2D tA, tB; uniform float uHot; void main(){ vec3 d = vP - cameraPosition; vec3 h = vP + d * (2.6 / -d.z); vec2 u = clamp((h.xy - vec2(0.95, 1.12)) / vec2(5.6, 3.85) + 0.5, 0.002, 0.998); vec3 c = mix(texture2D(tA, u).rgb * 1.04, texture2D(tB, u).rgb * 1.15, uNight); float s = smoothstep(0.42, 0.44, fract((vUv.x + vUv.y * 0.6) * 1.35)) * (1.0 - smoothstep(0.56, 0.58, fract((vUv.x + vUv.y * 0.6) * 1.35))); c += s * mix(0.05, 0.025, uNight); gl_FragColor = vec4(c + (1.0 - c) * c * uHot, 1.0); }');
-        var x = new T.Mesh(g, mat); x.position.set(2.2, 2.125, -3.36); x.userData.k = 'window'; scene.add(x);
+        var x = new T.Mesh(new T.PlaneGeometry(2.5, 1.75), shader({ tA: { value: t[0] }, tB: { value: t[1] }, uHot: hotOf('window'), uT: clock }, SEA));
+        x.position.set(2.2, 2.125, -3.36); x.userData.k = 'window'; scene.add(x);
       });
     }
+    /* dust that catches the daylight */
+    function motes(){
+      var n = phone ? 36 : 70, a = new Float32Array(n * 3), i; for (i = 0; i < n; i++){ a[i * 3] = -0.6 + Math.random() * 3.6; a[i * 3 + 1] = 0.3 + Math.random() * 2.3; a[i * 3 + 2] = -2.7 + Math.random() * 3.4; }
+      var g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(a, 3));
+      var mat = shader({ uT: clock, uR: ratio }, 'void main(){ float r = length(gl_PointCoord - 0.5); gl_FragColor = vec4(1.0, 0.97, 0.88, smoothstep(0.5, 0.1, r) * vUv.x * (1.0 - uNight * 0.8)); }',
+        'uniform float uT, uR; void main(){ vec3 p = position; float s = fract(p.x * 7.13 + p.z * 3.7); p += vec3(sin(uT * 0.11 + s * 40.0) * 0.3, sin(uT * 0.07 + s * 90.0) * 0.28, cos(uT * 0.09 + s * 60.0) * 0.3); vP = p; vUv = vec2((0.5 + 0.5 * sin(uT * 0.6 + s * 200.0)) * 0.5, 0.0); vec4 v = viewMatrix * vec4(p, 1.0); gl_Position = projectionMatrix * v; gl_PointSize = uR * (5.0 + s * 5.0) / max(1.0, -v.z); }');
+      mat.transparent = true; mat.depthWrite = false; var x = new T.Points(g, mat); x.frustumCulled = false; scene.add(x);
+    }
+    /* the wall clock shows your own time */
+    var hands = [];
+    function wallClock(){
+      var grp = new T.Group(); grp.position.set(-3.961, 2.86, -2.08); grp.rotation.y = Math.PI / 2; scene.add(grp);
+      [[0.09, 0.011, 0], [0.135, 0.008, 0.001], [0.145, 0.003, 0.002]].forEach(function(h, k){ var g = new T.PlaneGeometry(h[1], h[0]); g.translate(0, h[0] / 2 - 0.016, h[2]); var c = k === 2 ? '0.70, 0.40, 0.27' : '0.15, 0.14, 0.13', x = new T.Mesh(g, shader({}, 'void main(){ gl_FragColor = vec4(vec3(' + c + ') * mix(1.0, 0.5, uNight), 1.0); }')); grp.add(x); hands.push(x); });
+      hands[2].visible = !still;
+    }
+    function tick(){ var d = new Date(), sec = d.getSeconds() + d.getMilliseconds() / 1000, mi = d.getMinutes() + sec / 60, z = -Math.PI * 2; if (!hands.length) return; hands[0].rotation.z = z * ((d.getHours() % 12) + mi / 60) / 12; hands[1].rotation.z = z * mi / 60; hands[2].rotation.z = z * sec / 60; }
     function steam(){
       var g = new T.PlaneGeometry(0.11, 0.3, 1, 12), mat = shader({ uT: clock }, 'uniform float uT; float h(vec2 p){ return fract(sin(dot(p, vec2(12.9, 78.2))) * 43758.5); } float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); } void main(){ float a = n(vec2(vUv.x * 3.2, vUv.y * 4.0 - uT * 0.55)); a = smoothstep(0.42, 0.95, a) * smoothstep(0.0, 0.18, vUv.y) * (1.0 - smoothstep(0.35, 1.0, vUv.y)) * smoothstep(0.0, 0.3, vUv.x) * smoothstep(0.0, 0.3, 1.0 - vUv.x); gl_FragColor = vec4(vec3(1.0), a * mix(0.75, 0.4, uNight)); }');
       mat.transparent = true; mat.depthWrite = false; var x = new T.Mesh(g, mat); x.position.set(1.98, 0.64, -0.12); x.rotation.y = 0.72; scene.add(x); live.push(1);
-    }
-    function ground(){
-      var g = new T.PlaneGeometry(17, 13), mat = shader({}, 'void main(){ vec2 p = (vUv - 0.5) * vec2(17.0, 13.0); vec2 d = max(abs(p) - vec2(3.7, 2.35), 0.0); float a = exp(-dot(d, d) * 1.1); gl_FragColor = vec4(mix(vec3(0.23, 0.24, 0.22), vec3(0.0, 0.01, 0.05), uNight), a * mix(0.34, 0.6, uNight)); }');
-      mat.transparent = true; mat.depthWrite = false; var x = new T.Mesh(g, mat); x.rotation.x = -Math.PI / 2; x.position.set(0, -0.22, -0.4); x.renderOrder = -1; scene.add(x);
-    }
-    /* an oak edge that closes the thin slit between the floorboards and the plinth */
-    function edge(){
-      [[8.05, 0.03, 0, 2.158], [0.03, 5.39, 4.008, -0.53]].forEach(function(e, k){ var x = new T.Mesh(new T.BoxGeometry(e[0], 0.022, e[1]), shader({ uK: { value: k ? 0.9 : 1 } }, 'uniform float uK; void main(){ gl_FragColor = vec4(mix(vec3(0.76, 0.61, 0.45), vec3(0.40, 0.29, 0.22), uNight) * uK, 1.0); }')); x.position.set(e[2], -0.0085, e[3]); scene.add(x); });
     }
     var first = tex((startNight ? 'night' : 'day') + m + '.webp').then(function(t){ light.a.value = t; light.b.value = t; });
     function second(){ return tex((startNight ? 'day' : 'night') + m + '.webp').then(function(t){ if (startNight) light.a.value = t; else light.b.value = t; }); }
 
     function applyNight(n){ wantNight = n ? 1 : 0; if (o.reduce.matches) night.value = wantNight; dirty = 3; }
 
-    /* camera: a turn, a tilt and a zoom around the room, or a close-up of one thing */
-    var HOME = { az: 0.72, el: phone ? 0.5 : 0.38, zoom: 1 }, orb = Object.assign({}, HOME), goal = Object.assign({}, HOME), mid = new V(-0.12, phone ? 1.3 : 1.42, -0.55), sway = { x: 0, y: 0, tx: 0, ty: 0 };
-    var SPOT = { laptop: [[-2.5, 1.02, -2.6], 0.12, 0.3, 2.5], shelf: [[-0.42, 1.34, -2.9], 0.2, 0.1, 6.2], board: [[-2.45, 2, -3.17], 0.12, 0.06, 4.3], tv: [[-3.9, 1.5, 0.12], 1.28, 0.06, 5.4], sofa: [[2.05, 0.85, -2.3], 0.25, 0.2, 6.4], phone: [[1.8, 0.55, -0.2], 0.5, 0.4, 1.5] };
-    var pos = new V(), look = new V(), shift = 0, fl8 = null, focus = null, W = 1, Hh = 1;
+    /* camera: you stand in the room. az turns your head (more is left), el tilts it down. As you turn you also step
+       around the rug, so what you look at stays at a natural distance */
+    var WIDE = phone ? 70 : 58, HOME = { az: 0.8, el: phone ? 0.1 : 0.13, zoom: 1 }, orb = Object.assign({}, HOME), goal = Object.assign({}, HOME), sway = { x: 0, y: 0, tx: 0, ty: 0 }, spin = { az: 0, el: 0 };
+    var SPOT = { laptop: [[-2.5, 1.02, -2.6], 0.12, 0.3, 1.6], shelf: [[-0.42, 1.34, -2.9], 0.2, 0.1, 3.9], board: [[-2.45, 2, -3.17], 0.12, 0.06, 2.75], tv: [[-3.9, 1.5, 0.12], 1.28, 0.06, 3.4], sofa: [[2.05, 0.85, -2.3], 0.2, 0.2, 3.9], phone: [[1.8, 0.55, -0.2], 0.5, 0.4, 0.95] };
+    var pos = new V(), quat = new T.Quaternion(), shift = 0, fov = WIDE, fl8 = null, focus = null, W = 1, Hh = 1, mat4 = new T.Matrix4(), UP = new V(0, 1, 0);
     function dir(az, e, d, at){ return new V(Math.sin(az) * Math.cos(e), Math.sin(e), Math.cos(az) * Math.cos(e)).multiplyScalar(d).add(at); }
-    function far(){ var a = W / Hh, f = Math.tan(13 * Math.PI / 180); return Math.max(3.5 / f, (a < 0.8 ? 4.5 : 5.5) / (f * a)) / orb.zoom; }
-    function homeAt(){ var c = mid.clone(); return { p: dir(orb.az + sway.x, orb.el + sway.y, far(), c), l: c, s: 0 }; }
-    function spotAt(k){ var s = SPOT[k], l = new V(s[0][0], s[0][1], s[0][2]), a = W / Hh, d = s[3] * (phone ? Math.max(1, 0.9 / a) : Math.max(1, 1.5 / a)); return { p: dir(s[1], s[2], d, l), l: l, s: phone ? 0 : -0.31 }; }
+    function aim(p, l){ return new T.Quaternion().setFromRotationMatrix(mat4.lookAt(p, l, UP)); }
+    function homeAt(){ var az = orb.az, p = new V(1.5 + 2.2 * Math.sin(az), 1.52, 0.3 + 1.6 * Math.cos(az)); p.x -= Math.cos(az) * sway.x * 2.4; p.z += Math.sin(az) * sway.x * 2.4; p.y += sway.y * 2; return { p: p, q: aim(p, dir(az, orb.el, -5, p)), s: 0, f: WIDE / orb.zoom }; }
+    function clampLook(){ if (goal.el < -0.3 || goal.el > 0.55) spin.el = 0; goal.el = Math.max(-0.3, Math.min(0.55, goal.el)); }
+    function spotAt(k){ var s = SPOT[k], l = new V(s[0][0], s[0][1], s[0][2]), a = W / Hh, wide = phone ? Math.max(1, 0.9 / a) : Math.max(1, 1.5 / a), p = dir(s[1], s[2], s[3], l); return { p: p, q: aim(p, l), s: phone ? 0 : -0.31, f: Math.min(84, 2 * Math.atan(Math.tan(20 * Math.PI / 180) * wide) * 180 / Math.PI) }; }
     function target(){ return focus ? spotAt(focus) : homeAt(); }
-    function flyTo(k, done, ms){ focus = k; if (o.reduce.matches){ fl8 = null; dirty = 3; if (done) done(); return; } fl8 = { p: pos.clone(), l: look.clone(), s: shift, t: performance.now(), d: ms || (k ? 1100 : 950), done: done }; }
+    function flyTo(k, done, ms){ focus = k; spin.az = spin.el = 0; if (still){ fl8 = null; dirty = 3; if (done) done(); return; } fl8 = { p: pos.clone(), q: quat.clone(), s: shift, f: fov, t: performance.now(), d: ms || (k ? 1100 : 950), done: done }; }
     function ease(u){ return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; }
 
     /* pointing and dragging */
     var ray = new T.Raycaster(), ptr = new T.Vector2(), hov = null, lastPick = 0;
     function setHover(k){ if (hov === k) return; hov = k; canvas.classList.toggle('hot', !!k); things.forEach(function(t){ t.b.classList.toggle('hot', t.k === k); }); dirty = 2; }
     function hit(e){ var r = canvas.getBoundingClientRect(); ptr.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(ptr, cam); var h = ray.intersectObjects(scene.children.filter(function(c){ return c.userData.k; }), false)[0]; return h ? h.object.userData.k : null; }
-    var pts = {}, drag = null, pinch = 0;
-    canvas.addEventListener('pointerdown', function(e){ canvas.setPointerCapture(e.pointerId); pts[e.pointerId] = e; drag = { x: e.clientX, y: e.clientY, az: goal.az, el: goal.el, far: Object.keys(pts).length > 1 }; pinch = 0; });
+    var pts = {}, drag = null, pinch = 0, mouse = null;
+    function turnBy(){ return WIDE / orb.zoom * Math.PI / 180 / Hh * (phone ? 1.5 : 1.3); }
+    canvas.addEventListener('pointerdown', function(e){ canvas.setPointerCapture(e.pointerId); pts[e.pointerId] = e; spin.az = spin.el = 0; drag = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, t: e.timeStamp, far: Object.keys(pts).length > 1 }; pinch = 0; canvas.classList.add('drag'); });
     canvas.addEventListener('pointermove', function(e){
       if (focus) return;
       if (pts[e.pointerId]) pts[e.pointerId] = e; var ids = Object.keys(pts);
       if (ids.length === 2){ var d = Math.hypot(pts[ids[0]].clientX - pts[ids[1]].clientX, pts[ids[0]].clientY - pts[ids[1]].clientY); if (pinch) zoomBy(d / pinch); pinch = d; return; }
-      if (drag && ids.length === 1){ var dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 6) drag.far = true; if (drag.far){ goal.az = Math.max(0.16, Math.min(1.26, drag.az - dx * 0.0036)); goal.el = Math.max(0.14, Math.min(0.78, drag.el + dy * 0.003)); setHover(null); } return; }
+      if (drag && ids.length === 1){
+        if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) > 6 && !drag.far){ drag.far = true; drag.lx = e.clientX; drag.ly = e.clientY; drag.t = e.timeStamp; setHover(null); return; }
+        if (drag.far){ var k = turnBy(), da = (e.clientX - drag.lx) * k, de = -(e.clientY - drag.ly) * k, dt = Math.max(1, e.timeStamp - drag.t) / 1000, m = Math.min(1, dt * 22); goal.az += da; goal.el += de; clampLook(); spin.az += (da / dt - spin.az) * m; spin.el += (de / dt - spin.el) * m; drag.lx = e.clientX; drag.ly = e.clientY; drag.t = e.timeStamp; }
+        return;
+      }
       if (e.pointerType !== 'mouse') return;
-      if (!o.reduce.matches){ sway.tx = -(e.clientX / W - 0.5) * 0.07; sway.ty = (e.clientY / Hh - 0.5) * 0.04; }
-      if (performance.now() - lastPick > 40){ lastPick = performance.now(); setHover(hit(e)); }
+      if (!still){ sway.tx = -(e.clientX / W - 0.5) * 0.07; sway.ty = (e.clientY / Hh - 0.5) * 0.04; }
+      mouse = e;
     });
-    function up(e){ var was = drag; delete pts[e.pointerId]; if (!Object.keys(pts).length) drag = null; else if (drag) drag.far = true; if (e.type === 'pointerup' && was && !was.far && !focus){ var k = hit(e); if (k) o.pick(k); } }
-    canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up); canvas.addEventListener('pointerleave', function(){ if (!drag) setHover(null); });
-    function zoomBy(f){ goal.zoom = Math.max(0.9, Math.min(2.4, goal.zoom * f)); }
-    canvas.addEventListener('wheel', function(e){ e.preventDefault(); if (!focus) zoomBy(Math.exp(-e.deltaY * 0.0012)); }, { passive: false });
+    function up(e){ var was = drag; delete pts[e.pointerId]; if (!Object.keys(pts).length) drag = null; else if (drag){ drag.far = true; var o2 = pts[Object.keys(pts)[0]]; drag.lx = o2.clientX; drag.ly = o2.clientY; } if (!drag) canvas.classList.remove('drag'); if (still || !was || !was.far || e.timeStamp - was.t > 90) spin.az = spin.el = 0; if (e.type === 'pointerup' && was && !was.far && !focus){ var k = hit(e); if (k) o.pick(k); } }
+    canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up); canvas.addEventListener('pointerleave', function(){ mouse = null; if (!drag) setHover(null); });
+    function zoomBy(f){ goal.zoom = Math.max(0.85, Math.min(2.4, goal.zoom * f)); clampLook(); }
+    canvas.addEventListener('wheel', function(e){ e.preventDefault(); if (focus) return; if (Math.abs(e.deltaX) > Math.abs(e.deltaY)){ spin.az = 0; goal.az -= e.deltaX * turnBy() * 0.8; } else zoomBy(Math.exp(-e.deltaY * 0.0012)); }, { passive: false });
+    host.addEventListener('keydown', function(e){ var d = { ArrowLeft: 0.3, ArrowRight: -0.3 }[e.key]; if (d && !focus && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)){ e.preventDefault(); goal.az += d; } });
+    things.forEach(function(t){ t.b.addEventListener('focus', function(){ if (focus || !t.out || !t.b.matches(':focus-visible')) return; var a = ANCH[t.k], w = Math.atan2(1.5 - a[0], 0.3 - a[2]); goal.az = w + Math.PI * 2 * Math.round((goal.az - w) / (Math.PI * 2)); }); }); /* tabbing to a label turns you towards it */
 
     /* labels follow their thing */
-    var ANCH = { laptop: [-2.55, 1.28, -2.7], shelf: [-0.42, 2.86, -2.8], board: [-2.45, 2.56, -3.15], tv: [-3.9, 2.12, 0.12], sofa: [2.2, 1.0, -2.6], phone: [1.8, 0.74, -0.2], speaker: [-3.5, 1.36, -1.36], window: [2.2, 3.06, -3.15] };
+    var ANCH = { laptop: [-2.55, 1.28, -2.7], shelf: [-0.42, 2.86, -2.8], board: [-2.45, 2.56, -3.15], tv: [-3.9, 2.12, 0.12], sofa: [2.2, 1.0, -2.6], phone: [1.8, 0.74, -0.2], speaker: [-3.5, 1.36, -1.36], window: [2.2, 2.55, -3.15] };
     var v = new V(), order = things.slice().sort(function(a, b){ return ANCH[b.k][1] - ANCH[a.k][1]; }); /* highest first, so labels only ever slide down a little */
-    function tags(){
-      var boxes = []; order.forEach(function(t){ var a = ANCH[t.k]; v.set(a[0], a[1], a[2]).project(cam); var w = t.li.offsetWidth, h = t.li.offsetHeight, x = Math.max(w / 2 + 8, Math.min(W - w / 2 - 8, (v.x * 0.5 + 0.5) * W)), y = window.unclash(boxes, x, (-v.y * 0.5 + 0.5) * Hh - h / 2, w, h); t.li.style.transform = 'translate(' + (x - w / 2).toFixed(1) + 'px,' + (y - h / 2).toFixed(1) + 'px)'; });
+    order.forEach(function(t){ t.w = t.h = 0; t.dy = 0; new ResizeObserver(function(){ t.w = t.li.offsetWidth; t.h = t.li.offsetHeight; dirty = Math.max(dirty, 2); }).observe(t.li); }); /* sizes are measured once, not on every frame */
+    function tags(k){
+      var boxes = []; order.forEach(function(t){
+        var a = ANCH[t.k]; v.set(a[0], a[1], a[2]).project(cam); var out = v.z > 1 || Math.abs(v.x) > 1 || Math.abs(v.y) > 1.02; if (out !== t.out){ t.out = out; t.li.classList.toggle('off', out); }
+        if (out && !t.li.contains(document.activeElement)) return;
+        var x = (v.x * 0.5 + 0.5) * W, y = (-v.y * 0.5 + 0.5) * Hh - t.h / 2; x = Math.max(t.w / 2 + 8, Math.min(W - t.w / 2 - 8, x)); var want = window.unclash(boxes, x, y, t.w, t.h) - y, gap = want - t.dy; t.dy += Math.abs(gap) < 0.3 ? gap : gap * k; if (Math.abs(gap) > 0.3) dirty = Math.max(dirty, 1);
+        t.li.style.transform = 'translate3d(' + (x - t.w / 2).toFixed(2) + 'px,' + (y + t.dy - t.h / 2).toFixed(2) + 'px,0)';
+      });
     }
     function resize(){ var w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; W = w; Hh = h; gl.setSize(w, h, false); cam.aspect = w / h; dirty = 3; }
 
-    var last = 0;
+    var moved = false, last = 0, drawn = 0, slow = 0, t0 = performance.now();
     function frame(now){
-      requestAnimationFrame(frame); if (!o.playing() || document.hidden) return;
-      var mv = false, dt = Math.min(0.05, (now - last) / 1000), k = o.reduce.matches ? 1 : 1 - Math.exp(-dt * 9);
-      ['az', 'el', 'zoom'].forEach(function(q){ var d = goal[q] - orb[q]; if (Math.abs(d) > 0.0004){ orb[q] += d * k; mv = true; } });
-      if (!focus) ['x', 'y'].forEach(function(q){ var d = sway['t' + q] - sway[q]; if (Math.abs(d) > 0.0003){ sway[q] += d * k * 0.4; mv = true; } });
+      requestAnimationFrame(frame); if (!o.playing() || document.hidden){ last = now; return; }
+      var mv = !!drag, gap = now - last, dt = Math.min(0.05, gap / 1000); last = now;
+      var soft = still ? 1 : 1 - Math.exp(-dt * 9), quick = still ? 1 : 1 - Math.exp(-dt * (drag ? 30 : 14));
+      if (!drag && (spin.az || spin.el)){ goal.az += spin.az * dt; goal.el += spin.el * dt; clampLook(); var f = Math.exp(-dt * 3.4); spin.az *= f; spin.el *= f; if (Math.abs(spin.az) + Math.abs(spin.el) < 0.01) spin.az = spin.el = 0; mv = true; }
+      ['az', 'el', 'zoom'].forEach(function(q){ var d = goal[q] - orb[q]; if (Math.abs(d) > 0.0002){ orb[q] += d * (q === 'zoom' ? soft : quick); mv = true; } });
+      if (!focus) ['x', 'y'].forEach(function(q){ var d = sway['t' + q] - sway[q]; if (Math.abs(d) > 0.0003){ sway[q] += d * soft * 0.4; mv = true; } });
       if (Math.abs(wantNight - night.value) > 0.002){ night.value += Math.sign(wantNight - night.value) * Math.min(Math.abs(wantNight - night.value), dt * 1.3); mv = true; } else night.value = wantNight;
-      for (var h in hots){ var on = !focus && h && h === hov ? 0.55 : 0, d = on - hots[h].value; if (Math.abs(d) > 0.004){ hots[h].value += d * k; mv = true; } }
+      for (var h in hots){ var on = !focus && h && h === hov ? 0.55 : 0, d = on - hots[h].value; if (Math.abs(d) > 0.004){ hots[h].value += d * soft; mv = true; } }
       var t = target();
-      if (fl8){ var u = Math.min(1, (now - fl8.t) / fl8.d), e = ease(Math.max(0, u)); pos.lerpVectors(fl8.p, t.p, e); look.lerpVectors(fl8.l, t.l, e); shift = fl8.s + (t.s - fl8.s) * e; mv = true; if (u >= 1){ var done = fl8.done; fl8 = null; if (done) done(); } }
-      else { pos.copy(t.p); look.copy(t.l); shift = t.s; }
+      if (fl8){ var u = Math.min(1, (now - fl8.t) / fl8.d), e = ease(Math.max(0, u)); pos.lerpVectors(fl8.p, t.p, e); quat.slerpQuaternions(fl8.q, t.q, e); shift = fl8.s + (t.s - fl8.s) * e; fov = fl8.f + (t.f - fl8.f) * e; mv = true; if (u >= 1){ var done = fl8.done; fl8 = null; if (done) done(); } }
+      else { pos.copy(t.p); quat.copy(t.q); shift = t.s; fov = t.f; }
+      if (!fl8 && moved !== (Math.abs(orb.az - HOME.az) > 0.22 || orb.zoom > 1.15)){ moved = !moved; host.classList.toggle('moved', moved); }
       if (mv) dirty = Math.max(dirty, 1);
-      var idle = live.length && !focus && now - last > 40; /* steam only: about 24 frames a second, none while you read */
-      if (!dirty && !idle) return; last = now; if (dirty) dirty--; clock.value = now / 1000;
-      cam.position.copy(pos); cam.lookAt(look); if (Math.abs(shift) > 0.001) cam.setViewOffset(W, Hh, shift * W, 0, W, Hh); else cam.clearViewOffset(); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
-      gl.render(scene, cam); if (!focus) tags();
+      var idle = !still && !focus && now - drawn > (phone ? 32 : 15); /* the room keeps moving gently, and rests while you read */
+      if (!dirty && !idle) return; if (dirty) dirty--; drawn = now;
+      if (!still){ clock.value = (now - t0) / 1000 % 7200; var sp = things.filter(function(x){ return x.k === 'speaker'; })[0]; beat.value += ((sp && sp.b.classList.contains('on') ? 0.5 + 0.5 * Math.sin(now / 1000 * 8.4) : 0) - beat.value) * 0.35; } tick();
+      /* if this device cannot keep up, draw a little less sharply rather than less smoothly */
+      if (!still && gap < 200 && now - t0 > 3000){ slow += gap > 24 ? 1 : slow > 0 ? -0.5 : 0; if (slow > 24 && ratio.value > 1 && !(phone && !mv)){ ratio.value = Math.max(1, ratio.value - 0.25); slow = 0; gl.setPixelRatio(ratio.value); } }
+      cam.position.copy(pos); cam.quaternion.copy(quat); cam.fov = fov; if (Math.abs(shift) > 0.001) cam.setViewOffset(W, Hh, shift * W, 0, W, Hh); else cam.clearViewOffset(); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+      if (mouse && !drag && !fl8 && !focus && now - lastPick > 90){ lastPick = now; setHover(hit(mouse)); mouse = null; }
+      gl.render(scene, cam); if (!focus) tags(soft);
     }
 
-    return Promise.all([geometry, first, outside(), screen('tv', 'tv.webp', 'tv', [1, 1, 1], [0.94, 0.94, 0.96]), screen('laptop', 'laptop.webp', 'laptop', [1, 1, 1], [0.96, 0.96, 0.98]), screen('phone', 'phone.webp', 'phone', [1, 1, 1], [0.95, 0.95, 0.97]), screen('board', 'board.webp', 'board', [0.95, 0.95, 0.96], [0.36, 0.42, 0.6]), screen('photo', 'photo.webp', 'sofa', [0.93, 0.93, 0.95], [0.34, 0.36, 0.5])]).then(function(){
-      host.insertBefore(canvas, host.firstChild); ground(); edge(); if (!o.reduce.matches) steam();
+    return Promise.all([geometry, first, outside(), screen('tv', 'tv.webp', 'tv', [1, 1, 1], [0.94, 0.94, 0.96], 'uniform sampler2D tS; uniform vec3 uA, uB; uniform float uHot, uT; void main(){ vec3 c = texture2D(tS, vUv).rgb * mix(uA, uB, uNight); float x = fract(uT / 9.0) * 3.0 - 0.6, g = exp(-pow((vUv.x + vUv.y * 0.35 - x) * 5.0, 2.0)); c += g * 0.10 * vec3(0.7, 0.85, 1.0); gl_FragColor = vec4(c + (1.0 - c) * c * uHot * 0.6, 1.0); }', { uT: clock }), screen('laptop', 'laptop.webp', 'laptop', [1, 1, 1], [0.96, 0.96, 0.98]), screen('phone', 'phone.webp', 'phone', [1, 1, 1], [0.95, 0.95, 0.97]), screen('board', 'board.webp', 'board', [0.95, 0.95, 0.96], [0.36, 0.42, 0.6])]).then(function(){
+      host.insertBefore(canvas, host.firstChild); wallClock(); if (!still){ steam(); motes(); }
       new ResizeObserver(resize).observe(canvas); resize(); night.value = wantNight = startNight ? 1 : 0;
-      var h0 = homeAt(); pos.copy(h0.p); look.copy(h0.l);
-      if (!o.reduce.matches){ pos.copy(dir(HOME.az + 0.3, HOME.el + 0.16, far() * 1.16, mid)); flyTo(null, null, 1700); }
+      if (!still) orb.az = HOME.az - 0.75; var h0 = homeAt(); pos.copy(h0.p); quat.copy(h0.q); fov = h0.f; orb.az = HOME.az;
+      if (!still) flyTo(null, null, 1900);
       requestAnimationFrame(frame); var other = second().then(function(){ dirty = 3; }).catch(function(){});
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ dirty = 3; });
       return { night: function(){ return !!wantNight; }, setNight: function(n){ other.then(function(){ applyNight(n); }); wantNight = n ? 1 : 0; dirty = 3; }, hover: setHover, wake: function(){ focus = null; fl8 = null; dirty = 3; resize(); }, home: function(){ flyTo(null); }, fly: function(k, done){ setHover(null); flyTo(k, done); } };
