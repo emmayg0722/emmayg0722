@@ -91,31 +91,53 @@ AI_WORDS = re.compile(
 )
 
 
+# Only these newsrooms and official sources may appear in the brief. Social posts, forums and personal blogs may not.
+TRUSTED = (
+    "reuters.com", "apnews.com", "bbc.com", "bbc.co.uk", "ft.com", "bloomberg.com", "nytimes.com", "wsj.com",
+    "washingtonpost.com", "economist.com", "theguardian.com", "cnbc.com", "axios.com", "theverge.com",
+    "techcrunch.com", "arstechnica.com", "wired.com", "technologyreview.com", "spectrum.ieee.org", "nature.com",
+    "science.org", "openai.com", "anthropic.com", "blog.google", "deepmind.google", "ai.meta.com", "mistral.ai",
+    "blogs.microsoft.com", "azure.microsoft.com", "news.microsoft.com", "github.blog", "nist.gov", "europa.eu", "gov.uk",
+)
+
+
+def trusted(host):
+    host = host.lower().split(":")[0]
+    return any(host == d or host.endswith("." + d) for d in TRUSTED) and not host.startswith(("community.", "forum."))
+
+
 def fetch_stories():
-    since = int(time.time()) - 36 * 3600
-    url = (
-        "https://hn.algolia.com/api/v1/search?tags=story&hitsPerPage=100"
-        f"&numericFilters=created_at_i>{since},points>40"
-    )
-    hits = json.loads(http_get(url))["hits"]
+    """Today's AI stories from trusted sources. On a quiet day, look back up to a week."""
     stories = []
-    for h in hits:
-        title = (h.get("title") or "").strip()
-        if not title or not AI_WORDS.search(title):
-            continue
-        link = h.get("url") or f"https://news.ycombinator.com/item?id={h['objectID']}"
-        stories.append(
-            {
-                "id": str(len(stories) + 1),
-                "title": title,
-                "url": link,
-                "points": h.get("points") or 0,
-                "comments": h.get("num_comments") or 0,
-                "source": urllib.parse.urlparse(link).netloc.replace("www.", ""),
-            }
+    for hours, points in ((36, 20), (72, 20), (168, 20)):
+        since = int(time.time()) - hours * 3600
+        url = (
+            "https://hn.algolia.com/api/v1/search?tags=story&hitsPerPage=1000"
+            f"&numericFilters=created_at_i>{since},points>{points}"
         )
+        stories = []
+        for h in json.loads(http_get(url))["hits"]:
+            title, link = (h.get("title") or "").strip(), h.get("url") or ""
+            host = urllib.parse.urlparse(link).hostname or ""
+            if not title or not AI_WORDS.search(title) or not trusted(host):
+                continue
+            stories.append(
+                {
+                    "id": "",
+                    "title": title,
+                    "url": link,
+                    "points": h.get("points") or 0,
+                    "comments": h.get("num_comments") or 0,
+                    "source": host.replace("www.", ""),
+                }
+            )
+        if len(stories) >= 3:
+            break
     stories.sort(key=lambda s: s["points"], reverse=True)
-    return stories[:12]
+    stories = stories[:12]
+    for n, s in enumerate(stories, 1):
+        s["id"] = str(n)
+    return stories
 
 
 BRIEF_SYSTEM = (
@@ -135,7 +157,7 @@ def make_brief():
         f"[{s['id']}] {s['title']} ({s['source']}, {s['points']} points)" for s in stories
     )
     prompt = (
-        "Here are today's most discussed AI stories on Hacker News:\n\n"
+        "Here are recent AI stories from trusted news and official sources:\n\n"
         f"{listing}\n\n"
         "Pick the 3 to 5 stories that matter most for people building or governing AI "
         "products. Return JSON shaped exactly like this:\n"
