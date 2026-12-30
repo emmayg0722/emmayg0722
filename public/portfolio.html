@@ -1489,6 +1489,8 @@ button.vm-widget:active{transform:scale(.98)}.vm-widget:focus-visible,.vm-widget
 .vm-mini .ms-vol{margin:0;padding:0;width:112px}.vm-room.away .vm-mini{opacity:0;visibility:hidden}
 @media (max-width:720px){.vm-dock{gap:9px!important}.mw-music .mw-body{display:block}.ms-now{align-items:center;text-align:center;padding-top:28px}.ms-now>img{width:min(62vw,260px)}.ms-t{width:100%}.ms-vol,.vm-mini .ms-vol{display:none}.ms-list{min-height:0}
 .vm-mini{left:12px;bottom:18px;gap:4px;padding-right:6px}.vm-mini .w{min-width:0;margin:0 2px 0 6px}.vm-mini small{display:none}.vm-mini .w b{font-size:13px}}
+
+.vm-tags li{transition:opacity .2s}.vm-tags li.off:not(:focus-within){opacity:0}.vm-tags li.off:not(:focus-within) button{pointer-events:none}.vm-room.flat .vm-tags li.off{opacity:1}
 </style>
 </head>
 <body>
@@ -5990,7 +5992,7 @@ window.unclash = function(boxes, x, y, w, h){
   /* The 3D room. It was modelled and lit in Blender (Cycles), then the light was baked into one texture for
      day and one for evening, so the browser only has to show it. Geometry: one gzipped file, positions in
      1/4000 m, back wall at z -3.2, left wall at x -4. The furniture list and screens are in ROOM. */
-  var ROOM = {"v":168075,"i":544590,"g":[["",0,402453],["window",402453,3894],["laptop",406347,19311],["board",425658,1347],["shelf",427005,56058],["tv",483063,19701],["sofa",502764,35880],["phone",538644,1731],["speaker",540375,4215]],"s":{"laptop":[[-2.844,0.8347,-2.7109],[-2.256,0.8347,-2.7109],[-2.256,1.1857,-2.8182],[-2.844,1.1857,-2.8182]],"board":[[-3.22,1.54,-3.1515],[-1.68,1.54,-3.1515],[-1.68,2.46,-3.1515],[-3.22,2.46,-3.1515]],"tv":[[-3.9065,0.9875,1.075],[-3.9065,0.9875,-0.835],[-3.9065,2.0625,-0.835],[-3.9065,2.0625,1.075]],"photo":[[-3.9675,1.71,-1.51],[-3.9675,1.71,-1.93],[-3.9675,2.23,-1.93],[-3.9675,2.23,-1.51]],"phone":[[1.7604,0.4577,-0.1659],[1.8451,0.4577,-0.2264],[1.8066,0.6716,-0.2802],[1.722,0.6716,-0.2198]]}};
+  var ROOM = {"v":168017,"i":544428,"g":[["",0,402453],["window",402453,3894],["laptop",406347,19311],["board",425658,1347],["shelf",427005,56058],["tv",483063,19701],["sofa",502764,35718],["phone",538482,1731],["speaker",540213,4215]],"s":{"laptop":[[-2.844,0.8347,-2.7109],[-2.256,0.8347,-2.7109],[-2.256,1.1857,-2.8182],[-2.844,1.1857,-2.8182]],"board":[[-3.22,1.54,-3.1515],[-1.68,1.54,-3.1515],[-1.68,2.46,-3.1515],[-3.22,2.46,-3.1515]],"tv":[[-3.9065,0.9875,1.075],[-3.9065,0.9875,-0.835],[-3.9065,2.0625,-0.835],[-3.9065,2.0625,1.075]],"photo":[[-3.9675,1.71,-1.51],[-3.9675,1.71,-1.93],[-3.9675,2.23,-1.93],[-3.9675,2.23,-1.51]],"phone":[[1.7604,0.4577,-0.1659],[1.8451,0.4577,-0.2264],[1.8066,0.6716,-0.2802],[1.722,0.6716,-0.2198]]}};
   function buildRoom(T, host, things, o){
     var canvas = document.createElement('canvas'); canvas.setAttribute('aria-hidden', 'true');
     var gl = new T.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true }), phone = o.small.matches;
@@ -6028,7 +6030,7 @@ window.unclash = function(boxes, x, y, w, h){
     function outside(){
       return Promise.all([tex('outside-day.webp'), tex('outside-night.webp')]).then(function(t){
         var g = new T.PlaneGeometry(2.5, 1.75), mat = shader({ tA: { value: t[0] }, tB: { value: t[1] }, uHot: hotOf('window') },
-          'uniform sampler2D tA, tB; uniform float uHot; void main(){ vec3 d = vP - cameraPosition; vec3 h = vP + d * (2.6 / -d.z); vec2 u = clamp((h.xy - vec2(0.95, 1.12)) / vec2(5.6, 3.85) + 0.5, 0.002, 0.998); vec3 c = mix(texture2D(tA, u).rgb * 1.04, texture2D(tB, u).rgb * 1.15, uNight); float s = smoothstep(0.42, 0.44, fract((vUv.x + vUv.y * 0.6) * 1.35)) * (1.0 - smoothstep(0.56, 0.58, fract((vUv.x + vUv.y * 0.6) * 1.35))); c += s * mix(0.05, 0.025, uNight); gl_FragColor = vec4(c + (1.0 - c) * c * uHot, 1.0); }');
+          'uniform sampler2D tA, tB; uniform float uHot; void main(){ vec3 d = vP - cameraPosition; vec3 h = vP + d * (2.6 / -d.z); vec2 u = clamp((h.xy - vec2(1.5, 2.42)) / vec2(4.7, 3.23) + 0.5, 0.002, 0.998); vec3 c = mix(texture2D(tA, u).rgb * 1.04, texture2D(tB, u).rgb * 1.15, uNight); float s = smoothstep(0.42, 0.44, fract((vUv.x + vUv.y * 0.6) * 1.35)) * (1.0 - smoothstep(0.56, 0.58, fract((vUv.x + vUv.y * 0.6) * 1.35))); c += s * mix(0.05, 0.025, uNight); gl_FragColor = vec4(c + (1.0 - c) * c * uHot, 1.0); }');
         var x = new T.Mesh(g, mat); x.position.set(2.2, 2.125, -3.36); x.userData.k = 'window'; scene.add(x);
       });
     }
@@ -6040,6 +6042,16 @@ window.unclash = function(boxes, x, y, w, h){
       var g = new T.PlaneGeometry(17, 13), mat = shader({}, 'void main(){ vec2 p = (vUv - 0.5) * vec2(17.0, 13.0); vec2 d = max(abs(p) - vec2(3.7, 2.35), 0.0); float a = exp(-dot(d, d) * 1.1); gl_FragColor = vec4(mix(vec3(0.23, 0.24, 0.22), vec3(0.0, 0.01, 0.05), uNight), a * mix(0.34, 0.6, uNight)); }');
       mat.transparent = true; mat.depthWrite = false; var x = new T.Mesh(g, mat); x.rotation.x = -Math.PI / 2; x.position.set(0, -0.22, -0.4); x.renderOrder = -1; scene.add(x);
     }
+    /* the ceiling is only there when you stand under it */
+    function ceiling(){
+      var g = new T.PlaneGeometry(8.2, 5.6), mat = shader({}, 'void main(){ vec2 w = vec2(vP.x, vP.z); float far = smoothstep(-4.2, 4.2, vP.x) * 0.5 + smoothstep(3.0, -3.4, vP.z) * 0.5; vec3 d = mix(vec3(0.80, 0.80, 0.775), vec3(0.905, 0.90, 0.88), far); float lamp = exp(-dot(w - vec2(3.4, -1.2), w - vec2(3.4, -1.2)) * 0.32), sh = exp(-dot(w - vec2(-0.4, -2.9), w - vec2(-0.4, -2.9)) * 0.7); vec3 n = vec3(0.20, 0.19, 0.225) + vec3(0.36, 0.23, 0.10) * lamp + vec3(0.13, 0.08, 0.03) * sh; gl_FragColor = vec4(mix(d, n, uNight), 1.0); }');
+      mat.side = T.FrontSide; var x = new T.Mesh(g, mat); x.rotation.x = Math.PI / 2; x.position.set(0, 3.5, -0.45); scene.add(x);
+      /* the two walls behind you, seen only from the inside */
+      [[5.42, 3.96, -0.5, -Math.PI / 2], [8.06, 0, 2.1, Math.PI]].forEach(function(q, k){
+        var m = shader({ uK: { value: k ? 0.95 : 1 } }, 'uniform float uK; void main(){ float low = smoothstep(0.0, 1.1, vP.y); vec3 d = vec3(0.80, 0.785, 0.755) * (0.93 + 0.07 * low) * uK; vec2 c = vec2(vP.z + 1.2, vP.y - 0.9); vec3 n = (vec3(0.25, 0.23, 0.27) + vec3(0.42, 0.27, 0.12) * exp(-dot(c, c) * 0.45) * step(3.9, vP.x)) * uK; float sk = 1.0 - step(0.13, vP.y); gl_FragColor = vec4(mix(d + sk * 0.06, n * (1.0 + sk * 0.25), uNight), 1.0); }');
+        m.side = T.FrontSide; var y = new T.Mesh(new T.PlaneGeometry(q[0], 3.5), m); y.rotation.y = q[3]; y.position.set(q[1], 1.75, q[2]); scene.add(y);
+      });
+    }
     /* an oak edge that closes the thin slit between the floorboards and the plinth */
     function edge(){
       [[8.05, 0.03, 0, 2.158], [0.03, 5.39, 4.008, -0.53]].forEach(function(e, k){ var x = new T.Mesh(new T.BoxGeometry(e[0], 0.022, e[1]), shader({ uK: { value: k ? 0.9 : 1 } }, 'uniform float uK; void main(){ gl_FragColor = vec4(mix(vec3(0.76, 0.61, 0.45), vec3(0.40, 0.29, 0.22), uNight) * uK, 1.0); }')); x.position.set(e[2], -0.0085, e[3]); scene.add(x); });
@@ -6050,15 +6062,19 @@ window.unclash = function(boxes, x, y, w, h){
     function applyNight(n){ wantNight = n ? 1 : 0; if (o.reduce.matches) night.value = wantNight; dirty = 3; }
 
     /* camera: a turn, a tilt and a zoom around the room, or a close-up of one thing */
-    var HOME = { az: 0.72, el: phone ? 0.5 : 0.38, zoom: 1 }, orb = Object.assign({}, HOME), goal = Object.assign({}, HOME), mid = new V(-0.12, phone ? 1.3 : 1.42, -0.55), sway = { x: 0, y: 0, tx: 0, ty: 0 };
+    /* you stand inside, at eye level. az turns your head (more is left), el tilts it down */
+    var EYE = new V(3.62, 1.52, 2.0), WIDE = phone ? 68 : 54, HOME = { az: phone ? 0.8 : 0.8, el: phone ? 0.1 : 0.13, zoom: 1 }, orb = Object.assign({}, HOME), goal = Object.assign({}, HOME), mid = new V(-0.12, phone ? 1.3 : 1.42, -0.55), sway = { x: 0, y: 0, tx: 0, ty: 0 };
     var SPOT = { laptop: [[-2.5, 1.02, -2.6], 0.12, 0.3, 2.5], shelf: [[-0.42, 1.34, -2.9], 0.2, 0.1, 6.2], board: [[-2.45, 2, -3.17], 0.12, 0.06, 4.3], tv: [[-3.9, 1.5, 0.12], 1.28, 0.06, 5.4], sofa: [[2.05, 0.85, -2.3], 0.25, 0.2, 6.4], phone: [[1.8, 0.55, -0.2], 0.5, 0.4, 1.5] };
-    var pos = new V(), look = new V(), shift = 0, fl8 = null, focus = null, W = 1, Hh = 1;
+    var pos = new V(), look = new V(), shift = 0, fov = 26, fl8 = null, focus = null, W = 1, Hh = 1;
     function dir(az, e, d, at){ return new V(Math.sin(az) * Math.cos(e), Math.sin(e), Math.cos(az) * Math.cos(e)).multiplyScalar(d).add(at); }
     function far(){ var a = W / Hh, f = Math.tan(13 * Math.PI / 180); return Math.max(3.5 / f, (a < 0.8 ? 4.5 : 5.5) / (f * a)) / orb.zoom; }
-    function homeAt(){ var c = mid.clone(); return { p: dir(orb.az + sway.x, orb.el + sway.y, far(), c), l: c, s: 0 }; }
-    function spotAt(k){ var s = SPOT[k], l = new V(s[0][0], s[0][1], s[0][2]), a = W / Hh, d = s[3] * (phone ? Math.max(1, 0.9 / a) : Math.max(1, 1.5 / a)); return { p: dir(s[1], s[2], d, l), l: l, s: phone ? 0 : -0.31 }; }
+    function lens(){ return WIDE / orb.zoom; }
+    function homeAt(){ var az = orb.az, p = EYE.clone().add(new V(Math.cos(az), 0, -Math.sin(az)).multiplyScalar(-sway.x * 2.4)); p.y += sway.y * 2; return { p: p, l: dir(az, orb.el, -5, p), s: 0, f: lens() }; }
+    /* keep the open sides of the room behind you */
+    function clampLook(){ var half = Math.atan(Math.tan(WIDE / goal.zoom * Math.PI / 360) * W / Hh), a = -0.06 + half, b = 1.63 - half; if (a > b) a = b = (a + b) / 2; goal.az = Math.max(a, Math.min(b, goal.az)); goal.el = Math.max(-0.12, Math.min(0.42, goal.el)); }
+    function spotAt(k){ var s = SPOT[k], l = new V(s[0][0], s[0][1], s[0][2]), a = W / Hh, d = s[3] * (phone ? Math.max(1, 0.9 / a) : Math.max(1, 1.5 / a)); return { p: dir(s[1], s[2], d, l), l: l, s: phone ? 0 : -0.31, f: 26 }; }
     function target(){ return focus ? spotAt(focus) : homeAt(); }
-    function flyTo(k, done, ms){ focus = k; if (o.reduce.matches){ fl8 = null; dirty = 3; if (done) done(); return; } fl8 = { p: pos.clone(), l: look.clone(), s: shift, t: performance.now(), d: ms || (k ? 1100 : 950), done: done }; }
+    function flyTo(k, done, ms){ focus = k; if (o.reduce.matches){ fl8 = null; dirty = 3; if (done) done(); return; } fl8 = { p: pos.clone(), l: look.clone(), s: shift, f: fov, t: performance.now(), d: ms || (k ? 1100 : 950), done: done }; }
     function ease(u){ return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; }
 
     /* pointing and dragging */
@@ -6071,23 +6087,23 @@ window.unclash = function(boxes, x, y, w, h){
       if (focus) return;
       if (pts[e.pointerId]) pts[e.pointerId] = e; var ids = Object.keys(pts);
       if (ids.length === 2){ var d = Math.hypot(pts[ids[0]].clientX - pts[ids[1]].clientX, pts[ids[0]].clientY - pts[ids[1]].clientY); if (pinch) zoomBy(d / pinch); pinch = d; return; }
-      if (drag && ids.length === 1){ var dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 6) drag.far = true; if (drag.far){ goal.az = Math.max(0.16, Math.min(1.26, drag.az - dx * 0.0036)); goal.el = Math.max(0.14, Math.min(0.78, drag.el + dy * 0.003)); setHover(null); } return; }
+      if (drag && ids.length === 1){ var dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 6) drag.far = true; if (drag.far){ var turn = lens() * Math.PI / 180 / Hh; goal.az = drag.az + dx * turn; goal.el = drag.el - dy * turn; clampLook(); setHover(null); } return; }
       if (e.pointerType !== 'mouse') return;
       if (!o.reduce.matches){ sway.tx = -(e.clientX / W - 0.5) * 0.07; sway.ty = (e.clientY / Hh - 0.5) * 0.04; }
       if (performance.now() - lastPick > 40){ lastPick = performance.now(); setHover(hit(e)); }
     });
     function up(e){ var was = drag; delete pts[e.pointerId]; if (!Object.keys(pts).length) drag = null; else if (drag) drag.far = true; if (e.type === 'pointerup' && was && !was.far && !focus){ var k = hit(e); if (k) o.pick(k); } }
     canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up); canvas.addEventListener('pointerleave', function(){ if (!drag) setHover(null); });
-    function zoomBy(f){ goal.zoom = Math.max(0.9, Math.min(2.4, goal.zoom * f)); }
+    function zoomBy(f){ goal.zoom = Math.max(1, Math.min(2.4, goal.zoom * f)); clampLook(); }
     canvas.addEventListener('wheel', function(e){ e.preventDefault(); if (!focus) zoomBy(Math.exp(-e.deltaY * 0.0012)); }, { passive: false });
 
     /* labels follow their thing */
-    var ANCH = { laptop: [-2.55, 1.28, -2.7], shelf: [-0.42, 2.86, -2.8], board: [-2.45, 2.56, -3.15], tv: [-3.9, 2.12, 0.12], sofa: [2.2, 1.0, -2.6], phone: [1.8, 0.74, -0.2], speaker: [-3.5, 1.36, -1.36], window: [2.2, 3.06, -3.15] };
+    var ANCH = { laptop: [-2.55, 1.28, -2.7], shelf: [-0.42, 2.86, -2.8], board: [-2.45, 2.56, -3.15], tv: [-3.9, 2.12, 0.12], sofa: [2.2, 1.0, -2.6], phone: [1.8, 0.74, -0.2], speaker: [-3.5, 1.36, -1.36], window: [2.2, 2.5, -3.15] };
     var v = new V(), order = things.slice().sort(function(a, b){ return ANCH[b.k][1] - ANCH[a.k][1]; }); /* highest first, so labels only ever slide down a little */
     function tags(){
-      var boxes = []; order.forEach(function(t){ var a = ANCH[t.k]; v.set(a[0], a[1], a[2]).project(cam); var w = t.li.offsetWidth, h = t.li.offsetHeight, x = Math.max(w / 2 + 8, Math.min(W - w / 2 - 8, (v.x * 0.5 + 0.5) * W)), y = window.unclash(boxes, x, (-v.y * 0.5 + 0.5) * Hh - h / 2, w, h); t.li.style.transform = 'translate(' + (x - w / 2).toFixed(1) + 'px,' + (y - h / 2).toFixed(1) + 'px)'; });
+      var boxes = []; order.forEach(function(t){ var a = ANCH[t.k]; v.set(a[0], a[1], a[2]).project(cam); t.li.classList.toggle('off', v.z > 1 || Math.abs(v.x) > 1.02 || Math.abs(v.y) > 1.02); var w = t.li.offsetWidth, h = t.li.offsetHeight, x = Math.max(w / 2 + 8, Math.min(W - w / 2 - 8, (v.x * 0.5 + 0.5) * W)), y = window.unclash(boxes, x, (-v.y * 0.5 + 0.5) * Hh - h / 2, w, h); t.li.style.transform = 'translate(' + (x - w / 2).toFixed(1) + 'px,' + (y - h / 2).toFixed(1) + 'px)'; });
     }
-    function resize(){ var w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; W = w; Hh = h; gl.setSize(w, h, false); cam.aspect = w / h; dirty = 3; }
+    function resize(){ var w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; W = w; Hh = h; gl.setSize(w, h, false); cam.aspect = w / h; clampLook(); orb.az = goal.az; dirty = 3; }
 
     var last = 0;
     function frame(now){
@@ -6098,20 +6114,20 @@ window.unclash = function(boxes, x, y, w, h){
       if (Math.abs(wantNight - night.value) > 0.002){ night.value += Math.sign(wantNight - night.value) * Math.min(Math.abs(wantNight - night.value), dt * 1.3); mv = true; } else night.value = wantNight;
       for (var h in hots){ var on = !focus && h && h === hov ? 0.55 : 0, d = on - hots[h].value; if (Math.abs(d) > 0.004){ hots[h].value += d * k; mv = true; } }
       var t = target();
-      if (fl8){ var u = Math.min(1, (now - fl8.t) / fl8.d), e = ease(Math.max(0, u)); pos.lerpVectors(fl8.p, t.p, e); look.lerpVectors(fl8.l, t.l, e); shift = fl8.s + (t.s - fl8.s) * e; mv = true; if (u >= 1){ var done = fl8.done; fl8 = null; if (done) done(); } }
-      else { pos.copy(t.p); look.copy(t.l); shift = t.s; }
+      if (fl8){ var u = Math.min(1, (now - fl8.t) / fl8.d), e = ease(Math.max(0, u)); pos.lerpVectors(fl8.p, t.p, e); look.lerpVectors(fl8.l, t.l, e); shift = fl8.s + (t.s - fl8.s) * e; fov = fl8.f + (t.f - fl8.f) * e; mv = true; if (u >= 1){ var done = fl8.done; fl8 = null; if (done) done(); } }
+      else { pos.copy(t.p); look.copy(t.l); shift = t.s; fov = t.f; }
       if (mv) dirty = Math.max(dirty, 1);
       var idle = live.length && !focus && now - last > 40; /* steam only: about 24 frames a second, none while you read */
       if (!dirty && !idle) return; last = now; if (dirty) dirty--; clock.value = now / 1000;
-      cam.position.copy(pos); cam.lookAt(look); if (Math.abs(shift) > 0.001) cam.setViewOffset(W, Hh, shift * W, 0, W, Hh); else cam.clearViewOffset(); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+      cam.position.copy(pos); cam.lookAt(look); cam.fov = fov; if (Math.abs(shift) > 0.001) cam.setViewOffset(W, Hh, shift * W, 0, W, Hh); else cam.clearViewOffset(); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
       gl.render(scene, cam); if (!focus) tags();
     }
 
     return Promise.all([geometry, first, outside(), screen('tv', 'tv.webp', 'tv', [1, 1, 1], [0.94, 0.94, 0.96]), screen('laptop', 'laptop.webp', 'laptop', [1, 1, 1], [0.96, 0.96, 0.98]), screen('phone', 'phone.webp', 'phone', [1, 1, 1], [0.95, 0.95, 0.97]), screen('board', 'board.webp', 'board', [0.95, 0.95, 0.96], [0.36, 0.42, 0.6]), screen('photo', 'photo.webp', 'sofa', [0.93, 0.93, 0.95], [0.34, 0.36, 0.5])]).then(function(){
-      host.insertBefore(canvas, host.firstChild); ground(); edge(); if (!o.reduce.matches) steam();
+      host.insertBefore(canvas, host.firstChild); ground(); edge(); ceiling(); if (!o.reduce.matches) steam();
       new ResizeObserver(resize).observe(canvas); resize(); night.value = wantNight = startNight ? 1 : 0;
-      var h0 = homeAt(); pos.copy(h0.p); look.copy(h0.l);
-      if (!o.reduce.matches){ pos.copy(dir(HOME.az + 0.3, HOME.el + 0.16, far() * 1.16, mid)); flyTo(null, null, 1700); }
+      var h0 = homeAt(); pos.copy(h0.p); look.copy(h0.l); fov = h0.f;
+      if (!o.reduce.matches){ fov = 46; pos.set(6.4, 2.5, 4.6); look.copy(mid); flyTo(null, null, 1900); }
       requestAnimationFrame(frame); var other = second().then(function(){ dirty = 3; }).catch(function(){});
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ dirty = 3; });
       return { night: function(){ return !!wantNight; }, setNight: function(n){ other.then(function(){ applyNight(n); }); wantNight = n ? 1 : 0; dirty = 3; }, hover: setHover, wake: function(){ focus = null; fl8 = null; dirty = 3; resize(); }, home: function(){ flyTo(null); }, fly: function(k, done){ setHover(null); flyTo(k, done); } };
