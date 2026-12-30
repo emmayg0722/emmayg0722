@@ -5996,7 +5996,7 @@ window.unclash = function(boxes, x, y, w, h){
   /* The 3D room. It was modelled and lit in Blender (Cycles), then the light was baked into one texture for
      day and one for evening, so the browser only has to show it. Geometry: one gzipped file, positions in
      1/4000 m, back wall at z -3.2, left wall at x -4. The furniture list and screens are in ROOM. */
-  var ROOM = {"v":183444,"i":611874,"g":[["",0,433323],["window",433323,3321],["laptop",436644,18867],["board",455511,1197],["shelf",456708,55797],["tv",512505,16752],["sofa",529257,32331],["phone",561588,1770],["speaker",563358,4179],["cat",567537,44337]],"s":{"laptop":[[-2.844,0.8347,-2.7109],[-2.256,0.8347,-2.7109],[-2.256,1.1857,-2.8182],[-2.844,1.1857,-2.8182]],"board":[[-3.22,1.54,-3.1515],[-1.68,1.54,-3.1515],[-1.68,2.46,-3.1515],[-3.22,2.46,-3.1515]],"tv":[[-3.9065,0.9875,1.075],[-3.9065,0.9875,-0.835],[-3.9065,2.0625,-0.835],[-3.9065,2.0625,1.075]],"photo":[[-3.9675,1.71,-1.51],[-3.9675,1.71,-1.93],[-3.9675,2.23,-1.93],[-3.9675,2.23,-1.51]],"phone":[[1.7604,0.4577,-0.1659],[1.8451,0.4577,-0.2264],[1.8066,0.6716,-0.2802],[1.722,0.6716,-0.2198]]}};
+  var ROOM = {"v":172449,"i":567531,"g":[["",0,433647],["window",433647,3321],["laptop",436968,18867],["board",455835,1197],["shelf",457032,55797],["tv",512829,16752],["sofa",529581,32001],["phone",561582,1770],["speaker",563352,4179]],"s":{"laptop":[[-2.844,0.8347,-2.7109],[-2.256,0.8347,-2.7109],[-2.256,1.1857,-2.8182],[-2.844,1.1857,-2.8182]],"board":[[-3.22,1.54,-3.1515],[-1.68,1.54,-3.1515],[-1.68,2.46,-3.1515],[-3.22,2.46,-3.1515]],"tv":[[-3.9065,0.9875,1.075],[-3.9065,0.9875,-0.835],[-3.9065,2.0625,-0.835],[-3.9065,2.0625,1.075]],"phone":[[1.7604,0.4577,-0.1659],[1.8451,0.4577,-0.2264],[1.8066,0.6716,-0.2802],[1.722,0.6716,-0.2198]]}};
   function buildRoom(T, host, things, o){
     var canvas = document.createElement('canvas'); canvas.setAttribute('aria-hidden', 'true');
     var gl = new T.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true }), phone = o.small.matches;
@@ -6015,8 +6015,7 @@ window.unclash = function(boxes, x, y, w, h){
       'float g = 0.6 + 0.4 * sin(uT * 0.23 + p.x * 0.5); vec3 q = p * vec3(5.0, 3.0, 5.0);' +
       'p += an.x * g * vec3(sin(uT * 1.1 + q.x + q.y) * 0.011 + sin(uT * 2.3 + q.z * 2.0) * 0.004, sin(uT * 1.5 + q.x * 1.7 + q.z) * 0.008, cos(uT * 0.9 + q.z + q.y) * 0.011);' +
       'p.z += an.y * (sin(uT * 0.7 + p.x * 4.0) * 0.5 + 0.5) * 0.075 * g; p.x += an.y * sin(uT * 0.55 + p.y * 1.4) * 0.018;';
-    var MOVE = { cat: 'float b = sin(uT * 1.45); b = b * 0.5 + 0.5; b *= b; vec2 c = p.xz - vec2(0.98, 0.62); p.y += (p.y - 0.14) * 0.055 * b; p.xz += c * 0.018 * b;',
-      speaker: 'vec2 c = vec2(-0.1197, 0.9928); vec3 w = p - vec3(-3.462, 0.40, -1.339); float a = length(vec2(dot(w.xz, c), w.y)); p.x += uBeat * 0.012 * (1.0 - smoothstep(0.05, 0.145, a)) * step(-0.12, w.x);' };
+    var MOVE = { speaker: 'vec2 c = vec2(-0.1197, 0.9928); vec3 w = p - vec3(-3.462, 0.40, -1.339); float a = length(vec2(dot(w.xz, c), w.y)); p.x += uBeat * 0.012 * (1.0 - smoothstep(0.05, 0.145, a)) * step(-0.12, w.x);' };
     var LIT = 'uniform sampler2D tA, tB; uniform float uHot; void main(){ vec3 c = mix(texture2D(tA, vUv).rgb, texture2D(tB, vUv).rgb, uNight); c += (1.0 - c) * c * uHot; gl_FragColor = vec4(c, 1.0); }';
     function hotOf(k){ return hots[k] = hots[k] || { value: 0 }; }
 
@@ -6025,7 +6024,7 @@ window.unclash = function(boxes, x, y, w, h){
       var pos = new T.BufferAttribute(q, 3), uv = new T.BufferAttribute(new Uint16Array(buf, n * 6, n * 2), 2, true), an = new T.BufferAttribute(new Uint8Array(buf, n * 10, n * 2), 2, true), idx = new Uint32Array(buf, Math.ceil(n * 12 / 4) * 4, ROOM.i);
       ROOM.g.forEach(function(g){
         var b = new T.BufferGeometry(); b.setAttribute('position', pos); b.setAttribute('uv', uv); b.setAttribute('an', an); var part = idx.slice(g[1], g[1] + g[2]), bx = new T.Box3(), pt = new T.Vector3(), j; b.setIndex(new T.BufferAttribute(part, 1)); for (j = 0; j < part.length; j++) bx.expandByPoint(pt.fromArray(q, part[j] * 3)); b.boundingBox = bx.expandByScalar(0.08); b.boundingSphere = bx.getBoundingSphere(new T.Sphere());
-        var u = { tA: light.a, tB: light.b, uHot: hotOf(g[0]), uT: clock, uBeat: beat }, x = new T.Mesh(b, shader(u, LIT, BREEZE + (MOVE[g[0]] || '') + ' vP = p; gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0); }')); x.userData.k = g[0] === 'cat' ? '' : g[0]; scene.add(x); meshes[g[0]] = x;
+        var u = { tA: light.a, tB: light.b, uHot: hotOf(g[0]), uT: clock, uBeat: beat }, x = new T.Mesh(b, shader(u, LIT, BREEZE + (MOVE[g[0]] || '') + ' vP = p; gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0); }')); x.userData.k = g[0]; scene.add(x); meshes[g[0]] = x;
       });
     });
     /* screens and pictures: x, y = how bright they are by day and in the evening */
@@ -6164,7 +6163,7 @@ window.unclash = function(boxes, x, y, w, h){
       gl.render(scene, cam); if (!focus) tags(soft);
     }
 
-    return Promise.all([geometry, first, outside(), screen('tv', 'tv.webp', 'tv', [1, 1, 1], [0.94, 0.94, 0.96], 'uniform sampler2D tS; uniform vec3 uA, uB; uniform float uHot, uT; void main(){ vec3 c = texture2D(tS, vUv).rgb * mix(uA, uB, uNight); float x = fract(uT / 9.0) * 3.0 - 0.6, g = exp(-pow((vUv.x + vUv.y * 0.35 - x) * 5.0, 2.0)); c += g * 0.10 * vec3(0.7, 0.85, 1.0); gl_FragColor = vec4(c + (1.0 - c) * c * uHot * 0.6, 1.0); }', { uT: clock }), screen('laptop', 'laptop.webp', 'laptop', [1, 1, 1], [0.96, 0.96, 0.98]), screen('phone', 'phone.webp', 'phone', [1, 1, 1], [0.95, 0.95, 0.97]), screen('board', 'board.webp', 'board', [0.95, 0.95, 0.96], [0.36, 0.42, 0.6]), screen('photo', 'photo.webp', 'sofa', [0.93, 0.93, 0.95], [0.34, 0.36, 0.5])]).then(function(){
+    return Promise.all([geometry, first, outside(), screen('tv', 'tv.webp', 'tv', [1, 1, 1], [0.94, 0.94, 0.96], 'uniform sampler2D tS; uniform vec3 uA, uB; uniform float uHot, uT; void main(){ vec3 c = texture2D(tS, vUv).rgb * mix(uA, uB, uNight); float x = fract(uT / 9.0) * 3.0 - 0.6, g = exp(-pow((vUv.x + vUv.y * 0.35 - x) * 5.0, 2.0)); c += g * 0.10 * vec3(0.7, 0.85, 1.0); gl_FragColor = vec4(c + (1.0 - c) * c * uHot * 0.6, 1.0); }', { uT: clock }), screen('laptop', 'laptop.webp', 'laptop', [1, 1, 1], [0.96, 0.96, 0.98]), screen('phone', 'phone.webp', 'phone', [1, 1, 1], [0.95, 0.95, 0.97]), screen('board', 'board.webp', 'board', [0.95, 0.95, 0.96], [0.36, 0.42, 0.6])]).then(function(){
       host.insertBefore(canvas, host.firstChild); wallClock(); if (!still){ steam(); motes(); }
       new ResizeObserver(resize).observe(canvas); resize(); night.value = wantNight = startNight ? 1 : 0;
       if (!still) orb.az = HOME.az - 0.75; var h0 = homeAt(); pos.copy(h0.p); quat.copy(h0.q); fov = h0.f; orb.az = HOME.az;
