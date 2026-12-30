@@ -3544,7 +3544,7 @@ const projects=[
 {cat:'App Store',icon:'☯️',title:'Yazel',slug:'yazel',desc:'A Fengshui, BaZi, and Zodiac guidance app that turns birth info and daily timing into simple environment-energy and destiny insights.',tags:['Fengshui','BaZi','Zodiac'],logic:'User enters birth profile and checks Fengshui, BaZi, or Zodiac tabs to receive daily, weekly, and monthly guidance with clear explanations.'},
 {cat:'App Store',icon:'💧',title:'Sofie',slug:'sofie',desc:'A beautiful daily intake diary for water, food, and supplements — focused on personal tracking, not medical diagnosis.',tags:['Health diary','Water','Supplements'],logic:'User logs intake through quick actions, photo/voice/text notes, and manual supplement entries; the app keeps a clean daily history.'},
 {cat:'App Store',icon:'📄',title:'Peter',slug:'peter',desc:'A minimal local PDF editor for scanning, uploading, deleting pages, reordering pages, rotating, renaming, merging, and exporting PDFs.',tags:['PDF','Local-first','Utility'],logic:'User imports or scans PDFs, edits pages locally on device, then exports or shares the final file without sending documents to an external backend.'},
-{cat:'App Store',icon:'🕵️',title:'Andreas',slug:'andreas',desc:'A party game for finding the undercover player through hidden roles, word prompts, discussion, voting, and reveal rounds.',tags:['Party game','Undercover','Multiplayer'],logic:'Players receive hidden words or roles, discuss without revealing too much, vote out suspects, and continue until the undercover side or citizens win.'}
+{cat:'App Store',icon:'🕵️',title:'Andreas',slug:'andreas',desc:'A party game where everyone gets a secret word and someone is bluffing. Play face to face on one phone, online by voice or text, or solve detective cases alone or as a team. In English and Chinese.',tags:['Party game','Online voice and text','Detective cases'],logic:'Players give one clue each, talk it over and vote out the undercover player. In the detective game they read reports, receipts and letters, compare notes and agree on what really happened.'}
 ];
 const playbooks=[
  {
@@ -4364,18 +4364,27 @@ const appLegalProfiles={
   faq:[['Are my documents uploaded anywhere?','No. Peter edits your PDFs on your device. A file only leaves your device when you export or share it yourself.'],['Why does Peter ask for the camera?','Only to scan paper documents. You can say no and still import PDFs from Files.']]
  },
  andreas:{
-  name:'Andreas', kind:'a party game about finding the undercover player',
-  about:'Andreas is a party game. Players get hidden words or roles, talk without giving too much away, vote out suspects, and play until the undercover side or the citizens win.',
+  name:'Andreas', kind:'a party game about finding the undercover player', date:'30 December 2026',
+  about:'Andreas is a party game with three ways to play. Face to face, friends pass one phone around. Online, everyone joins a room with their own phone and gives clues by voice or text. In the detective game, you read a case file and solve it alone or as a team.',
   purpose:'The app is intended for entertainment with friends.',
-  local:['Player names or nicknames you type in for a game','Game settings, word choices and round history','Your app settings','Whether extra word packs or Pro features have been unlocked'],
-  sensitive:'Player names stay on the device used for the game. First names or nicknames are enough.',
+  local:['Player names or nicknames you type in for a game','Game settings, words and the state of a face to face game','Your progress in detective cases you play alone','Your language and app settings','Whether extra word packs or Pro features have been unlocked'],
+  sensitive:'First names or nicknames are enough. A face to face game and a detective case you play alone stay on the device.',
+  uses:['name','microphone'],
+  perms:[['Microphone','to talk to the other players in an online game']],
+  online:{
+   what:['The name or nickname you enter, which everyone in the room can see','Your voice, while your microphone is on and it is your turn to talk','The clues and messages you type, your votes, and the notes and answers you share in a detective team','A random number that lets your phone return to its seat if the connection drops'],
+   text:['Rooms are private. Only people who have the room code or the invite link can join.','Voice is passed on live to the other players in the room. It is not recorded or stored.','Messages and game progress are kept only in the server’s memory while the room is open. They are deleted about ten minutes after the last player leaves, or when the server restarts.','The game server runs at a hosting provider that works for '+APP_DEV+'. Like any internet service, it needs technical details such as your IP address to make the connection.','Other players see and hear what you share. Please do not share private information in a room.'],
+   report:'If you report a player, your own mail app opens a draft with the room code, the player’s name and their last messages. Nothing is sent until you send that email yourself.'
+  },
+  thirdParty:'The app may load a font for Chinese text from Google Fonts. Google then receives the usual technical details of an internet request, such as your IP address, under its own privacy policy.',
   iap:'extra word packs or a Pro unlock',
-  notice:['Play kindly',['Andreas is a game of bluffing and guessing. Keep it friendly. The goal is fun, not to embarrass or hurt anyone.','Andreas does not offer betting, cash prizes or rewards of real-world value.']],
-  rules:['To humiliate or exclude other players','With custom words or prompts that are hateful, sexually explicit or abusive'],
-  content:'Andreas stores player names, game settings and round history on the device used for the game. You are responsible for any names, words or prompts you add.',
-  warranty:'Andreas is for entertainment only.',
-  kids:'Andreas is not specifically directed to children. If younger players join, an adult should check that the words and prompts suit them.',
-  faq:[['How do I play?','Each player looks at their word or role in private. Then the group talks, votes and reveals, round by round, until one side wins.'],['Are player names saved?','Only on the device used for the game. Deleting the app removes them.']]
+  notice:['Play kindly',['Andreas is a game of bluffing and guessing. Keep it friendly. The goal is fun, not to embarrass or hurt anyone.','There is no tolerance for hateful, threatening, sexual or abusive messages or speech. You can mute a player at any time and report them to us from the Messages panel.','Andreas does not offer betting, cash prizes or rewards of real-world value.']],
+  rules:['To humiliate or exclude other players','With names, messages or speech that are hateful, sexually explicit or abusive','To record other players without their permission'],
+  content:'Andreas stores player names, game settings and your own detective progress on your device. In an online room, what you say and type is passed on to the other players. You are responsible for the names you enter and for what you say and write.',
+  warranty:'Andreas is for entertainment only. The detective cases are fiction.',
+  kids:'Andreas is not specifically directed to children. If younger players join, an adult should check that the words and cases suit them and that they only share a room code with people they know.',
+  supportNote:'To report a player, include the room code, the player’s name and what happened. Please do not send other sensitive personal information unless it is needed for your request.',
+  faq:[['How do I play?','Everyone looks at their word in private. Then each player gives one clue, the group talks and votes, and the round ends with a reveal. In the detective game, read the case file, take notes and agree on an answer.'],['How do I play online with friends?','Choose Online, open a room and send the invite link or the four letter code. Everyone uses their own phone. You can talk or type, whichever you prefer.'],['Why does Andreas ask for the microphone?','Only so you can talk in an online game. You can say no and type instead.'],['Someone is being rude. What can I do?','Open Messages, then Mute or report a player. Muting works at once and only for you. Reporting opens an email to us, and we read every report.'],['Are my voice and messages saved?','Voice is never recorded. Messages stay in the server’s memory while the room is open and are deleted about ten minutes after the last player leaves.']]
  }
 };
 function appLegalDoc(slug,type){
@@ -4385,13 +4394,14 @@ function appLegalDoc(slug,type){
  const mail='<a href="mailto:'+APP_MAIL+'">'+APP_MAIL+'</a>';
  const link=t=>'<a href="#'+slug+'-'+t+'" onclick="event.preventDefault();openProjectDoc(\''+slug+'\',\''+t+'\',true)">#'+slug+'-'+t+'</a>';
  const dev='<p><strong>'+APP_DEV+'</strong><br>Email: '+mail+'</p>';
- const head=title=>'<article class="legal-doc"><h2>'+title+'</h2><p><strong>Effective date:</strong> '+APP_DOCS_DATE+'</p>';
+ const head=title=>'<article class="legal-doc"><h2>'+title+'</h2><p><strong>Effective date:</strong> '+(a.date||APP_DOCS_DATE)+'</p>';
+ const o=a.online;
  if(type==='support'){
   const qs=(a.faq||[]).concat([
-   ['Does '+n+' collect personal data?',n+' is designed to work on your device. It does not need an account and does not use ads, analytics or tracking.'],
+   ['Does '+n+' collect personal data?',o?n+' does not need an account and does not use ads, analytics or tracking. An online game passes your name, voice and messages to the other players in your room. See the Privacy Policy for details.':n+' is designed to work on your device. It does not need an account and does not use ads, analytics or tracking.'],
    ['How do I restore a purchase?','Open '+n+' and look for Restore Purchase in the settings or purchase screen. Make sure you are signed in with the same Apple Account you used to buy. If it still does not work, contact support.'],
    ['How do I request a refund?','App Store purchases and refunds are handled by Apple. Use Apple’s refund process through your Apple Account purchase history or Apple Support. '+APP_DEV+' cannot issue App Store refunds directly.'],
-   ['How do I delete my data?','Most '+n+' data is stored on your device. Delete the app to remove it. For support emails or privacy requests, contact '+APP_DEV+' at '+mail+'.']
+   ['How do I delete my data?','Most '+n+' data is stored on your device. Delete the app to remove it. '+(o?'Online rooms are deleted by themselves about ten minutes after everyone has left. ':'')+'For support emails or privacy requests, contact '+APP_DEV+' at '+mail+'.']
   ]);
   return '<article class="legal-doc"><h2>'+n+' Support</h2><p class="legal-lead">'+n+' is '+a.kind+' by '+APP_DEV+'. Use this page for support, bug reports, privacy questions, purchase issues and feedback.</p>'
    +'<h3>Contact</h3>'+P('Email: '+mail)+P('When you contact support, please include:')
@@ -4438,18 +4448,19 @@ function appLegalDoc(slug,type){
  const perms=a.perms&&a.perms.length;
  return head('Privacy Policy for '+n)
   +P(n+' is developed and published by '+APP_DEV+'.')
-  +P('This Privacy Policy explains how '+n+' handles information when you use the app. '+n+' is designed to work on your device, and we aim to collect as little information as possible.')
+  +P('This Privacy Policy explains how '+n+' handles information when you use the app. '+(o?'We aim to collect as little information as possible.':n+' is designed to work on your device, and we aim to collect as little information as possible.'))
   +H('Summary')+P(n+' does not require an account.')
   +P(n+' does not collect personal data for advertising, analytics, tracking, profiling or resale.')
   +P(n+' does not use third-party advertising SDKs, third-party analytics SDKs or tracking technologies.')
-  +P(perms?'What you create or enter in the app is stored on your device.':'What you create or enter in the app is stored on your device. '+n+' does not ask for access to your camera, photos, microphone, contacts or location.')
+  +P(o?'What you enter is stored on your device. In an online game, your name, voice and messages also go through our game server to the other players in your room.':perms?'What you create or enter in the app is stored on your device.':'What you create or enter in the app is stored on your device. '+n+' does not ask for access to your camera, photos, microphone, contacts or location.')
   +H('Data Stored on Your Device')+P(n+' stores some information on your device so the app works. This may include:')+UL(a.local)
   +(a.sensitive?P(a.sensitive):'')
-  +P('This information is not sent to '+APP_DEV+', because '+n+' does not use an '+APP_DEV+' backend for these features.')
+  +P(o?'This information stays on your device, except for what you share in an online game, which is described below.':'This information is not sent to '+APP_DEV+', because '+n+' does not use an '+APP_DEV+' backend for these features.')
   +P('Your device may include app data in your own backups, such as iCloud Backup, depending on your settings. Apple handles those backups under its own terms.')
   +P('You can delete this data by deleting the app from your device.')
+  +(o?H('Online Play')+P('When you join an online room, your phone sends these to our game server, which passes them on so the game works:')+UL(o.what)+o.text.map(P).join('')+P(o.report)+P('We use this only to run the game and to look into reports.'):'')
   +(perms?H('Device Access')+P(n+' uses these device features only when you choose to:')+UL(a.perms.map(x=>'<strong>'+x[0]+'</strong>, '+x[1]))+P('iOS asks for your permission first. You can change it at any time in Settings. If you say no, the rest of the app still works.'):'')
-  +H('Information We Do Not Collect')+P(APP_DEV+' does not collect:')+UL(NOT)
+  +H('Information We Do Not Collect')+P((o?'Apart from what is described above, ':'')+APP_DEV+' does not collect:')+UL(NOT)
   +P('We do not sell personal data.')+P('We do not share personal data with advertisers.')+P('We do not track users across apps or websites.')
   +H('In-App Purchases')+P(n+' may offer optional purchases, such as '+a.iap+', through Apple’s In-App Purchase system.')
   +P('Payments are processed by Apple through the App Store. '+APP_DEV+' does not receive your payment card number, bank details, Apple Account password or full payment information.')
@@ -4460,13 +4471,14 @@ function appLegalDoc(slug,type){
   +H('Third-Party Services')+P(n+' does not use third-party advertising networks or analytics services.')
   +P('The app relies on Apple services such as the App Store and StoreKit for distribution and purchases. Apple handles those under its own terms and privacy policy.')
   +(a.thirdParty?P(a.thirdParty):'')
-  +P('If a future version adds cloud features, accounts, analytics, advertising or online play, this policy and the App Store privacy details will be updated before or when those features are released.')
+  +P('If a future version adds cloud features, accounts, analytics'+(o?' or advertising':', advertising or online play')+', this policy and the App Store privacy details will be updated before or when those features are released.')
   +H('Children’s Privacy')+P(a.kids)+P('We do not knowingly collect personal data from children. If you believe a child has sent us personal data by email, contact us and we will delete it.')
   +H('Data Retention')+P('Data on your device stays there until you delete it or delete the app.')
+  +(o?P('Online rooms, with their messages and game progress, are deleted about ten minutes after the last player leaves.'):'')
   +P('Support emails may be kept as long as reasonably needed to answer you, keep support records, resolve disputes, improve the app and meet legal duties. You can ask us to delete them.')
   +H('Your Rights and Choices')+P('Depending on where you live, you may have the right to access, correct, delete, restrict or object to the use of personal data we hold about you.')
-  +P('Because '+n+' has no accounts and keeps app data on your device, you control that data directly. For support emails or other information you sent us, contact us to request access or deletion.')
-  +H('Security')+P('We design '+n+' to collect as little as possible. App data stays on your device unless you share it through your device’s own features.')
+  +P('Because '+n+' has no accounts and keeps '+(o?'saved':'app')+' data on your device, you control that data directly. For support emails or other information you sent us, contact us to request access or deletion.')
+  +H('Security')+P('We design '+n+' to collect as little as possible. '+(o?'Saved data stays on your device, and an online room is deleted after the game.':'App data stays on your device unless you share it through your device’s own features.'))
   +P('No storage or transmission method is completely secure, but avoiding unnecessary data collection keeps the risk low.')
   +H('International Users')+P(n+' may be available in many countries and regions. Support emails you send may be processed in the country where '+APP_DEV+' or its email provider operates.')
   +H('Changes to This Privacy Policy')+P('We may update this Privacy Policy. If we make material changes, we will update the effective date and, where appropriate, tell you in the app or on this website.')
