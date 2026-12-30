@@ -1,25 +1,31 @@
 {
-  "updated": "2026-12-29T13:43:51Z",
+  "updated": "2026-12-30T05:34:36Z",
   "model": "Qwen 2.5 7B",
-  "summary": "Several incidents highlight AI governance and security concerns.",
+  "summary": "Several stories highlight AI transparency, governance, and user concerns.",
   "items": [
     {
-      "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
-      "url": "https://twitter.com/addyosmani/status/2137276318526148657",
-      "source": "twitter.com",
-      "why": "Anthropic engineer confirms issues with Claude Desktop, raising security concerns."
+      "title": "Check if Claude Desktop's hidden device check ran on your computer",
+      "url": "https://github.com/LayoutXML/Umber-Finch-check",
+      "source": "github.com",
+      "why": "Discusses a hidden device check in Claude, raising governance concerns."
     },
     {
-      "title": "Anthropic is stealing researchers' work and banning their accounts?",
-      "url": "https://twitter.com/centendwiz/status/2137249654743941211",
-      "source": "twitter.com",
-      "why": "Allegations of researchers' work theft and account bans by Anthropic."
+      "title": "Why Anthropic is a bad company",
+      "url": "https://osano.ai/words/anthropic-is-evil",
+      "source": "osano.ai",
+      "why": "Critiques Anthropic, potentially impacting AI product trust."
     },
     {
       "title": "Anthropic removes Claude feature that silently scanned your devices",
       "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
       "source": "theverge.com",
-      "why": "Anthropic removes feature that silently scanned users' devices, impacting privacy."
+      "why": "Reports on Anthropic removing a feature that scanned devices without consent."
+    },
+    {
+      "title": "Removing a fraud prevention test from Claude",
+      "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "source": "support.claude.com",
+      "why": "Removes a fraud prevention test from Claude, addressing user concerns."
     }
   ]
 }
