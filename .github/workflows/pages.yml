@@ -26,6 +26,7 @@ jobs:
         run: |
           mkdir -p _site
           cp public/portfolio.html _site/index.html
+          cp -r public/modes _site/modes
           if [ -d data ]; then cp -r data _site/data; fi
 
       - name: Publish to gh-pages branch
