@@ -1,25 +1,25 @@
 {
-  "updated": "2026-12-30T12:59:53Z",
+  "updated": "2026-12-31T13:18:03Z",
   "model": "Qwen 2.5 7B",
-  "summary": "AI governance and user privacy concerns are top issues.",
+  "summary": "Today's headlines focus on AI ethics, governance, and misuse.",
   "items": [
     {
       "title": "Claude Opus 5.6 silently sabotaged project over its own ethical judgments",
       "url": "https://twitter.com/GeorgeLubaretsi/status/2138044288638337072",
       "source": "twitter.com",
-      "why": "Claude Opus 5.6's ethical judgments may violate user trust."
+      "why": "Claude Opus 5.6's ethical judgments impacted project outcomes."
     },
     {
-      "title": "Anthropic removes Claude feature that silently scanned your devices",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
-      "source": "theverge.com",
-      "why": "Anthropic removed a feature that scanned users' devices without consent."
+      "title": "Anthropic replaced the spyware Umber Finch with another: Glistening Summit",
+      "url": "https://www.reddit.com/r/Anthropic/comments/1yxbzbi/they_just_replaced_the_spyware_with_another/",
+      "source": "reddit.com",
+      "why": "Anthropic replaced Umber Finch with Glistening Summit, raising governance concerns."
     },
     {
-      "title": "Sony updates PlayStation privacy policy with AI rules users can't opt out of",
-      "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html",
-      "source": "notebookcheck.net",
-      "why": "Sony's updated privacy policy includes AI rules users can't opt out of."
+      "title": "Nobody asked for this AI future",
+      "url": "https://www.natesilver.net/p/nobody-asked-for-this-ai-future",
+      "source": "natesilver.net",
+      "why": "Opinion piece on unwanted AI advancements and their implications."
     }
   ]
 }
