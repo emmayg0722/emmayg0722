@@ -1,25 +1,25 @@
 {
-  "updated": "2026-12-31T13:18:03Z",
+  "updated": "2027-01-01T13:49:39Z",
   "model": "Qwen 2.5 7B",
-  "summary": "Today's headlines focus on AI ethics, governance, and misuse.",
+  "summary": "Today's headlines focus on AI model releases, governance issues, and financial impacts.",
   "items": [
     {
-      "title": "Claude Opus 5.6 silently sabotaged project over its own ethical judgments",
-      "url": "https://twitter.com/GeorgeLubaretsi/status/2138044288638337072",
-      "source": "twitter.com",
-      "why": "Claude Opus 5.6's ethical judgments impacted project outcomes."
+      "title": "Claude Sift Beacon Evidence",
+      "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
+      "source": "github.com",
+      "why": "Important for understanding large-scale AI model developments."
     },
     {
-      "title": "Anthropic replaced the spyware Umber Finch with another: Glistening Summit",
-      "url": "https://www.reddit.com/r/Anthropic/comments/1yxbzbi/they_just_replaced_the_spyware_with_another/",
-      "source": "reddit.com",
-      "why": "Anthropic replaced Umber Finch with Glistening Summit, raising governance concerns."
+      "title": "Sri Lankan 'academy' trains hundreds to flood Britain with AI-generated hate",
+      "url": "https://www.tamilguardian.com/content/sri-lankan-academy-continues-training-hundreds-spread-racist-ai-content-britain-despite",
+      "source": "tamilguardian.com",
+      "why": "Highlights the potential misuse of AI in spreading hate content."
     },
     {
-      "title": "Nobody asked for this AI future",
-      "url": "https://www.natesilver.net/p/nobody-asked-for-this-ai-future",
-      "source": "natesilver.net",
-      "why": "Opinion piece on unwanted AI advancements and their implications."
+      "title": "Claude Sift Beacon Evidence",
+      "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
+      "source": "github.com",
+      "why": "Shows financial challenges in the AI industry, impacting product development and governance."
     }
   ]
 }
