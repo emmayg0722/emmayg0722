@@ -1,25 +1,25 @@
 {
-  "updated": "2027-01-01T13:49:39Z",
+  "updated": "2027-01-02T12:27:03Z",
   "model": "Qwen 2.5 7B",
-  "summary": "Today's headlines focus on AI model releases, governance issues, and financial impacts.",
+  "summary": "Today's stories focus on AI governance, developer concerns, and AI tooling.",
   "items": [
     {
-      "title": "Claude Sift Beacon Evidence",
-      "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
-      "source": "github.com",
-      "why": "Important for understanding large-scale AI model developments."
+      "title": "Ask HN: What tools are you using to avoid AI lock in?",
+      "url": "https://news.ycombinator.com/item?id=51147014",
+      "source": "news.ycombinator.com",
+      "why": "Discusses strategies to prevent AI lock-in in products."
     },
     {
-      "title": "Sri Lankan 'academy' trains hundreds to flood Britain with AI-generated hate",
-      "url": "https://www.tamilguardian.com/content/sri-lankan-academy-continues-training-hundreds-spread-racist-ai-content-britain-despite",
-      "source": "tamilguardian.com",
-      "why": "Highlights the potential misuse of AI in spreading hate content."
+      "title": "Ask HN: What career will you switch to when AI replaces developers?",
+      "url": "https://news.ycombinator.com/item?id=51146328",
+      "source": "news.ycombinator.com",
+      "why": "Explores career shifts as AI advances in development roles."
     },
     {
-      "title": "Claude Sift Beacon Evidence",
-      "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
-      "source": "github.com",
-      "why": "Shows financial challenges in the AI industry, impacting product development and governance."
+      "title": "AI isn't out of control. Its CEOs are",
+      "url": "https://broligarchy.substack.com/p/ai-isnt-out-of-control-its-ceos-are",
+      "source": "broligarchy.substack.com",
+      "why": "Highlights CEO control over AI development and governance."
     }
   ]
 }
